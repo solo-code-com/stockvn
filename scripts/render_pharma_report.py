@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Render report/duoc-pham.html từ output/pharma_registry.csv (sector SSOT)."""
 import json
+import sys
 import math
 import re
 from pathlib import Path
@@ -8,6 +9,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import portal_layout
 REG = ROOT / "output/pharma_registry.csv"
 OUT = ROOT / "report/duoc-pham.html"
 
@@ -589,6 +592,7 @@ def main():
 </div>
 {chart_js}
 </div></body></html>"""
+    html = portal_layout.inject(html, active="duoc-pham", prefix="", terminal=True)
     OUT.write_text(html, encoding="utf-8")
     print("[OK]", OUT)
 

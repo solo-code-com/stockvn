@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Chương trình Sinh Toàn Bộ 1.522 Báo Cáo Doanh Nghiệp Chi Tiết (report/companies/{TICKER}.html)
 Đồng thời nâng cấp report/top-opportunities.html bao gồm Top 10 Toàn TT & Top 5 cho TOÀN BỘ 20 Ngành ICB
@@ -6,10 +5,16 @@ Chương trình Sinh Toàn Bộ 1.522 Báo Cáo Doanh Nghiệp Chi Tiết (repor
 
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json
 import re
+import sys
+
 # import pandas as pd
 import time
+
+import portal_layout
 
 WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPORT_DIR = os.path.join(WORKSPACE_DIR, "report")
@@ -80,13 +85,13 @@ def clean_compliance_terms(html):
     return html
 
 # 1. Đọc dữ liệu tổng hợp
-with open(os.path.join(DATA_DIR, "market_1522_summary.json"), "r", encoding="utf-8") as f:
+with open(os.path.join(DATA_DIR, "market_1522_summary.json"), encoding="utf-8") as f:
     market_1522 = json.load(f)
 
 filings_json_path = os.path.join(DATA_DIR, "filings_summary.json")
 filings_dict = {}
 if os.path.exists(filings_json_path):
-    with open(filings_json_path, "r", encoding="utf-8") as f:
+    with open(filings_json_path, encoding="utf-8") as f:
         for item in json.load(f):
             filings_dict[item['symbol']] = item
 
@@ -134,7 +139,7 @@ for item in market_1522:
     ma50 = item.get('ma50', 0)
     above_ma50 = item.get('above_ma50', False)
     n_pdf = item.get('total_pdf_filings', 0)
-    
+
     # Nếu là 26 mã cốt lõi và đã có file tồn tại, ta chỉ cần đảm bảo disclaimer tuân thủ
     target_file = os.path.join(COMPANIES_DIR, f"{sym}.html")
     if sym in core_tickers and os.path.exists(target_file):
@@ -546,6 +551,7 @@ for item in market_1522:
 </html>
 """
     html_page = clean_compliance_terms(html_page)
+    html_page = portal_layout.inject(html_page, active=None, prefix="../")
     with open(target_file, "w", encoding="utf-8") as f:
         f.write(html_page)
     generated_count += 1
@@ -659,7 +665,7 @@ sorted_secs = sorted(top_5_per_sector.keys(), key=lambda sc: len(sector_stocks[s
 for sc in sorted_secs:
     s_list = top_5_per_sector[sc]
     sec_name = s_list[0]['sector_name'] if s_list else sc
-    
+
     rows = []
     for r_idx, s in enumerate(s_list, 1):
         mos_str = f"{s['mos']:+.1f}%" if s.get('mos') is not None else "--"
@@ -723,7 +729,7 @@ sector_top5_cards_html = "\n".join(sector_top5_cards)
 
 # Đọc file top-opportunities hiện có và thay thế các phần
 top_opp_file = os.path.join(REPORT_DIR, "top-opportunities.html")
-with open(top_opp_file, "r", encoding="utf-8") as f:
+with open(top_opp_file, encoding="utf-8") as f:
     top_opp_content = f.read()
 
 # Tạo lại hoàn chỉnh top-opportunities.html với đầy đủ 20 ngành
@@ -945,5 +951,6 @@ top_opp_full_html = f"""<!DOCTYPE html>
 
 top_opp_full_html = clean_compliance_terms(top_opp_full_html)
 with open(top_opp_file, "w", encoding="utf-8") as f:
+    top_opp_full_html = portal_layout.inject(top_opp_full_html, active="top-opportunities", prefix="")
     f.write(top_opp_full_html)
 print("[OK] Đã hoàn tất nâng cấp report/top-opportunities.html với Top 10 Toàn TT và Top 5 cho TOÀN BỘ 20 Ngành!")

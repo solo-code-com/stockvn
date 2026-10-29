@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html class="dark" lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,12 +20,12 @@
     <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
         <style>
 :root {
-  --bg: #090a0d;
-  --card: #0f1015;
-  --card-hover: #14161f;
-  --text: #e6e8ed;
-  --muted: #757b8a;
-  --line: #222530;
+  --bg: #10141a;
+  --card: #181c22;
+  --card-hover: #1c2026;
+  --text: #dfe2eb;
+  --muted: #bbcabf;
+  --line: #3c4a42;
   --line-dashed: #2e3240;
   --num-cyan: #00e5ff;
   --num-green: #00e676;
@@ -37,18 +37,18 @@
   --color-rose: #ff3b5c;
   --color-purple: #e040fb;
   --color-indigo: #7c4dff;
-  --text-primary: #e6e8ed;
-  --text-secondary: #8a93a6;
+  --text-primary: #dfe2eb;
+  --text-secondary: #bbcabf;
   --text-muted: #555c6e;
-  --bg-body: #090a0d;
-  --bg-card: #0f1015;
-  --bg-card-hover: #14161f;
-  --border-card: #222530;
+  --bg-body: #10141a;
+  --bg-card: #181c22;
+  --bg-card-hover: #1c2026;
+  --border-card: #3c4a42;
   --border-dashed: #2e3240;
   --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
 }
-* { box-sizing: border-box; border-radius: 0 !important; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-mono); line-height: 1.6; font-size: 13.5px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, -apple-system, sans-serif; line-height: 1.6; font-size: 13.5px; }
 html, body { max-width: 100%; overflow-x: hidden; }
 .wrap { max-width: 1220px; margin: 0 auto; padding: 1.2rem; }
 
@@ -100,15 +100,15 @@ h2::before { content: ">"; color: var(--num-cyan); font-weight: 800; }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; background: #06070a; border: 1px dashed var(--line-dashed); padding: 0.6rem 0.8rem; }
 .search-box { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); }
 .search-prompt { color: var(--num-green); font-weight: 800; }
-.search-input { background: #000; border: 1px solid var(--line); color: #fff; padding: 0.3rem 0.6rem; font-family: var(--font-mono); font-size: 0.78rem; outline: none; min-width: 220px; }
+.search-input { background: #000; border: 1px solid var(--line); color: #fff; padding: 0.3rem 0.6rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 0.78rem; outline: none; min-width: 220px; }
 .search-input:focus { border-color: var(--num-cyan); }
 .sector-filters { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.filter-btn { background: #000; border: 1px dashed var(--line); color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.55rem; cursor: pointer; transition: all 0.15s ease; }
+.filter-btn { background: #000; border: 1px dashed var(--line); color: var(--muted); font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 0.72rem; padding: 0.25rem 0.55rem; cursor: pointer; transition: all 0.15s ease; }
 .filter-btn:hover { color: #fff; border-color: #666; }
 .filter-btn.active { color: #fff; background: #181b24; border: 1px solid var(--num-cyan); font-weight: 700; }
 
 .chart-tabs { display: flex; gap: 0.4rem; }
-.chart-tab-btn { background: #000; border: 1px dashed var(--line); color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; padding: 0.25rem 0.55rem; cursor: pointer; transition: all 0.15s ease; }
+.chart-tab-btn { background: #000; border: 1px dashed var(--line); color: var(--muted); font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 0.72rem; padding: 0.25rem 0.55rem; cursor: pointer; transition: all 0.15s ease; }
 .chart-tab-btn:hover { color: #fff; }
 .chart-tab-btn.active { color: #fff; background: #181b24; border: 1px solid var(--num-cyan); font-weight: 700; }
 
@@ -119,12 +119,12 @@ th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: l
 th { background: #13151c; border-bottom: 2px solid #555c6e; font-size: 0.72rem; color: #fff; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; user-select: none; }
 tr:hover td { background: var(--card-hover); }
 
-.sym-badge { font-weight: 700; font-family: var(--font-mono); color: var(--num-cyan); background: #000; border: 1px solid var(--line); padding: 0.15rem 0.4rem; display: inline-block; }
+.sym-badge { font-weight: 700; font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--num-cyan); background: #000; border: 1px solid var(--line); padding: 0.15rem 0.4rem; display: inline-block; }
 .pill { display: inline-block; padding: 0.15rem 0.45rem; border: 1px solid #444; font-size: 0.7rem; font-weight: 700; background: #000; }
 .pill-pos, .up { color: var(--num-green); border-color: var(--num-green); }
 .pill-neg, .down { color: var(--num-red); border-color: var(--num-red); }
 .pill-neutral, .fair { color: var(--num-amber); border-color: var(--num-amber); }
-.val-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.val-mono { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
 
 .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.75rem; margin-top: 0.8rem; }
 .insight-card { background: var(--card); border: 1px dashed var(--line-dashed); padding: 0.85rem 1rem; }
@@ -168,8 +168,37 @@ tr:hover td { background: var(--card-hover); }
   header, .chart-box, .box { border: 1px solid #000 !important; }
 }
     </style>
+<link rel="stylesheet" href="assets/portal-nav.css"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10141a',
+            'surface-container-lowest': '#0a0e14',
+            'surface-container-low': '#181c22',
+            'surface-container': '#1c2026',
+            'surface-container-high': '#262a31',
+            'surface-container-highest': '#31353c',
+            'on-surface': '#dfe2eb',
+            'on-surface-variant': '#bbcabf',
+            primary: '#4edea3',
+            secondary: '#7bd0ff',
+            error: '#ffb4ab',
+            'outline-variant': '#3c4a42'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body data-theme="dark">
+<body data-theme="dark" class="pn-terminal"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Giao Dịch</div><nav class="pn-nav"><a class="pn-link" href="index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link pn-amber" href="top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top Cơ Hội Định Lượng</span></a><a class="pn-link" href="screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Lọc Định Lượng CANSLIM</span></a><a class="pn-link" href="sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Chu Kỳ Ngành ICB</span></a><a class="pn-link pn-cyan" href="filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC</span></a></nav><div class="pn-group">Báo Cáo Chuyên Sâu</div><nav class="pn-nav"><a class="pn-link" href="companies/HPG.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">Hòa Phát (HPG)</span></a><a class="pn-link" href="companies/MBB.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">MBB (Ngân Hàng)</span></a><a class="pn-link" href="companies/VHM.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Vinhomes (VHM)</span></a><a class="pn-link" href="companies/IDC.html"><span class="material-symbols-outlined">warehouse</span><span class="pn-link-text">IDICO (IDC)</span></a><a class="pn-link pn-active" href="bat-dong-san.html"><span class="material-symbols-outlined">domain</span><span class="pn-link-text">Bất Động Sản (75)</span></a><a class="pn-link" href="duoc-pham.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm (17)</span></a></nav><div class="pn-group">Dữ Liệu</div><nav class="pn-nav"><a class="pn-link" href="data/valuation_registry.csv" target="_blank" rel="noopener"><span class="material-symbols-outlined">verified_user</span><span class="pn-link-text">Đối Soát Dữ Liệu SSOT</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>SSOT</span><b>READY</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Buffer Sync</span><b>99.98%</b></div></div></aside>
 <div class="wrap">
 
     <!-- Terminal Window Top Bar -->
@@ -189,22 +218,7 @@ tr:hover td { background: var(--card-hover); }
         </div>
     </div>
     <!-- Global Portal Navigation Bar -->
-    <nav class="portal-nav-bar">
-        <div class="portal-nav-brand">
-            <span class="cli-prompt">&gt;_</span>
-            <span class="portal-badge-vn">[VN-CONSOLE]</span>
-            <span class="portal-title-text">FINANCIAL INTELLIGENCE v2.1</span>
-        </div>
-        <div class="portal-nav-links">
-            <a href="index.html" class="portal-nav-item">[01] TỔNG QUAN</a>
-            <a href="bat-dong-san.html" class="portal-nav-item active">[02] BẤT ĐỘNG SẢN (75)</a>
-            <a href="duoc-pham.html" class="portal-nav-item">[03] DƯỢC PHẨM (17)</a>
-            <a href="hpg-deepdive.html" class="portal-nav-item">[04] HÒA PHÁT (HPG)</a>
-            <a href="mbb-deepdive.html" class="portal-nav-item">[05] MBB (NGÂN HÀNG)</a>
-            <a href="vhm-deepdive.html" class="portal-nav-item">[06] VINHOMES (VHM)</a>
-            <a href="idc-deepdive.html" class="portal-nav-item">[07] IDICO (IDC)</a>
-        </div>
-    </nav>
+    
 
 
         <!-- Console Header -->
@@ -490,7 +504,7 @@ tr:hover td { background: var(--card-hover); }
                         <i data-lucide="activity" style="color:var(--color-indigo); width:18px; height:18px;"></i>
                         1. Phân Tích Nguy Cơ Kiệt Quệ Tài Chính: Altman Z''-Score (Emerging Markets)
                     </h3>
-                    <span style="font-size:0.75rem; font-family:var(--font-mono); color:var(--text-muted); background:var(--bg-card-hover); padding:0.25rem 0.6rem; border-radius:6px; border:1px solid var(--border-card);">
+                    <span style="font-size:0.75rem; font-family: 'Inter', system-ui, -apple-system, sans-serif; color:var(--text-muted); background:var(--bg-card-hover); padding:0.25rem 0.6rem; border-radius:6px; border:1px solid var(--border-card);">
                         Z'' = 6.56*X1 + 3.26*X2 + 6.72*X3 + 1.05*X4
                     </span>
                 </div>
@@ -815,7 +829,7 @@ tr:hover td { background: var(--card-hover); }
 <p>Tuân thủ guide.md v2.1-rc3.1: Data Provenance, Cross-footing, Data Gaps, Valuation Assumptions, Liquidity &amp; Risk, Position Sizing</p>
 </div></div>
 <h3 style="font-size:1rem;margin-bottom:0.5rem">A1. Truy vết nguồn dữ liệu (Data Provenance)</h3>
-<div class="table-responsive"><table><thead><tr><th>Mã</th><th>Thị giá (as-of)</th><th>Kỳ BCTC dùng</th><th>Nguồn PDF / dữ liệu</th><th>Loại</th><th>Cross-foot</th><th>Trạng thái</th></tr></thead><tbody><tr><td><span class="sym-badge">HPG</span></td><td class="val-mono">20.750 (28/10/2026)</td><td>6T/2026</td><td style="font-family:var(--font-mono);font-size:0.75rem;">HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0.1)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">IDC</span></td><td class="val-mono">36.000 (28/10/2026)</td><td>2025</td><td style="font-family:var(--font-mono);font-size:0.75rem;">IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf</td><td>Kiểm toán</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">VHM</span></td><td class="val-mono">63.500 (28/10/2026)</td><td>2025</td><td style="font-family:var(--font-mono);font-size:0.75rem;">VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf</td><td>Kiểm toán</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">NVL</span></td><td class="val-mono">10.500 (28/10/2026)</td><td>6T/2026</td><td style="font-family:var(--font-mono);font-size:0.75rem;">NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">MBB</span></td><td class="val-mono">19.700 (28/10/2026)</td><td>6T/2026</td><td style="font-family:var(--font-mono);font-size:0.75rem;">MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0.1)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr></tbody></table></div>
+<div class="table-responsive"><table><thead><tr><th>Mã</th><th>Thị giá (as-of)</th><th>Kỳ BCTC dùng</th><th>Nguồn PDF / dữ liệu</th><th>Loại</th><th>Cross-foot</th><th>Trạng thái</th></tr></thead><tbody><tr><td><span class="sym-badge">HPG</span></td><td class="val-mono">20.750 (28/10/2026)</td><td>6T/2026</td><td style="font-family: 'Inter', system-ui, -apple-system, sans-serif;font-size:0.75rem;">HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0.1)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">IDC</span></td><td class="val-mono">36.000 (28/10/2026)</td><td>2025</td><td style="font-family: 'Inter', system-ui, -apple-system, sans-serif;font-size:0.75rem;">IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf</td><td>Kiểm toán</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">VHM</span></td><td class="val-mono">63.500 (28/10/2026)</td><td>2025</td><td style="font-family: 'Inter', system-ui, -apple-system, sans-serif;font-size:0.75rem;">VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf</td><td>Kiểm toán</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">NVL</span></td><td class="val-mono">10.500 (28/10/2026)</td><td>6T/2026</td><td style="font-family: 'Inter', system-ui, -apple-system, sans-serif;font-size:0.75rem;">NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr><tr><td><span class="sym-badge">MBB</span></td><td class="val-mono">19.700 (28/10/2026)</td><td>6T/2026</td><td style="font-family: 'Inter', system-ui, -apple-system, sans-serif;font-size:0.75rem;">MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf</td><td>Soát xét</td><td><span class="pill-neutral">PASS (Δ=0.1)</span></td><td><span class="pill-neutral">Đã đối chiếu</span></td></tr></tbody></table></div>
 
 <div class="insight-card" style="border-left:4px solid var(--color-amber);"><h3 style="color:var(--color-amber)">A2. DATA GAPS &amp; LIMITATIONS</h3><ul style="padding-left:1.2rem;font-size:0.83rem;line-height:1.7;color:var(--text-secondary)"><li>205/16.546 file PDF trong <code>downloads_ssc/</code> bị 0 byte; 207 file &lt; 10 KB → đã bỏ qua theo quy tắc kiểm tra toàn vẹn.</li><li>MBB 6T/2026 (103 trang) và VHM 2025 (220 trang): đã OCR Tesseract cục bộ; MBB bóc tách NPL/CASA/CIR, VHM bóc tách CĐKT/KQKD/LCTT.</li><li>NIM và CAR của MBB chưa được thuyết minh đầy đủ trong PDF đã đọc → giữ n/a, không ước tính.</li><li>Chưa có dữ liệu: lịch đáo hạn trái phiếu theo từng lô, room ngoại lịch sử, order book.</li><li>Giá sử dụng là giá đã điều chỉnh cổ tức/chia tách (Adjusted Price).</li><li>Cross-footing PASS cho cả 5 mã: HPG/IDC/VHM/NVL Δ=0; MBB Δ=0,1 do làm tròn (xem A1).</li></ul></div>
 <h3 style="font-size:1rem;margin:1.5rem 0 0.5rem">A3. Giả định định giá</h3>
@@ -1375,5 +1389,5 @@ tr:hover td { background: var(--card-hover); }
             setTimeout(resizeAllCharts, 200);
         });
     </script>
-</body>
+<script src="assets/portal-nav.js" defer></script></body>
 </html>

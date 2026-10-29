@@ -1,30 +1,33 @@
-# -*- coding: utf-8 -*-
 """
 Chương trình biên dịch Trang Chủ Toàn Cảnh Thị Trường (Tầng 1) và Top Cơ Hội Đầu Tư
 Dựa trên Design System của Google Stitch (Institutional Terminal System)
 Nạp dữ liệu 100% SSOT từ output/valuation_registry.csv, output/pharma_registry.csv và market_data/
 """
 
-import os
-import sys
 import json
+import os
 import re
-import pandas as pd
+
+import csv
 
 REPORT_DIR = "report"
 os.makedirs(REPORT_DIR, exist_ok=True)
 
 # 1. Đọc dữ liệu SSOT
-reg_df = pd.read_csv('output/valuation_registry.csv')
-pharma_df = pd.read_csv('output/pharma_registry.csv')
-
-# Lọc bản ghi mới nhất của 5 mã cốt lõi
 core_tickers = ['HPG', 'IDC', 'MBB', 'NVL', 'VHM']
 latest_core = {}
-for ticker in core_tickers:
-    sub = reg_df[reg_df['ticker'] == ticker].sort_values('as_of_date')
-    if not sub.empty:
-        latest_core[ticker] = sub.iloc[-1].to_dict()
+with open('output/valuation_registry.csv', encoding='utf-8') as f:
+    for row in csv.DictReader(f):
+        t = row.get('ticker')
+        if t in core_tickers:
+            latest_core[t] = row
+
+for t, row in latest_core.items():
+    for k in ['price_close', 'fv_base', 'mos', 'pe', 'pb', 'bvps', 'z_score', 'invalidation_threshold']:
+        try:
+            row[k] = float(row[k])
+        except (ValueError, TypeError):
+            pass
 
 # 2. Dữ liệu vĩ mô chốt phiên 28/10/2026
 macro_data = {
@@ -61,7 +64,7 @@ inspector_data = {
         "z_score": "CAMEL (Safe)",
         "signal": "THEO DÕI BIÊN AN TOÀN CAO",
         "invalidation": f"{int(latest_core['MBB']['invalidation_threshold']):,} đ",
-        "link": "mbb-deepdive.html"
+        "link": "companies/MBB.html"
     },
     "HPG": {
         "ticker": "HPG",
@@ -76,7 +79,7 @@ inspector_data = {
         "z_score": f"{latest_core['HPG']['z_score']:.2f} (Safe)",
         "signal": "THEO DÕI BIÊN AN TOÀN CAO",
         "invalidation": f"{int(latest_core['HPG']['invalidation_threshold']):,} đ",
-        "link": "hpg-deepdive.html"
+        "link": "companies/HPG.html"
     },
     "IDC": {
         "ticker": "IDC",
@@ -91,7 +94,7 @@ inspector_data = {
         "z_score": f"{latest_core['IDC']['z_score']:.2f} (Safe)",
         "signal": "THEO DÕI BIÊN AN TOÀN CAO",
         "invalidation": f"{int(latest_core['IDC']['invalidation_threshold']):,} đ",
-        "link": "idc-deepdive.html"
+        "link": "companies/IDC.html"
     },
     "VHM": {
         "ticker": "VHM",
@@ -106,7 +109,7 @@ inspector_data = {
         "z_score": f"{latest_core['VHM']['z_score']:.2f} (Safe)",
         "signal": "THEO DÕI BIÊN AN TOÀN CAO",
         "invalidation": f"{int(latest_core['VHM']['invalidation_threshold']):,} đ",
-        "link": "vhm-deepdive.html"
+        "link": "companies/VHM.html"
     },
     "NVL": {
         "ticker": "NVL",
@@ -121,12 +124,12 @@ inspector_data = {
         "z_score": f"{latest_core['NVL']['z_score']:.2f} (Distress)",
         "signal": "CHƯA CÓ TÍN HIỆU: RỦI RO ĐÒN BẨY",
         "invalidation": f"{int(latest_core['NVL']['invalidation_threshold']):,} đ",
-        "link": "bat-dong-san.html"
+        "link": "companies/NVL.html"
     }
 }
 
 # 4. Đọc file template Stitch gốc
-with open('templates/Baocaotoanbothitruong/code.html', 'r', encoding='utf-8') as f:
+with open('templates/Baocaotoanbothitruong/code.html', encoding='utf-8') as f:
     html = f.read()
 
 # Tuân thủ Content Security Policy (CSP): Sử dụng Tailwind cục bộ ('self')
@@ -137,39 +140,7 @@ html = re.sub(r'<title>.*?</title>', '<title>Vietnam Institutional Financial Int
 if '<meta name="vfi-as-of"' not in html:
     html = html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-28"/>\n<meta name="description" content="Hệ thống phân tích tài chính định chế toàn cảnh thị trường chứng khoán Việt Nam - Phiên 28/10/2026."/>')
 
-# 6. Chuẩn hóa Navigation Links (Sidebar & Top Header)
-sidebar_nav_replacements = [
-    ('data-path="toan-canh-thi-truong" href="#"', 'href="index.html" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT bg-surface-container-high text-primary font-semibold transition-colors"'),
-    ('data-path="ban-do-heatmap" href="#"', 'href="heatmap.html" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"'),
-    ('data-path="bo-loc-screener" href="#"', 'href="screener.html" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"'),
-    ('data-path="bao-cao-nganh" href="#"', 'href="sectors.html" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"'),
-    ('data-path="ssot-audit" href="#"', 'href="output/valuation_registry.csv" target="_blank" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"')
-]
-for old, new in sidebar_nav_replacements:
-    html = html.replace(old, new)
-
-# Thêm link Top Danh Mục Tiềm Năng và Kho Cáo Bạch & BCTC vào Sidebar
-top_picks_sidebar_item = """<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="top-opportunities.html"><span class="material-symbols-outlined text-headline-sm text-amber-400">military_tech</span><span class="font-label-md text-label-md">Top Cơ Hội Định Lượng</span></a>"""
-filings_sidebar_item = """<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="filings.html"><span class="material-symbols-outlined text-headline-sm text-secondary">folder_open</span><span class="font-label-md text-label-md">Kho Cáo Bạch & BCTC (16.546 File)</span></a>"""
-
-if 'top-opportunities.html' not in html:
-    html = html.replace('<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="sectors.html">',
-                        top_picks_sidebar_item + '\n<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="sectors.html">')
-
-if 'filings.html' not in html:
-    html = html.replace('<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="sectors.html">',
-                        '<a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="sectors.html">\n' + filings_sidebar_item)
-
-# Cập nhật Top Navbar Links
-top_nav_replacements = [
-    ('data-path="toan-canh-thi-truong" href="#"', 'href="index.html" class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT bg-surface-container text-primary font-semibold transition-colors"'),
-    ('data-path="ban-do-heatmap" href="#"', 'href="top-opportunities.html" class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-amber-400 hover:bg-surface-container-low transition-colors"'),
-    ('data-path="bo-loc-screener" href="#"', 'href="screener.html" class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"'),
-    ('data-path="bao-cao-nganh" href="#"', 'href="sectors.html" class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors"'),
-    ('data-path="ssot-audit" href="#"', 'href="filings.html" class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-secondary hover:bg-surface-container-low transition-colors"')
-]
-for old, new in top_nav_replacements:
-    html = html.replace(old, new)
+# 6. Navigation (sidebar + mobile drawer) is rendered by scripts/portal_layout.py
 
 # 7. Cập nhật Số liệu Ticker Tape phía trên
 html = re.sub(r'<span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">1,288\.42</span>', f'<span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">{macro_data["vnindex"]["close"]}</span>', html)
@@ -203,13 +174,13 @@ html = html.replace('href="#">\n<span>Vào trang phân tích ngành</span>', 'hr
 
 # 10. Gắn Inspector động cho các mã cổ phiếu
 html = html.replace('Target Price', 'Giá Trị Nội Tại Base')
-html = html.replace('MUA TÍCH LŨY ĐỊNH CHẾ', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Strong Buy / Undervalued', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Deep Value', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Strong Buy', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Buy / Growth', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Accumulate', 'THEO DÕI BIÊN AN TOÀN CAO')
-html = html.replace('Buy', 'THEO DÕI BIÊN AN TOÀN CAO')
+# Nhãn tín hiệu trong bảng preview phải lấy nguyên văn từ SSOT, không tự đặt.
+_core_signals = {str(r.get("signal_label")) for r in latest_core.values()}
+if len(_core_signals) == 1:
+    _ssot_label = _core_signals.pop()
+    for _old in ('MUA TÍCH LŨY ĐỊNH CHẾ', 'Strong Buy / Undervalued', 'Deep Value',
+                 'Strong Buy', 'Buy / Growth', 'Accumulate', 'Buy'):
+        html = html.replace(_old, _ssot_label)
 
 # Thêm Compliance Disclaimer Section trước </main>
 disclaimer_footer = """
@@ -231,91 +202,137 @@ if 'id="disclaimer"' not in html:
     html = html.replace('</main>', disclaimer_footer + '\n</main>')
 
 
-script_inspector = f"""
-<script>
-  (function() {{
-    const inspectorData = {json.dumps(inspector_data, ensure_ascii=False, indent=2)};
-    const inspector = document.getElementById('quick-inspector');
-    const closeBtn = document.getElementById('close-inspector-btn');
 
-    function showInspector(ticker) {{
-      const data = inspectorData[ticker];
-      if (!data || !inspector) return;
+# 10. Ticker inspector — every number comes from SSOT, nothing is hardcoded.
+import portal_layout
 
-      const titleTicker = inspector.querySelector('.font-headline-sm');
-      const badgeTicker = inspector.querySelector('.w-7.h-7');
-      const nameDesc = inspector.querySelector('.font-label-sm.text-on-surface-variant');
-      
-      if (titleTicker) titleTicker.textContent = data.ticker;
-      if (badgeTicker) badgeTicker.textContent = data.ticker;
-      if (nameDesc) nameDesc.textContent = data.name;
+SUMMARY_PATH = os.path.join(REPORT_DIR, "data", "market_1522_summary.json")
+summary_by_symbol = {}
+if os.path.exists(SUMMARY_PATH):
+    with open(SUMMARY_PATH, encoding="utf-8") as fh:
+        summary_by_symbol = {row["symbol"]: row for row in json.load(fh)}
 
-      // Cập nhật các ô số liệu
-      const numBlocks = inspector.querySelectorAll('.font-tabular-numeric-md');
-      if (numBlocks.length >= 3) {{
-        numBlocks[0].textContent = data.price;
-        numBlocks[1].textContent = data.fv_base;
-        numBlocks[2].textContent = data.mos;
-      }}
+# Core tickers carry the full SSOT model row; the rest of the heatmap falls back
+# to the market summary (which exposes has_ssot_model so the UI can say so).
+inspector = {}
+for ticker, row in latest_core.items():
+    meta = summary_by_symbol.get(ticker, {})
+    is_bank = str(row.get("sector")) == "BANK"
+    inspector[ticker] = portal_layout.ticker_payload(
+        ticker=ticker,
+        name=meta.get("company_name"),
+        exchange=meta.get("exchange"),
+        sector_name=meta.get("sector_name"),
+        link=f"companies/{ticker}.html",
+        filings=f"filings.html?search={ticker}",
+        price=row.get("price_close"),
+        fv_base=row.get("fv_base"),
+        mos=row.get("mos"),
+        pe=row.get("pe"),
+        pb=row.get("pb"),
+        bvps=row.get("bvps"),
+        risk=("CAMEL (xem báo cáo)" if is_bank else portal_layout.fmt_num(row.get("z_score"))),
+        risk_label=("CAMEL" if is_bank else "Z''-Score"),
+        invalidation=row.get("invalidation_threshold"),
+        signal=row.get("signal_label"),
+        has_model=True,
+        flags=str(row.get("flags") or "").replace(";", " · ").strip("[]"),
+    )
 
-      const statBlocks = inspector.querySelectorAll('.bg-surface-container .font-tabular-numeric-sm');
-      if (statBlocks.length >= 4) {{
-        statBlocks[0].textContent = data.pe;
-        statBlocks[1].textContent = data.pb;
-        statBlocks[2].textContent = data.roe;
-        statBlocks[3].textContent = data.z_score;
-      }}
+# Make every ticker label on the page open the summary popup.
+ticker_span = re.compile(r'<span class="([^"]*)">([A-Z]{3})</span>')
+found = {m.group(2) for m in ticker_span.finditer(html)}
+for ticker in sorted(found - set(inspector)):
+    meta = summary_by_symbol.get(ticker)
+    if not meta:
+        continue
+    is_bank = meta.get("sector_code") == "BANK"
+    inspector[ticker] = portal_layout.ticker_payload(
+        ticker=ticker,
+        name=meta.get("company_name"),
+        exchange=meta.get("exchange"),
+        sector_name=meta.get("sector_name"),
+        link=f"companies/{ticker}.html" if meta.get("has_report") else None,
+        filings=f"filings.html?search={ticker}",
+        price=meta.get("latest_close"),
+        fv_base=meta.get("fv_base"),
+        mos=(meta.get("mos") / 100.0) if meta.get("mos") is not None else None,
+        pe=meta.get("pe"),
+        pb=meta.get("pb"),
+        risk=("CAMEL (xem báo cáo)" if is_bank else portal_layout.fmt_num(meta.get("z_score"))),
+        risk_label=("CAMEL" if is_bank else "Z''-Score"),
+        signal=meta.get("signal_label"),
+        has_model=bool(meta.get("has_ssot_model")),
+    )
 
-      // Cập nhật nhãn tín hiệu
-      const sigBlock = inspector.querySelector('.font-label-sm.text-primary.font-bold.uppercase');
-      if (sigBlock) sigBlock.textContent = data.signal;
+html = ticker_span.sub(
+    lambda m: (f'<span class="{m.group(1)}" data-ticker="{m.group(2)}">{m.group(2)}</span>'
+               if m.group(2) in inspector else m.group(0)),
+    html)
 
-      // Cập nhật nút điều hướng deep-dive
-      const btnLink = inspector.querySelector('a, button');
-      const linkParent = inspector.querySelector('.w-full.py-1\\\\.5, button.w-full');
-      if (linkParent) {{
-        linkParent.onclick = function() {{
-          window.location.href = data.link;
-        }};
-      }}
+# 11. The screener preview: make the title a real link and drop the controls that
+#     had no handler (search box, 2 selects, CSV/columns buttons).
+old_title = ('<span class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase '
+             'tracking-wide">Bộ Lọc Định Lượng CANSLIM &amp; Giá Trị Cơ Bản</span>')
+new_title = ('<a href="screener.html" class="font-headline-sm text-headline-sm text-on-surface font-bold '
+             'uppercase tracking-wide hover:text-primary transition-colors">Bộ Lọc Định Lượng CANSLIM '
+             '&amp; Giá Trị Cơ Bản</a>')
+if old_title in html:
+    html = html.replace(old_title, new_title, 1)
 
-      inspector.classList.remove('hidden');
-    }}
+mos_count = sum(1 for r in summary_by_symbol.values()
+                if isinstance(r.get("mos"), (int, float)) and r["mos"] > 15)
+if mos_count:
+    html = re.sub(r">\d+ Mã Thỏa Điều Kiện<", f">{mos_count} Mã Có MOS &gt; 15%<", html, count=1)
 
-    if (closeBtn && inspector) {{
-      closeBtn.addEventListener('click', function(e) {{
-        e.stopPropagation();
-        inspector.classList.add('hidden');
-      }});
-    }}
+_start = html.find("<!-- Quick Search -->")
+_end = html.find("<!-- Data Table Container -->")
+if -1 < _start < _end:
+    cta = (
+        '<div class="flex items-center gap-space-xs flex-wrap">\n'
+        '<a href="screener.html" class="h-7 px-space-sm bg-primary text-on-primary font-label-sm '
+        'text-label-sm rounded-DEFAULT flex items-center gap-space-2xs hover:bg-primary-fixed '
+        'transition-colors font-bold">'
+        '<span class="material-symbols-outlined text-label-md">open_in_new</span>'
+        '<span>Mở bộ lọc đầy đủ (toàn thị trường)</span></a>\n'
+        '<a href="filings.html" class="h-7 px-space-sm bg-surface-container hover:bg-surface-container-high '
+        'text-on-surface font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-space-2xs '
+        'transition-colors">'
+        '<span class="material-symbols-outlined text-label-md">folder_open</span>'
+        '<span>Kho hồ sơ BCTC</span></a>\n'
+        '</div>\n</div>\n'
+    )
+    html = html[: _start] + cta + html[_end:]
 
-    // Gắn sự kiện click cho các ô cổ phiếu
-    document.querySelectorAll('[data-ticker]').forEach(el => {{
-      el.addEventListener('click', function() {{
-        const ticker = this.getAttribute('data-ticker');
-        showInspector(ticker);
-      }});
-    }});
+# 12. Heatmap: the sàn/MOS/%1D toggles had no handler either — replace them with a
+#     source note and a link to the real screener.
+_start = html.find("<!-- Controls -->")
+_end = html.find("<!-- Treemap Container")
+if -1 < _start < _end:
+    note = (
+        '<div class="flex items-center gap-space-xs flex-wrap">\n'
+        '<span class="font-label-sm text-label-sm text-on-surface-variant/70">'
+        'Nguồn: SSOT valuation_registry · Phiên 28/10/2026</span>\n'
+        '<a href="screener.html" class="h-6 px-space-xs bg-surface-container hover:bg-surface-container-high '
+        'text-primary font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-1 transition-colors">'
+        '<span class="material-symbols-outlined text-label-md">open_in_new</span>'
+        '<span>Xem toàn bộ 1.522 mã</span></a>\n'
+        '</div>\n</div>\n'
+    )
+    html = html[: _start] + note + html[_end:]
 
-    // Gắn cho MBB mặc định
-    const mbbBlock = document.getElementById('mbb-block');
-    if (mbbBlock) {{
-      mbbBlock.setAttribute('data-ticker', 'MBB');
-      mbbBlock.addEventListener('click', () => showInspector('MBB'));
-    }}
-  }})();
-</script>
-"""
+# 13. Responsive header: keep the logo + search usable on a 390px screen.
+html = html.replace('<input class="w-80 h-7 pl-8 pr-16', '<input id="pn-search" class="w-40 sm:w-64 xl:w-80 h-7 pl-8 pr-16', 1)
+html = html.replace('<div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-low rounded-DEFAULT">',
+                    '<div class="hidden md:flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-low rounded-DEFAULT">', 1)
+html = html.replace('<span class="font-label-sm text-label-sm px-space-xs py-space-2xs bg-surface-container-high text-primary rounded-DEFAULT uppercase tracking-wider font-semibold">INSTITUTIONAL v3.2</span>',
+                    '<span class="hidden lg:inline-block font-label-sm text-label-sm px-space-xs py-space-2xs bg-surface-container-high text-primary rounded-DEFAULT uppercase tracking-wider font-semibold">INSTITUTIONAL v3.2</span>', 1)
 
-# Gắn data-ticker vào các block cổ phiếu chính
-html = html.replace('id="mbb-block"', 'id="mbb-block" data-ticker="MBB"')
-html = html.replace('<span class="font-headline-sm text-headline-sm font-bold text-primary">HPG</span>', '<span class="font-headline-sm text-headline-sm font-bold text-primary" data-ticker="HPG">HPG</span>')
-html = html.replace('<span class="font-headline-sm text-headline-sm font-bold text-on-surface">VHM</span>', '<span class="font-headline-sm text-headline-sm font-bold text-on-surface" data-ticker="VHM">VHM</span>')
+# 14. Canonical navigation + mobile drawer + inspector behaviour.
+html = portal_layout.inject(html, active="index", prefix="")
+html = html.replace("</body>", portal_layout.tickers_script(inspector) + "</body>", 1)
 
-# Thay thế đoạn script cuối trang
-html = re.sub(r'<script>.*?</script></main>', script_inspector + '</main>', html, flags=re.DOTALL)
-
-# 11. Ghi ra report/index.html
+# 15. Ghi ra report/index.html
 with open(os.path.join(REPORT_DIR, "index.html"), "w", encoding="utf-8") as f:
     f.write(html)
-print("[OK] Generated report/index.html (Institutional Terminal - 100% Verified SSOT Data)")
+print(f"[OK] report/index.html — {len(inspector)} ticker payloads, layout injected")

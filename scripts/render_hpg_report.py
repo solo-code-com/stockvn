@@ -4,12 +4,15 @@ Render report/hpg-deepdive.html từ SSOT (registry) + model + data_extracted.
 Không dùng số cũ trong HTML. Chạy sau build_valuation_registry.py.
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import portal_layout
 REG = ROOT / "output/valuation_registry.csv"
 MODEL = sorted((ROOT / "output/models").glob("HPG_*.json"))[-1]
 EXTRACT = ROOT / "data_extracted/HPG_6T2026.json"
@@ -770,6 +773,7 @@ html, body {{ max-width: 100%; overflow-x: hidden; }}
 {chart_js}
 </div></body></html>"""
     html = html.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    html = portal_layout.inject(html, active="hpg-deepdive", prefix="", terminal=True)
     OUT.write_text(html, encoding="utf-8")
     print("[OK]", OUT)
 

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Chương trình biên dịch Trang Top 10 Cổ Phiếu Định Lượng Tiềm Năng (report/top-opportunities.html)
 Đồng bộ 100% Design System Institutional Terminal từ Stitch và dữ liệu SSOT
@@ -6,8 +5,12 @@ Chương trình biên dịch Trang Top 10 Cổ Phiếu Định Lượng Tiềm N
 
 import os
 import sys
-import json
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys
+
 import pandas as pd
+import portal_layout
 
 REPORT_DIR = "report"
 os.makedirs(REPORT_DIR, exist_ok=True)
@@ -191,7 +194,7 @@ top_10_list = [
 ]
 
 # 3. HTML Layout
-html = f"""<!DOCTYPE html>
+html = """<!DOCTYPE html>
 <html class="dark" lang="vi">
 <head>
   <meta charset="utf-8"/>
@@ -205,11 +208,11 @@ html = f"""<!DOCTYPE html>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {{
+    tailwind.config = {
       darkMode: "class",
-      theme: {{
-        extend: {{
-          colors: {{
+      theme: {
+        extend: {
+          colors: {
             surface: '#10141a',
             'surface-container-lowest': '#0a0e14',
             'surface-container-low': '#181c22',
@@ -223,18 +226,18 @@ html = f"""<!DOCTYPE html>
             error: '#ffb4ab',
             'error-container': '#93000a',
             'outline-variant': '#3c4a42'
-          }},
-          fontFamily: {{
+          },
+          fontFamily: {
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace']
-          }}
-        }}
-      }}
-    }};
+          }
+        }
+      }
+    };
   </script>
   <style>
-    body {{ overscroll-behavior: none; }}
-    ::-webkit-scrollbar {{ display: none; }}
+    body { overscroll-behavior: none; }
+    ::-webkit-scrollbar { display: none; }
   </style>
 </head>
 
@@ -628,5 +631,6 @@ html += """
 """
 
 with open(os.path.join(REPORT_DIR, "top-opportunities.html"), "w", encoding="utf-8") as f:
+    html = portal_layout.inject(html, active="top-opportunities", prefix="")
     f.write(html)
 print("[OK] Generated report/top-opportunities.html (Top 10 Quantitative Opportunities)")

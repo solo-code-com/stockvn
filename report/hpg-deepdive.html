@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="UTF-8">
+<html class="dark" lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="vfi-as-of" content="2026-10-28">
 <title>HPG — Phân tích định lượng v2.1-rc3.1 [CONSOLE 8-BIT]</title>
@@ -8,12 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #090a0d;
-  --card: #0f1015;
-  --card-hover: #14161f;
-  --text: #e6e8ed;
-  --muted: #757b8a;
-  --line: #222530;
+  --bg: #10141a;
+  --card: #181c22;
+  --card-hover: #1c2026;
+  --text: #dfe2eb;
+  --muted: #bbcabf;
+  --line: #3c4a42;
   --line-dashed: #2e3240;
   --num-cyan: #00e5ff;
   --num-green: #00e676;
@@ -21,12 +21,12 @@
   --num-red: #ff3b5c;
   --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
 }
-* { box-sizing: border-box; border-radius: 0 !important; }
+* { box-sizing: border-box; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
   font-size: 13.5px;
 }
@@ -239,7 +239,48 @@ ul { margin: 0.4rem 0; padding-left: 1.2rem; }
 }
 html, body { max-width: 100%; overflow-x: hidden; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-</style></head><body><div class="wrap">
+</style><link rel="stylesheet" href="assets/portal-nav.css"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10141a',
+            'surface-container-lowest': '#0a0e14',
+            'surface-container-low': '#181c22',
+            'surface-container': '#1c2026',
+            'surface-container-high': '#262a31',
+            'surface-container-highest': '#31353c',
+            'on-surface': '#dfe2eb',
+            'on-surface-variant': '#bbcabf',
+            primary: '#4edea3',
+            secondary: '#7bd0ff',
+            error: '#ffb4ab',
+            'outline-variant': '#3c4a42'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head><body class="pn-terminal"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Giao Dịch</div><nav class="pn-nav"><a class="pn-link" href="index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link pn-amber" href="top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top Cơ Hội Định Lượng</span></a><a class="pn-link" href="screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Lọc Định Lượng CANSLIM</span></a><a class="pn-link" href="sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Chu Kỳ Ngành ICB</span></a><a class="pn-link pn-cyan" href="filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC</span></a></nav><div class="pn-group">Báo Cáo Chuyên Sâu</div><nav class="pn-nav"><a class="pn-link pn-active" href="companies/HPG.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">Hòa Phát (HPG)</span></a><a class="pn-link" href="companies/MBB.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">MBB (Ngân Hàng)</span></a><a class="pn-link" href="companies/VHM.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Vinhomes (VHM)</span></a><a class="pn-link" href="companies/IDC.html"><span class="material-symbols-outlined">warehouse</span><span class="pn-link-text">IDICO (IDC)</span></a><a class="pn-link" href="bat-dong-san.html"><span class="material-symbols-outlined">domain</span><span class="pn-link-text">Bất Động Sản (75)</span></a><a class="pn-link" href="duoc-pham.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm (17)</span></a></nav><div class="pn-group">Dữ Liệu</div><nav class="pn-nav"><a class="pn-link" href="data/valuation_registry.csv" target="_blank" rel="noopener"><span class="material-symbols-outlined">verified_user</span><span class="pn-link-text">Đối Soát Dữ Liệu SSOT</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>SSOT</span><b>READY</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Buffer Sync</span><b>99.98%</b></div></div></aside><div class="wrap">
+<!-- CANONICAL_BANNER -->
+<div style="background: #181c22; border: 1px solid #3c4a42; border-left: 4px solid #4edea3; padding: 12px 16px; margin: 16px 0; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span class="material-symbols-outlined" style="color: #4edea3; font-size: 20px;">verified</span>
+    <span style="font-size: 13px; color: #dfe2eb;"><strong>Báo Cáo Doanh Nghiệp Chuẩn 5 Tầng</strong> — Dữ liệu SSOT, biểu đồ phân tích và Cổng tra cứu BCTC trực tuyến đã được tích hợp đầy đủ.</span>
+  </div>
+  <a href="companies/HPG.html" style="background: #4edea3; color: #0a0e14; padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+    <span>Xem Báo Cáo HPG Chuẩn</span>
+    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
+  </a>
+</div>
+
 
 <!-- Terminal Window Top Bar -->
 <div class="terminal-top-strip">
@@ -259,22 +300,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 </div>
 
 <!-- Global Portal Navigation Bar -->
-<nav class="portal-nav-bar">
-  <div class="portal-nav-brand">
-    <span class="cli-prompt">&gt;_</span>
-    <span class="portal-badge-vn">[VN-CONSOLE]</span>
-    <span class="portal-title-text">FINANCIAL INTELLIGENCE v2.1</span>
-  </div>
-  <div class="portal-nav-links">
-    <a href="index.html" class="portal-nav-item">[01] TỔNG QUAN</a>
-    <a href="bat-dong-san.html" class="portal-nav-item">[02] BẤT ĐỘNG SẢN (75)</a>
-    <a href="duoc-pham.html" class="portal-nav-item">[03] DƯỢC PHẨM (17)</a>
-    <a href="hpg-deepdive.html" class="portal-nav-item active">[04] HÒA PHÁT (HPG)</a>
-    <a href="mbb-deepdive.html" class="portal-nav-item">[05] MBB (NGÂN HÀNG)</a>
-    <a href="vhm-deepdive.html" class="portal-nav-item">[06] VINHOMES (VHM)</a>
-    <a href="idc-deepdive.html" class="portal-nav-item">[07] IDICO (IDC)</a>
-  </div>
-</nav>
+
 
 <header>
   <div class="cli-badge">[SƠ BỘ · PRELIMINARY] · 2.2.0</div>
@@ -593,4 +619,4 @@ html, body { max-width: 100%; overflow-x: hidden; }
 })();
 </script>
 
-</div></body></html>
+</div><script src="assets/portal-nav.js" defer></script></body></html>

@@ -38,60 +38,12 @@
       }
     };
   </script>
-</head>
+<link rel="stylesheet" href="../assets/portal-nav.css"/></head>
 
-<body class="bg-surface font-sans text-on-surface antialiased">
+<body class="bg-surface font-sans text-on-surface antialiased pn-has-sidebar"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Giao Dịch</div><nav class="pn-nav"><a class="pn-link" href="../index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link pn-amber" href="../top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top Cơ Hội Định Lượng</span></a><a class="pn-link" href="../screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Lọc Định Lượng CANSLIM</span></a><a class="pn-link" href="../sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Chu Kỳ Ngành ICB</span></a><a class="pn-link pn-cyan" href="../filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC</span></a></nav><div class="pn-group">Báo Cáo Chuyên Sâu</div><nav class="pn-nav"><a class="pn-link" href="../companies/HPG.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">Hòa Phát (HPG)</span></a><a class="pn-link" href="../companies/MBB.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">MBB (Ngân Hàng)</span></a><a class="pn-link" href="../companies/VHM.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Vinhomes (VHM)</span></a><a class="pn-link" href="../companies/IDC.html"><span class="material-symbols-outlined">warehouse</span><span class="pn-link-text">IDICO (IDC)</span></a><a class="pn-link" href="../bat-dong-san.html"><span class="material-symbols-outlined">domain</span><span class="pn-link-text">Bất Động Sản (75)</span></a><a class="pn-link" href="../duoc-pham.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm (17)</span></a></nav><div class="pn-group">Dữ Liệu</div><nav class="pn-nav"><a class="pn-link" href="../data/valuation_registry.csv" target="_blank" rel="noopener"><span class="material-symbols-outlined">verified_user</span><span class="pn-link-text">Đối Soát Dữ Liệu SSOT</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>SSOT</span><b>READY</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Buffer Sync</span><b>99.98%</b></div></div></aside>
 
-  <!-- SIDEBAR NAVIGATION -->
-  <aside class="fixed left-0 top-0 h-full w-56 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
-    <div class="flex flex-col">
-      <div class="h-14 px-4 flex items-center gap-2 bg-surface-container-lowest">
-        <span class="material-symbols-outlined text-primary text-xl">analytics</span>
-        <span class="text-xs text-on-surface font-bold uppercase tracking-wider">Workspace Terminal</span>
-      </div>
-      <div class="px-4 py-2"><span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-semibold">Phân Hệ Giao Dịch</span></div>
-      <nav class="px-2 flex flex-col gap-1">
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../index.html">
-          <span class="material-symbols-outlined text-lg">monitoring</span>
-          <span>Tổng Quan VN-Index</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../top-opportunities.html">
-          <span class="material-symbols-outlined text-lg text-amber-400">military_tech</span>
-          <span>Top Cơ Hội Định Lượng</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../screener.html">
-          <span class="material-symbols-outlined text-lg">filter_alt</span>
-          <span>Lọc Toàn Thị Trường (1.522 Mã)</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../sectors.html">
-          <span class="material-symbols-outlined text-lg">query_stats</span>
-          <span>Chu Kỳ 20 Nhóm Ngành</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../filings.html">
-          <span class="material-symbols-outlined text-lg text-secondary">folder_open</span>
-          <span>Kho Cáo Bạch & BCTC (16.546 File)</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../data/valuation_registry.csv" target="_blank">
-          <span class="material-symbols-outlined text-lg">verified_user</span>
-          <span>Đối Soát Dữ Liệu SSOT</span>
-        </a>
-      </nav>
-    </div>
-    
-    <div class="p-3 bg-surface-container-lowest m-2 rounded">
-      <div class="flex items-center justify-between text-on-surface-variant mb-1 text-[10px]">
-        <span>HỒ SƠ MÃ CK</span>
-        <span class="text-primary font-mono font-bold">GHC</span>
-      </div>
-      <div class="w-full bg-surface-container-high h-1 rounded overflow-hidden">
-        <div class="bg-primary h-full w-full"></div>
-      </div>
-      <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant/70">
-        <span>Sàn: UPCOM</span>
-        <span class="text-secondary font-mono">POWER_ENERGY</span>
-      </div>
-    </div>
-  </aside>
+  
+  
 
   <!-- MAIN WRAPPER -->
   <div class="pl-56">
@@ -493,5 +445,5 @@
 
     </main>
   </div>
-</body>
+<script src="../assets/portal-nav.js" defer></script></body>
 </html>

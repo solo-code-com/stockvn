@@ -9,12 +9,15 @@ Tuân thủ 100% chuẩn giao diện Console 8-bit Minimalist:
 - Khớp chuẩn consistency data-vfi
 """
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import portal_layout
 OUT = ROOT / "report/mbb-deepdive.html"
 
 CSS = """
@@ -598,6 +601,7 @@ def main():
 {chart_js}
 </div></body></html>"""
     html = html.replace("<table>", '<div class="table-scroll"><table>').replace("</table>", "</table></div>")
+    html = portal_layout.inject(html, active="mbb-deepdive", prefix="", terminal=True)
     OUT.write_text(html, encoding="utf-8")
     print("[OK]", OUT)
 

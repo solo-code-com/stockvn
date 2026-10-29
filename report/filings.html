@@ -43,60 +43,12 @@
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-thumb { background: #31353c; border-radius: 3px; }
   </style>
-</head>
+<link rel="stylesheet" href="assets/portal-nav.css"/></head>
 
-<body class="bg-surface font-sans text-on-surface antialiased">
+<body class="bg-surface font-sans text-on-surface antialiased pn-has-sidebar"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Giao Dịch</div><nav class="pn-nav"><a class="pn-link" href="index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link pn-amber" href="top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top Cơ Hội Định Lượng</span></a><a class="pn-link" href="screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Lọc Định Lượng CANSLIM</span></a><a class="pn-link" href="sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Chu Kỳ Ngành ICB</span></a><a class="pn-link pn-cyan pn-active" href="filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC</span></a></nav><div class="pn-group">Báo Cáo Chuyên Sâu</div><nav class="pn-nav"><a class="pn-link" href="companies/HPG.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">Hòa Phát (HPG)</span></a><a class="pn-link" href="companies/MBB.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">MBB (Ngân Hàng)</span></a><a class="pn-link" href="companies/VHM.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Vinhomes (VHM)</span></a><a class="pn-link" href="companies/IDC.html"><span class="material-symbols-outlined">warehouse</span><span class="pn-link-text">IDICO (IDC)</span></a><a class="pn-link" href="bat-dong-san.html"><span class="material-symbols-outlined">domain</span><span class="pn-link-text">Bất Động Sản (75)</span></a><a class="pn-link" href="duoc-pham.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm (17)</span></a></nav><div class="pn-group">Dữ Liệu</div><nav class="pn-nav"><a class="pn-link" href="data/valuation_registry.csv" target="_blank" rel="noopener"><span class="material-symbols-outlined">verified_user</span><span class="pn-link-text">Đối Soát Dữ Liệu SSOT</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>SSOT</span><b>READY</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Buffer Sync</span><b>99.98%</b></div></div></aside>
 
-  <!-- SIDEBAR NAVIGATION -->
-  <aside class="fixed left-0 top-0 h-full w-56 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
-    <div class="flex flex-col">
-      <div class="h-14 px-4 flex items-center gap-2 bg-surface-container-lowest">
-        <span class="material-symbols-outlined text-primary text-xl">analytics</span>
-        <span class="text-xs text-on-surface font-bold uppercase tracking-wider">Workspace Terminal</span>
-      </div>
-      <div class="px-4 py-2"><span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-semibold">Phân Hệ Giao Dịch</span></div>
-      <nav class="px-2 flex flex-col gap-1">
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="index.html">
-          <span class="material-symbols-outlined text-lg">monitoring</span>
-          <span>Tổng Quan VN-Index</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="top-opportunities.html">
-          <span class="material-symbols-outlined text-lg text-amber-400">military_tech</span>
-          <span>Top Cơ Hội Định Lượng</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="screener.html">
-          <span class="material-symbols-outlined text-lg">filter_alt</span>
-          <span>Lọc Toàn Thị Trường (1.522 Mã)</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="sectors.html">
-          <span class="material-symbols-outlined text-lg">query_stats</span>
-          <span>Chu Kỳ 20 Nhóm Ngành</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-high text-primary font-semibold text-xs transition-colors" href="filings.html">
-          <span class="material-symbols-outlined text-lg">folder_open</span>
-          <span>Kho Cáo Bạch & BCTC (16.546 File)</span>
-        </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="data/valuation_registry.csv" target="_blank">
-          <span class="material-symbols-outlined text-lg">verified_user</span>
-          <span>Đối Soát Dữ Liệu SSOT</span>
-        </a>
-      </nav>
-    </div>
-    
-    <div class="p-3 bg-surface-container-lowest m-2 rounded">
-      <div class="flex items-center justify-between text-on-surface-variant mb-1 text-[10px]">
-        <span>KHO DỮ LIỆU PDF</span>
-        <span class="text-primary font-mono font-bold">134 GB</span>
-      </div>
-      <div class="w-full bg-surface-container-high h-1 rounded overflow-hidden">
-        <div class="bg-secondary h-full w-full"></div>
-      </div>
-      <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant/70">
-        <span>Độ phủ: 1.505 Mã CP</span>
-        <span class="text-secondary font-mono">16.546 Files</span>
-      </div>
-    </div>
-  </aside>
+  
+  
 
   <!-- MAIN WRAPPER -->
   <div class="pl-56">
@@ -223,8 +175,8 @@
                 <th class="px-4 py-3 text-center">Soát Xét</th>
                 <th class="px-4 py-3 text-center">BCTC Quý</th>
                 <th class="px-4 py-3 text-center">Bản Cáo Bạch</th>
-                <th class="px-4 py-3">Hồ Sơ Minh Bạch & Văn Bản</th>
-                <th class="px-4 py-3 text-center">Báo Cáo & Tra Cứu Trực Tuyến</th>
+                <th class="px-4 py-3">Hồ Sơ Mẫu Đại Diện</th>
+                <th class="px-4 py-3 text-center">Lệnh Tra Cứu CLI</th>
               </tr>
             </thead>
             <tbody id="filings-tbody" class="divide-y divide-outline-variant/10">
@@ -330,21 +282,13 @@
       }
 
       tbody.innerHTML = pageItems.map(item => {
-        let docBadge = '';
-        if (item.audit_files > 0) {
-          docBadge = '<span class="px-1.5 py-0.5 bg-amber-400/10 text-amber-300 font-mono text-[9px] rounded font-bold mr-1 whitespace-nowrap">ĐÃ KIỂM TOÁN</span>';
-        } else if (item.review_files > 0) {
-          docBadge = '<span class="px-1.5 py-0.5 bg-secondary/10 text-secondary font-mono text-[9px] rounded font-bold mr-1 whitespace-nowrap">SOÁT XÉT</span>';
-        }
-        
-        let sampleDocName = 'Hồ sơ công bố thông tin điện tử UBCKNN';
-        if (item.sample_files && item.sample_files.length > 0) {
-          sampleDocName = item.sample_files[0].replace(/^[A-Z0-9]+_[0-9]+_/, '').replace(/\.pdf$/i, '').replace(/_/g, ' ');
-          if (sampleDocName.length > 35) sampleDocName = sampleDocName.substring(0, 33) + '...';
-        }
+        const sampleText = item.sample_files && item.sample_files.length > 0 
+          ? item.sample_files[0] 
+          : 'downloads_ssc/' + item.symbol + '_*.pdf';
 
-        const linkHtml = `<a href="companies/${item.symbol}.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono text-xs">${item.symbol} <span class="material-symbols-outlined text-[11px]">open_in_new</span></a>`;
-        const exLower = (item.exchange || 'hose').toLowerCase();
+        const linkHtml = item.has_report 
+          ? `<a href="companies/${item.symbol}.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono text-xs">${item.symbol} <span class="material-symbols-outlined text-[11px]">open_in_new</span></a>`
+          : `<span class="font-bold text-on-surface font-mono text-xs">${item.symbol}</span>`;
 
         return `
           <tr class="hover:bg-surface-container-high transition-colors">
@@ -376,17 +320,12 @@
               <span class="font-mono text-xs text-primary font-semibold">${item.prospectus_files || 0}</span>
             </td>
             <td class="px-4 py-2.5">
-              <div class="flex items-center gap-1">
-                ${docBadge}
-                <span class="text-[11px] text-on-surface-variant truncate max-w-[200px]" title="${sampleDocName}">${sampleDocName}</span>
-              </div>
+              <span class="text-[10px] font-mono text-on-surface-variant/80 block truncate max-w-[220px]" title="${sampleText}">${sampleText}</span>
             </td>
             <td class="px-4 py-2.5 text-center whitespace-nowrap">
-              <div class="flex items-center justify-center gap-1.5">
-                <a href="companies/${item.symbol}.html" class="px-2 py-1 bg-primary/20 text-primary hover:bg-primary hover:text-surface rounded text-[10px] font-bold transition-colors">Xem Báo Cáo</a>
-                <a href="https://s.cafef.vn/${exLower}/${item.symbol}.chn#bctc" target="_blank" rel="noopener" class="px-1.5 py-1 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem BCTC & Cáo bạch online trên CafeF">CafeF</a>
-                <a href="https://finance.vietstock.vn/${item.symbol}/tai-chinh.htm" target="_blank" rel="noopener" class="px-1.5 py-1 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem hồ sơ tài chính Vietstock">Vietstock</a>
-              </div>
+              <code class="px-2 py-1 bg-surface-container rounded text-[10px] text-primary font-mono cursor-pointer hover:bg-surface-container-highest" title="Lệnh tra cứu" onclick="navigator.clipboard.writeText('python scripts/query_stock.py --ticker ${item.symbol}'); alert('Đã sao chép lệnh CLI!');">
+                query --ticker ${item.symbol}
+              </code>
             </td>
           </tr>
         `;
@@ -442,20 +381,7 @@
       }
     });
 
-        // Auto-filter by URL parameters (e.g. ?search=HPG or ?sector=BANK)
-    const urlParams = new URLSearchParams(window.location.search);
-    const qSearch = urlParams.get('search');
-    const qSector = urlParams.get('sector');
-    if (qSearch) {
-      const el = document.getElementById('filing-search');
-      if (el) el.value = qSearch;
-    }
-    if (qSector) {
-      const el = document.getElementById('filing-sector');
-      if (el) el.value = qSector;
-    }
-
     applyFilingFilters();
   </script>
-</body>
+<script src="assets/portal-nav.js" defer></script></body>
 </html>

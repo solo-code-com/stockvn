@@ -547,8 +547,11 @@ bds_mod = bds_mod.replace("5.230.000 Tỷ VNĐ", "5.230 nghìn tỷ VNĐ")
 # Theme sync + resize + orientationchange đã có sẵn trong nguồn
 # BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html; không chèn lại để tránh trùng const saved/savedTheme.
 
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import portal_layout as _pl
 with open(os.path.join(REPORT_DIR, "bat-dong-san.html"), "w", encoding="utf-8") as f:
-    f.write(bds_mod)
+    f.write(_pl.inject(bds_mod, active="bat-dong-san", prefix="", terminal=True))
 print("[OK] Generated report/bat-dong-san.html (Idempotent, Full CSS Nav, Target .table-responsive, Normalized VNĐ)")
 
 # ==============================================================================

@@ -29,11 +29,9 @@ LOCAL_PACKAGES = os.path.join(WORKSPACE_DIR, ".local_packages")
 SCRIPTS_DIR = os.path.join(WORKSPACE_DIR, "scripts")
 
 current_pythonpath = os.environ.get("PYTHONPATH", "")
-extra_paths = [WORKSPACE_DIR, LOCAL_PACKAGES, SCRIPTS_DIR]
+extra_paths = [WORKSPACE_DIR, SCRIPTS_DIR]
 new_pythonpath = os.pathsep.join(extra_paths + ([current_pythonpath] if current_pythonpath else []))
 os.environ["PYTHONPATH"] = new_pythonpath
-if LOCAL_PACKAGES not in sys.path:
-    sys.path.insert(0, LOCAL_PACKAGES)
 if WORKSPACE_DIR not in sys.path:
     sys.path.insert(0, WORKSPACE_DIR)
 if SCRIPTS_DIR not in sys.path:

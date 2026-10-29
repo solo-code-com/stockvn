@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Chương trình Phân Tích & Biên Dịch Toàn Bộ 20 Nhóm Ngành ICB & 1.522 Mã Cổ Phiếu
 Cùng Kho 16.546 File Cáo Bạch & BCTC UBCKNN
@@ -10,9 +9,13 @@ Sinh ra:
 
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json
-import re
+import sys
+
 import pandas as pd
+import portal_layout
 import yaml
 
 WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -78,12 +81,12 @@ if not os.path.exists(master_csv):
     os.system("PYTHONPATH=.local_packages:scripts:. python3 scripts/build_all_sectors_master.py")
 
 df_all = pd.read_csv(master_csv)
-with open(os.path.join(DATA_DIR, "market_1522_summary.json"), "r", encoding="utf-8") as f:
+with open(os.path.join(DATA_DIR, "market_1522_summary.json"), encoding="utf-8") as f:
     market_1522 = json.load(f)
 
 filings_json_path = os.path.join(DATA_DIR, "filings_summary.json")
 if os.path.exists(filings_json_path):
-    with open(filings_json_path, "r", encoding="utf-8") as f:
+    with open(filings_json_path, encoding="utf-8") as f:
         filings_data = json.load(f)
 else:
     filings_data = []
@@ -339,7 +342,7 @@ for sc in sorted_sec_codes:
     })
     stocks = sector_groups[sc]
     stocks_sorted = sorted(stocks, key=lambda s: s.get('volume', 0), reverse=True)
-    
+
     # Tính toán trung bình ngành
     prices = [s['latest_close'] for s in stocks if s['latest_close'] > 0]
     avg_price = sum(prices) / len(prices) if prices else 0
@@ -347,7 +350,7 @@ for sc in sorted_sec_codes:
     total_filings = sum(s.get('total_pdf_filings', 0) for s in stocks)
     gainers = sum(1 for s in stocks if s.get('change_pct_1d', 0) > 0)
     losers = sum(1 for s in stocks if s.get('change_pct_1d', 0) < 0)
-    
+
     # Tạo các hàng bảng
     table_rows = []
     for s in stocks_sorted:
@@ -363,18 +366,18 @@ for sc in sorted_sec_codes:
         n_bctc = s.get('bctc_filings', 0)
         n_prosp = s.get('prospectus_filings', 0)
         has_rep = s.get('has_report', False)
-        
+
         chg_cls = "text-primary font-bold" if chg > 0 else ("text-error font-bold" if chg < 0 else "text-on-surface-variant")
         chg_sign = "+" if chg > 0 else ""
         dd_cls = "text-error font-semibold" if dd52 <= -30 else ("text-amber-400" if dd52 <= -15 else "text-primary")
         ma_badge = '<span class="px-1.5 py-0.5 bg-primary/10 text-primary rounded text-[9px] font-mono">Trên MA50</span>' if above_ma50 else '<span class="px-1.5 py-0.5 bg-error/10 text-error rounded text-[9px] font-mono">Dưới MA50</span>'
-        
+
         # Link chi tiết
         if has_rep:
             link_html = f'<a href="companies/{sym}.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono text-xs">{sym} <span class="material-symbols-outlined text-[12px]">open_in_new</span></a>'
         else:
             link_html = f'<span class="font-bold text-on-surface font-mono text-xs">{sym}</span>'
-            
+
         pdf_badge = f'<span class="px-1.5 py-0.5 bg-surface-container-high text-secondary rounded text-[10px] font-mono" title="{n_bctc} BCTC, {n_prosp} Cáo bạch">{n_pdf} files</span>' if n_pdf > 0 else '<span class="text-on-surface-variant/40 text-[10px] font-mono">-</span>'
 
         pe_val = f"{s['pe']}x" if s.get('pe') else "-"
@@ -683,6 +686,7 @@ sectors_page_html = f"""<!DOCTYPE html>
 """
 
 sectors_page_html = clean_compliance_terms(sectors_page_html)
+sectors_page_html = portal_layout.inject(sectors_page_html, active="sectors", prefix="")
 with open(os.path.join(REPORT_DIR, "sectors.html"), "w", encoding="utf-8") as f:
     f.write(sectors_page_html)
 print("[OK] Đã biên dịch xong report/sectors.html bao phủ toàn bộ 20 ngành & 1.522 mã!")
@@ -992,6 +996,11 @@ screener_html = f"""<!DOCTYPE html>
       const secSelect = document.getElementById('filter-sector');
       if (secSelect) secSelect.value = initialSector;
     }}
+    const initialSearch = urlParams.get('search');
+    if (initialSearch) {{
+      const sInput = document.getElementById('filter-search');
+      if (sInput) sInput.value = initialSearch;
+    }}
 
     function applyFilters() {{
       const search = document.getElementById('filter-search').value.trim().toLowerCase();
@@ -1203,6 +1212,7 @@ screener_html = f"""<!DOCTYPE html>
 """
 
 screener_html = clean_compliance_terms(screener_html)
+screener_html = portal_layout.inject(screener_html, active="screener", prefix="")
 with open(os.path.join(REPORT_DIR, "screener.html"), "w", encoding="utf-8") as f:
     f.write(screener_html)
 print("[OK] Đã biên dịch xong report/screener.html với 1.522 mã và bộ lọc động siêu tốc!")
@@ -1637,6 +1647,7 @@ filings_page_html = f"""<!DOCTYPE html>
 """
 
 filings_page_html = clean_compliance_terms(filings_page_html)
+filings_page_html = portal_layout.inject(filings_page_html, active="filings", prefix="")
 with open(os.path.join(REPORT_DIR, "filings.html"), "w", encoding="utf-8") as f:
     f.write(filings_page_html)
 print("[OK] Đã biên dịch xong report/filings.html bao phủ kho 16.546 file PDF và 1.505 mã!")
