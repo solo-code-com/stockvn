@@ -71,7 +71,7 @@
           <span class="material-symbols-outlined text-lg text-secondary">folder_open</span>
           <span>Kho Cáo Bạch & BCTC (16.546 File)</span>
         </a>
-        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../../output/valuation_registry.csv" target="_blank">
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../data/valuation_registry.csv" target="_blank">
           <span class="material-symbols-outlined text-lg">verified_user</span>
           <span>Đối Soát Dữ Liệu SSOT</span>
         </a>
@@ -208,305 +208,668 @@
         </div>
       </div>
 
-      <!-- OFFICIAL DISCLOSURE & PDF FILINGS MODULE -->
-      <div class="bg-surface-container-low p-6 rounded border border-outline-variant/30 flex flex-col gap-4">
+      <!-- OFFICIAL DISCLOSURE & LIVE FILINGS MODULE -->
+      <div class="bg-surface-container-low p-6 rounded border border-outline-variant/30 flex flex-col gap-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant/30 pb-3">
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-secondary text-xl">folder_open</span>
-            <h2 class="text-base font-bold text-on-surface">Kho Hồ Sơ Cáo Bạch & Báo Cáo Tài Chính Kiểm Toán UBCKNN</h2>
+            <h2 class="text-base font-bold text-on-surface">Cổng Tra Cứu Công Bố Thông Tin & Báo Cáo Tài Chính Trực Tuyến</h2>
           </div>
           <div class="flex items-center gap-2 text-xs font-mono">
-            <span class="text-on-surface-variant">Lưu trữ: <strong class="text-secondary">27 files</strong></span>
+            <span class="text-on-surface-variant">Lưu trữ đối soát: <strong class="text-secondary">27 văn bản</strong></span>
           </div>
         </div>
 
-        <p class="text-xs text-on-surface-variant">
-          Các tài liệu PDF bên dưới được hệ thống tải và đồng bộ trực tiếp từ cổng công bố thông tin Ủy ban Chứng khoán Nhà nước (UBCKNN), Sở GDCK TP.HCM (HOSE) và Sở GDCK Hà Nội (HNX).
-        </p>
+        <!-- QUICK ACCESS OFFICIAL PORTALS -->
+        <div>
+          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider block mb-2 font-mono">Liên Kết Tra Cứu Trực Tuyến Chính Thức (1-Click Online Access)</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <a href="https://congbothongtin.ssc.gov.vn" target="_blank" rel="noopener" class="p-3 bg-surface-container hover:bg-surface-container-high transition-colors rounded border border-outline-variant/30 flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">
+                <span class="material-symbols-outlined text-lg">account_balance</span>
+              </div>
+              <div class="overflow-hidden">
+                <span class="text-xs font-bold text-on-surface block truncate">Cổng UBCKNN</span>
+                <span class="text-[10px] text-on-surface-variant truncate block">Cơ quan quản lý TTCK</span>
+              </div>
+            </a>
 
-        <div class="overflow-x-auto rounded border border-outline-variant/20 max-h-[420px] overflow-y-auto">
-          <table class="w-full text-left font-sans">
-            <thead class="bg-surface-container text-on-surface-variant text-[10px] uppercase font-mono sticky top-0">
-              <tr>
-                <th class="px-3 py-2 text-center w-10">STT</th>
-                <th class="px-3 py-2">Tên File Tài Liệu PDF</th>
-                <th class="px-3 py-2 text-center">Phân Loại Hồ Sơ</th>
-                <th class="px-3 py-2 text-center">Đường Dẫn Lưu Trữ</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-outline-variant/10">
-              
+            <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="p-3 bg-surface-container hover:bg-surface-container-high transition-colors rounded border border-outline-variant/30 flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-secondary/10 flex items-center justify-center text-secondary font-bold">
+                <span class="material-symbols-outlined text-lg">description</span>
+              </div>
+              <div class="overflow-hidden">
+                <span class="text-xs font-bold text-on-surface block truncate">CafeF - BCTC & Cáo Bạch</span>
+                <span class="text-[10px] text-on-surface-variant truncate block">Hồ sơ online PVS</span>
+              </div>
+            </a>
+
+            <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="p-3 bg-surface-container hover:bg-surface-container-high transition-colors rounded border border-outline-variant/30 flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-amber-400/10 flex items-center justify-center text-amber-400 font-bold">
+                <span class="material-symbols-outlined text-lg">analytics</span>
+              </div>
+              <div class="overflow-hidden">
+                <span class="text-xs font-bold text-on-surface block truncate">Vietstock Finance</span>
+                <span class="text-[10px] text-on-surface-variant truncate block">BCTC & Chỉ số tài chính</span>
+              </div>
+            </a>
+
+            <a href="https://hnx.vn/vi-vn/cophieu-etfs/chi-tiet-chung-khoan-hnx-PVS.html" target="_blank" rel="noopener" class="p-3 bg-surface-container hover:bg-surface-container-high transition-colors rounded border border-outline-variant/30 flex items-center gap-3">
+              <div class="w-8 h-8 rounded bg-surface-container-highest flex items-center justify-center text-on-surface font-bold">
+                <span class="material-symbols-outlined text-lg">domain</span>
+              </div>
+              <div class="overflow-hidden">
+                <span class="text-xs font-bold text-on-surface block truncate">Sở GDCK HNX</span>
+                <span class="text-[10px] text-on-surface-variant truncate block">Hồ sơ niêm yết chính thức</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- INTERNAL NAVIGATION CONTEXT -->
+        <div class="flex flex-wrap items-center gap-3 py-2 px-3 bg-surface-container rounded border border-outline-variant/20 text-xs">
+          <span class="text-on-surface-variant font-medium">Điều hướng hệ thống:</span>
+          <a href="../filings.html?search=PVS" class="text-secondary hover:underline flex items-center gap-1 font-mono font-semibold">
+            <span class="material-symbols-outlined text-[14px]">search</span>
+            Tra cứu trong Kho 16.546 Hồ sơ BCTC
+          </a>
+          <span class="text-outline-variant/50">|</span>
+          <a href="../sectors.html#sec-OIL_GAS" class="text-primary hover:underline flex items-center gap-1 font-semibold">
+            <span class="material-symbols-outlined text-[14px]">bar_chart</span>
+            So sánh cùng ngành Dầu khí & Năng lượng
+          </a>
+          <span class="text-outline-variant/50">|</span>
+          <a href="../screener.html?sector=OIL_GAS" class="text-amber-400 hover:underline flex items-center gap-1 font-semibold">
+            <span class="material-symbols-outlined text-[14px]">filter_list</span>
+            Bộ lọc cổ phiếu ngành Dầu khí & Năng lượng
+          </a>
+        </div>
+
+        <!-- FILINGS TABLE -->
+        <div>
+          <span class="text-xs font-bold text-on-surface-variant uppercase tracking-wider block mb-2 font-mono">Danh Mục Văn Bản & Trạng Thái Đối Soát</span>
+          <div class="overflow-x-auto rounded border border-outline-variant/20 max-h-[420px] overflow-y-auto">
+            <table class="w-full text-left font-sans">
+              <thead class="bg-surface-container text-on-surface-variant text-[10px] uppercase font-mono sticky top-0">
+                <tr>
+                  <th class="px-3 py-2 text-center w-10">STT</th>
+                  <th class="px-3 py-2">Tên Tài Liệu & Văn Bản Công Bố</th>
+                  <th class="px-3 py-2 text-center">Phân Loại Hồ Sơ</th>
+                  <th class="px-3 py-2 text-center">Cơ Quan Tiếp Nhận</th>
+                  <th class="px-3 py-2 text-center">Xem Trực Tuyến</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/10">
+                
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">1</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_31122025_2025_12_31_2284_PTSCBTK.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>12 31 2284 PTSCBTK</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_31122025_2025_12_31_2284_PTSCBTK.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">2</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_30072025_000000015266754_EN_1247_PTSCBTK_BCTC_Hop_nhat_CIMS_3.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN 1247 PTSCBTK BCTC Hop nhat CIMS 3</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_30072025_000000015266754_EN_1247_PTSCBTK_BCTC_Hop_nhat_CIMS_3.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">3</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_30072025_000000015266012_EN__1246_PTSCBTK_BCTC_MeQ2_CIMS_1_1.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN  1246 PTSCBTK BCTC MeQ2 CIMS 1 1</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_30072025_000000015266012_EN__1246_PTSCBTK_BCTC_MeQ2_CIMS_1_1.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">4</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_29042025_000000014914342_EN_2025_04_29_698_PTSCBTK_CBTT_DINH_KY_BCTC_QUY_1_2024_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[10px] rounded">BCTC QUÝ</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN 2025 04 29 698 PTSCBTK CBTT DINH KY BCTC QUY 1 2024 CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_29042025_000000014914342_EN_2025_04_29_698_PTSCBTK_CBTT_DINH_KY_BCTC_QUY_1_2024_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[10px] rounded whitespace-nowrap">BCTC QUÝ</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">5</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_29042025_000000014909830_2025_04_29_697_PTSCBTK_CBTT_BCTC_Cong_ty_me_Quy_1_2025_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[10px] rounded">BCTC QUÝ</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>2025 04 29 697 PTSCBTK CBTT BCTC Cong ty me Quy 1 2025 CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_29042025_000000014909830_2025_04_29_697_PTSCBTK_CBTT_BCTC_Cong_ty_me_Quy_1_2025_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container-high text-on-surface font-mono text-[10px] rounded whitespace-nowrap">BCTC QUÝ</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">6</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_28092026_EN_otherextraordinarydisclosure_1571PTSCBTK.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN otherextraordinarydisclosure 1571PTSCBTK</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_28092026_EN_otherextraordinarydisclosure_1571PTSCBTK.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">7</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_28012026_000000015796362_EN_FinancialStatements_Q4_2025_133_PTSCBTK.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN FinancialStatements Q4 2025 133 PTSCBTK</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_28012026_000000015796362_EN_FinancialStatements_Q4_2025_133_PTSCBTK.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">8</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_28012026_000000015796096_EN_SeparateFinancialStatements_Q4_2025_132_PTSCBTK.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN SeparateFinancialStatements Q4 2025 132 PTSCBTK</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_28012026_000000015796096_EN_SeparateFinancialStatements_Q4_2025_132_PTSCBTK.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">9</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_26082025_000000015362685_EN_VI_ReviewedInterimConsolidatedFinancialStatements_2025.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN VI ReviewedInterimConsolidatedFinancialStatements 2025</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_26082025_000000015362685_EN_VI_ReviewedInterimConsolidatedFinancialStatements_2025.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">10</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_26082025_000000015362641_EN_VI_ReviewedInterimSeparateFinancialStatements_2025.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN VI ReviewedInterimSeparateFinancialStatements 2025</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_26082025_000000015362641_EN_VI_ReviewedInterimSeparateFinancialStatements_2025.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">11</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_25082026_EN_otherextraordinarydisclosure_1426PTSCBTK_25082026.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN otherextraordinarydisclosure 1426PTSCBTK 25082026</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_25082026_EN_otherextraordinarydisclosure_1426PTSCBTK_25082026.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">12</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_25032026_000000016030140_EN_AuditedConsolidatedFinancialStatements_2025.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-amber-400/10 text-amber-300 font-mono text-[10px] rounded font-bold">BCTC KIỂM TOÁN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN AuditedConsolidatedFinancialStatements 2025</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_25032026_000000016030140_EN_AuditedConsolidatedFinancialStatements_2025.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-amber-400/10 text-amber-300 font-mono text-[10px] rounded font-bold whitespace-nowrap">BCTC KIỂM TOÁN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">13</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_24092026_EN_otherextraordinarydisclosure_1548PTSCBTK_24092026.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN otherextraordinarydisclosure 1548PTSCBTK 24092026</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_24092026_EN_otherextraordinarydisclosure_1548PTSCBTK_24092026.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">14</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_23102025_000000015523271_EN_VIE_FinancialStatements_Q3_2025.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN VIE FinancialStatements Q3 2025</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_23102025_000000015523271_EN_VIE_FinancialStatements_Q3_2025.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">15</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_23102025_000000015523047_EN_VIE_SeparateFinancialStatements_Q3_2025.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN VIE SeparateFinancialStatements Q3 2025</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_23102025_000000015523047_EN_VIE_SeparateFinancialStatements_Q3_2025.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">16</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_22122025_2184_PTSCBTK_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>PTSCBTK CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_22122025_2184_PTSCBTK_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">17</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_20082026_EN_otherextraordinarydisclosure_1398PTSCBTK_LetterofSSC.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN otherextraordinarydisclosure 1398PTSCBTK LetterofSSC</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_20082026_EN_otherextraordinarydisclosure_1398PTSCBTK_LetterofSSC.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">18</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_19032026_000000016008330_2026_03_19_363_PTSCBTK_CBTT_BCTC_Cty_me_Nam_2025_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>2026 03 19 363 PTSCBTK CBTT BCTC Cty me Nam 2025 CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_19032026_000000016008330_2026_03_19_363_PTSCBTK_CBTT_BCTC_Cty_me_Nam_2025_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">19</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_17122025_2163_PTSCBTK_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>PTSCBTK CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_17122025_2163_PTSCBTK_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">20</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_16122025_2025_12_16_2139_PTSCBTK_CBTT_Van_ban_so_8754_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>12 16 2139 PTSCBTK CBTT Van ban so 8754 CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_16122025_2025_12_16_2139_PTSCBTK_CBTT_Van_ban_so_8754_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">21</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_14082026_20260813_1351BCPTSC_IDS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>1351BCPTSC IDS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_14082026_20260813_1351BCPTSC_IDS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">22</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_13112025_2025_11_13_1924_TBPTSC_Thong_bao_ve_Phat_hanh_co_phieu_de_tra_co_tuc_2024_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-primary/10 text-primary font-mono text-[10px] rounded font-bold">BẢN CÁO BẠCH</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>11 13 1924 TBPTSC Thong bao ve Phat hanh co phieu de tra co tuc 2024 CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_13112025_2025_11_13_1924_TBPTSC_Thong_bao_ve_Phat_hanh_co_phieu_de_tra_co_tuc_2024_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-primary/10 text-primary font-mono text-[10px] rounded font-bold whitespace-nowrap">BẢN CÁO BẠCH</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">23</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_11122025_2025_12_11_2107_PTSCBTK_CBTT_BC_KQ_phat_hanh_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-primary/10 text-primary font-mono text-[10px] rounded font-bold">BẢN CÁO BẠCH</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>12 11 2107 PTSCBTK CBTT BC KQ phat hanh CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_11122025_2025_12_11_2107_PTSCBTK_CBTT_BC_KQ_phat_hanh_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-primary/10 text-primary font-mono text-[10px] rounded font-bold whitespace-nowrap">BẢN CÁO BẠCH</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">24</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_10012026_EN_otherextraordinarydisclosure_49_PTSC_BTK.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN otherextraordinarydisclosure 49 PTSC BTK</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_10012026_EN_otherextraordinarydisclosure_49_PTSC_BTK.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">25</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_08122025_2025_12_08_2068_PTSCBTK_CBTT_BC_KQ_PH_va_TB_TD_SLCP_CIMS.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>12 08 2068 PTSCBTK CBTT BC KQ PH va TB TD SLCP CIMS</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_08122025_2025_12_08_2068_PTSCBTK_CBTT_BC_KQ_PH_va_TB_TD_SLCP_CIMS.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">26</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_08052026_000000016334595_EN_SeparateFinancialStatements_Q1_2026_657_PTSCBTK_28042026.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN SeparateFinancialStatements Q1 2026 657 PTSCBTK 28042026</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_08052026_000000016334595_EN_SeparateFinancialStatements_Q1_2026_657_PTSCBTK_28042026.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
 
 <tr class="hover:bg-surface-container-high transition-colors text-xs border-b border-outline-variant/10">
   <td class="px-3 py-2 font-mono text-center text-on-surface-variant w-10">27</td>
-  <td class="px-3 py-2 font-mono text-on-surface break-all">PVS_08052026_000000016331803_EN_ConsolidatedFinancialStatements_Q1_2026_658_PTSCBTK_28042026.pdf</td>
-  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded">CÔNG BỐ THÔNG TIN</span></td>
+  <td class="px-3 py-2 text-on-surface font-medium break-all">
+    <div class="flex flex-col gap-0.5">
+      <span>EN ConsolidatedFinancialStatements Q1 2026 658 PTSCBTK 28042026</span>
+      <span class="text-[10px] font-mono text-on-surface-variant/70">PVS_08052026_000000016331803_EN_ConsolidatedFinancialStatements_Q1_2026_658_PTSCBTK_28042026.pdf</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 bg-surface-container text-on-surface-variant font-mono text-[10px] rounded whitespace-nowrap">CÔNG BỐ THÔNG TIN</span></td>
   <td class="px-3 py-2 text-center whitespace-nowrap">
-    <span class="px-2 py-0.5 bg-surface-container rounded text-primary text-[10px] font-mono">downloads_ssc/</span>
+    <span class="text-xs text-on-surface-variant font-mono">UBCKNN / HNX</span>
+  </td>
+  <td class="px-3 py-2 text-center whitespace-nowrap">
+    <div class="flex items-center justify-center gap-1.5">
+      <a href="https://s.cafef.vn/hnx/PVS.chn#bctc" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-secondary rounded text-[10px] font-mono" title="Xem trên CafeF">CafeF</a>
+      <a href="https://finance.vietstock.vn/PVS/tai-chinh.htm" target="_blank" rel="noopener" class="px-2 py-0.5 bg-surface-container hover:bg-surface-container-highest text-primary rounded text-[10px] font-mono" title="Xem trên Vietstock">Vietstock</a>
+    </div>
   </td>
 </tr>
 
-            </tbody>
-          </table>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
