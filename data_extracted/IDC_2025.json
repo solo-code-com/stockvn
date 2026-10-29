@@ -1,0 +1,339 @@
+{
+  "ticker": "IDC",
+  "period": "2025",
+  "statement_type": "hop_nhat",
+  "audit_status": "kiem_toan",
+  "currency": "VND",
+  "unit": "ty_VND",
+  "source": {
+    "file": "downloads_ssc/IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf",
+    "file_size_bytes": 4825088,
+    "pages_used": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "cross_foot": {
+    "balance_sheet": {
+      "total_assets_code_270": 23201.5,
+      "total_resources_code_440": 23201.5,
+      "liabilities_plus_equity": 23201.5,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    "income_statement": {
+      "net_revenue_10": 8588.1,
+      "cogs_11": 5528.1,
+      "gross_profit_20": 3060.0,
+      "diff": 0.0,
+      "status": "PASS"
+    }
+  },
+  "metrics": {
+    "100": {
+      "name": "Current assets",
+      "value": 9856.8,
+      "raw_vnd": 9856822003191,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "110": {
+      "name": "Cash and cash equivalents",
+      "value": 553.1,
+      "raw_vnd": 553052678239,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "120": {
+      "name": "Short-term investments (Held-to-maturity)",
+      "value": 6807.0,
+      "raw_vnd": 6807014517859,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "130": {
+      "name": "Current accounts receivable",
+      "value": 1157.2,
+      "raw_vnd": 1157155456553,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "131": {
+      "name": "Short-term trade receivables",
+      "value": 782.9,
+      "raw_vnd": 782943925907,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "132": {
+      "name": "Short-term advances to suppliers",
+      "value": 78.7,
+      "raw_vnd": 78698417837,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "136": {
+      "name": "Other short-term receivables",
+      "value": 393.0,
+      "raw_vnd": 393049146108,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "140": {
+      "name": "Inventories",
+      "value": 1298.6,
+      "raw_vnd": 1298623568803,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "200": {
+      "name": "Non-current assets",
+      "value": 13344.7,
+      "raw_vnd": 13344668676332,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "240": {
+      "name": "Long-term assets in progress",
+      "value": 7094.2,
+      "raw_vnd": 7094244324724,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "241": {
+      "name": "Long-term work in progress",
+      "value": 342.4,
+      "raw_vnd": 342417469429,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "242": {
+      "name": "Construction in progress",
+      "value": 6751.8,
+      "raw_vnd": 6751826855295,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "270": {
+      "name": "Total assets",
+      "value": 23201.5,
+      "raw_vnd": 23201490679523,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "300": {
+      "name": "Liabilities",
+      "value": 14938.5,
+      "raw_vnd": 14938459787767,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "310": {
+      "name": "Current liabilities",
+      "value": 5620.5,
+      "raw_vnd": 5620500395796,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "312": {
+      "name": "Short-term advances from customers",
+      "value": 99.9,
+      "raw_vnd": 99901230601,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "318": {
+      "name": "Short-term unearned revenues",
+      "value": 307.1,
+      "raw_vnd": 307062074693,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "320": {
+      "name": "Short-term loans and borrowings",
+      "value": 2611.8,
+      "raw_vnd": 2611815438113,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "330": {
+      "name": "Non-current liabilities",
+      "value": 9318.0,
+      "raw_vnd": 9317959391971,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "336": {
+      "name": "Long-term unearned revenues (tiền thuê đất KCN)",
+      "value": 5529.4,
+      "raw_vnd": 5529375187836,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "338": {
+      "name": "Long-term loans and borrowings",
+      "value": 3265.3,
+      "raw_vnd": 3265348897640,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "400": {
+      "name": "Owners' equity",
+      "value": 8263.0,
+      "raw_vnd": 8263030891756,
+      "page": 13,
+      "confidence": 0.99
+    },
+    "411": {
+      "name": "Share capital",
+      "value": 3795.0,
+      "raw_vnd": 3794988230000,
+      "page": 13,
+      "confidence": 0.99
+    },
+    "421": {
+      "name": "Undistributed earnings",
+      "value": 1722.1,
+      "raw_vnd": 1722111920501,
+      "page": 13,
+      "confidence": 0.99
+    },
+    "429": {
+      "name": "Non-controlling interests",
+      "value": 1803.66,
+      "raw_vnd": 1803656728358,
+      "page": 13,
+      "confidence": 0.99
+    },
+    "10": {
+      "name": "Net revenue from sales and services",
+      "value": 8588.1,
+      "raw_vnd": 8588149771546,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "11": {
+      "name": "Cost of goods sold and services rendered",
+      "value": 5528.1,
+      "raw_vnd": 5528143612263,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "20": {
+      "name": "Gross profit",
+      "value": 3060.0,
+      "raw_vnd": 3060006159283,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "21": {
+      "name": "Finance income",
+      "value": 321.8,
+      "raw_vnd": 321804692647,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "22": {
+      "name": "Finance expenses",
+      "value": 145.6,
+      "raw_vnd": 145565294159,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "23": {
+      "name": "Interest expense",
+      "value": 142.5,
+      "raw_vnd": 142471672836,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "25": {
+      "name": "Selling expenses",
+      "value": 94.9,
+      "raw_vnd": 94936681163,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "26": {
+      "name": "General and administrative expenses",
+      "value": 301.2,
+      "raw_vnd": 301202858982,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "30": {
+      "name": "Operating profit",
+      "value": 2840.2,
+      "raw_vnd": 2840164587311,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "50": {
+      "name": "Accounting profit before tax",
+      "value": 2917.7,
+      "raw_vnd": 2917745400503,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "60": {
+      "name": "Net profit after tax",
+      "value": 2354.1,
+      "raw_vnd": 2354081075050,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "61": {
+      "name": "NPAT attributable to parent shareholders",
+      "value": 1931.8,
+      "raw_vnd": 1931791460452,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "20_ocf": {
+      "name": "Net cash flows from operating activities (OCF)",
+      "value": 3913.9,
+      "raw_vnd": 3913940809873,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "21_capex": {
+      "name": "Purchases and construction of fixed assets (CAPEX)",
+      "value": 793.7,
+      "raw_vnd": 793670943495,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "36": {
+      "name": "Dividends paid",
+      "value": 1300.2,
+      "raw_vnd": 1300232590297,
+      "page": 15,
+      "confidence": 0.99
+    }
+  },
+  "derived": {
+    "equity_parent": 6459.37,
+    "bvps": 17020.79,
+    "interest_bearing_debt": 5877.1,
+    "total_cash": 7360.1,
+    "net_debt": -1483.0,
+    "de_ratio": 0.711,
+    "receivables_other_ratio": 0.0169,
+    "inventory_ratio": 0.056,
+    "wip_ratio": 0.3617,
+    "backlog_conversion": 0.0769,
+    "unearned_revenue_total": 5836.5,
+    "fcf": 3120.2
+  },
+  "notes": [
+    "BCTC tiếng Anh do Ernst & Young (EY) kiểm toán độc lập.",
+    "Điểm đặc biệt vượt trội của IDC: Khoản Doanh thu chưa thực hiện dài hạn (Mã 336) lên đến 5.529,4 tỷ VNĐ, phản ánh dòng tiền thuê đất KCN trả trước 30-50 năm cực kỳ an toàn.",
+    "Tiền gửi ngắn hạn (Mã 120) đạt 6.807,0 tỷ VNĐ. Tổng tiền và tiền gửi đạt 7.360,1 tỷ VNĐ, lớn hơn tổng nợ vay chịu lãi 5.877,1 tỷ VNĐ (Net Cash âm -1.483,0 tỷ - tức doanh nghiệp dư tiền ròng!).",
+    "OCF đạt 3.913,9 tỷ VNĐ, CAPEX 793,7 tỷ VNĐ, tạo ra FCF dương khổng lồ 3.120,2 tỷ VNĐ.",
+    "Cổ tức tiền mặt chi trả thực tế trong năm 2025 đạt 1.300,2 tỷ VNĐ."
+  ]
+}

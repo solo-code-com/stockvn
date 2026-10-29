@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "errors": [],
+  "warnings": [
+    "report\\duoc-pham.html: chưa có data-vfi",
+    "report\\index.html: chưa có data-vfi"
+  ]
+}

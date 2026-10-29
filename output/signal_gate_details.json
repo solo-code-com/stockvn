@@ -1,0 +1,436 @@
+{
+  "version": "2.2.0",
+  "results": [
+    {
+      "ticker": "HPG",
+      "sector": "STEEL",
+      "price_close": 20550.0,
+      "fv_base": 31800.0,
+      "mos_pct": 35.38,
+      "gate_status": "FAIL",
+      "gate_reasons": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "PRICE_BELOW_MA50",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "tier_status": {
+        "tier_1": "FAIL",
+        "tier_2": "PASS",
+        "tier_3": "FAIL"
+      },
+      "tier_reasons": {
+        "tier_1": [
+          "CARRY_FORWARD",
+          "EPS_NON_CORE_ANNUALIZED",
+          "FV_KE_G_MISMATCH",
+          "REPORT_NOT_VERIFIED"
+        ],
+        "tier_2": [],
+        "tier_3": [
+          "PRICE_BELOW_MA50"
+        ]
+      },
+      "blocking_flags": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "red_flag_count": 0,
+      "red_flags": [
+        {
+          "id": "RF1",
+          "name": "Ý kiến kiểm toán",
+          "status": "UNVERIFIED",
+          "evidence": "Data extract không lưu audit_opinion (chỉ có audit_status)"
+        },
+        {
+          "id": "RF2",
+          "name": "CFO âm 2 năm",
+          "status": "UNVERIFIED",
+          "evidence": "CFO kỳ này 12641.7 tỷ; thiếu CFO năm trước"
+        },
+        {
+          "id": "RF3",
+          "name": "Tồn kho + phải thu >70% TS",
+          "status": "NOT_TRIGGERED",
+          "evidence": "26.40%"
+        },
+        {
+          "id": "RF4",
+          "name": "Lãi vay dồn tích >10% TS",
+          "status": "UNVERIFIED",
+          "evidence": "Thiếu mã 315/316"
+        },
+        {
+          "id": "RF5",
+          "name": "Pha loãng bù nợ",
+          "status": "UNVERIFIED",
+          "evidence": "Không có dữ liệu nghị quyết/phát hành"
+        },
+        {
+          "id": "RF6",
+          "name": "Giao dịch bên liên quan",
+          "status": "UNVERIFIED",
+          "evidence": "Chưa bóc tách thuyết minh BCC/ủy thác"
+        }
+      ],
+      "z_score": 2.574558,
+      "z_components": {
+        "x1": 0.053533,
+        "x2": 0.196603,
+        "x3": 0.07457,
+        "x4": 1.029853
+      },
+      "ma50": 21173.0,
+      "adtv20_billion": 357.8992,
+      "quick_liquidity_ratio": null,
+      "total_debt_to_assets": 0.3291,
+      "degraded_flags": [
+        "[5/6 CỜ ĐỎ CHƯA XÁC MINH]",
+        "[Z'' VÙNG XÁM — OCF DƯƠNG 1 KỲ]",
+        "[OCF 2 NĂM CHƯA ĐỦ — CHỈ KIỂM TRA KỲ HIỆN TẠI]"
+      ],
+      "report_status": "SƠ BỘ (PRELIMINARY)"
+    },
+    {
+      "ticker": "IDC",
+      "sector": "BDS",
+      "price_close": 33900.0,
+      "fv_base": 48500.0,
+      "mos_pct": 30.1,
+      "gate_status": "FAIL",
+      "gate_reasons": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "tier_status": {
+        "tier_1": "FAIL",
+        "tier_2": "PASS",
+        "tier_3": "PASS"
+      },
+      "tier_reasons": {
+        "tier_1": [
+          "CARRY_FORWARD",
+          "EPS_NON_CORE_ANNUALIZED",
+          "FV_KE_G_MISMATCH",
+          "REPORT_NOT_VERIFIED"
+        ],
+        "tier_2": [],
+        "tier_3": []
+      },
+      "blocking_flags": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "red_flag_count": 0,
+      "red_flags": [
+        {
+          "id": "RF1",
+          "name": "Ý kiến kiểm toán",
+          "status": "UNVERIFIED",
+          "evidence": "Data extract không lưu audit_opinion (chỉ có audit_status)"
+        },
+        {
+          "id": "RF2",
+          "name": "CFO âm 2 năm",
+          "status": "UNVERIFIED",
+          "evidence": "CFO kỳ này 3913.9 tỷ; thiếu CFO năm trước"
+        },
+        {
+          "id": "RF3",
+          "name": "Tồn kho + phải thu >70% TS",
+          "status": "NOT_TRIGGERED",
+          "evidence": "10.58%"
+        },
+        {
+          "id": "RF4",
+          "name": "Lãi vay dồn tích >10% TS",
+          "status": "UNVERIFIED",
+          "evidence": "Thiếu mã 315/316"
+        },
+        {
+          "id": "RF5",
+          "name": "Pha loãng bù nợ",
+          "status": "UNVERIFIED",
+          "evidence": "Không có dữ liệu nghị quyết/phát hành"
+        },
+        {
+          "id": "RF6",
+          "name": "Giao dịch bên liên quan",
+          "status": "UNVERIFIED",
+          "evidence": "Chưa bóc tách thuyết minh BCC/ủy thác"
+        }
+      ],
+      "z_score": 2.906879,
+      "z_components": {
+        "x1": 0.182587,
+        "x2": 0.074224,
+        "x3": 0.131897,
+        "x4": 0.553135
+      },
+      "ma50": 33044.0,
+      "adtv20_billion": 45.4479,
+      "quick_liquidity_ratio": 2.818,
+      "total_debt_to_assets": 0.2533,
+      "degraded_flags": [
+        "[5/6 CỜ ĐỎ CHƯA XÁC MINH]",
+        "[BĐS: THIẾU LỊCH TRÁI PHIẾU — QUICK LIQUIDITY 2.82x]"
+      ],
+      "report_status": "SƠ BỘ (PRELIMINARY)"
+    },
+    {
+      "ticker": "MBB",
+      "sector": "BANK",
+      "price_close": 19700.0,
+      "fv_base": 25500.0,
+      "mos_pct": 22.75,
+      "gate_status": "FAIL",
+      "gate_reasons": [
+        "BANK_CAR_MISSING",
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "MOS_LOW",
+        "PRICE_BELOW_MA50",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "tier_status": {
+        "tier_1": "FAIL",
+        "tier_2": "PASS",
+        "tier_3": "FAIL"
+      },
+      "tier_reasons": {
+        "tier_1": [
+          "BANK_CAR_MISSING",
+          "CARRY_FORWARD",
+          "EPS_NON_CORE_ANNUALIZED",
+          "FV_KE_G_MISMATCH",
+          "REPORT_NOT_VERIFIED",
+          "BANK_CAR_MISSING"
+        ],
+        "tier_2": [],
+        "tier_3": [
+          "MOS_LOW",
+          "PRICE_BELOW_MA50"
+        ]
+      },
+      "blocking_flags": [
+        "BANK_CAR_MISSING",
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "red_flag_count": 0,
+      "red_flags": [],
+      "z_score": null,
+      "z_components": {},
+      "ma50": 19976.52,
+      "adtv20_billion": 224.7012,
+      "quick_liquidity_ratio": null,
+      "total_debt_to_assets": null,
+      "degraded_flags": [
+        "[RED FLAGS KHÔNG ÁP DỤNG NGÂN HÀNG]",
+        "[CHƯA XÁC MINH — THIẾU RWA/CAR]"
+      ],
+      "report_status": "SƠ BỘ (PRELIMINARY)"
+    },
+    {
+      "ticker": "NVL",
+      "sector": "BDS",
+      "price_close": 10750.0,
+      "fv_base": 6200.0,
+      "mos_pct": -73.39,
+      "gate_status": "FAIL",
+      "gate_reasons": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "MOS_LOW",
+        "PRICE_BELOW_MA50",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "tier_status": {
+        "tier_1": "FAIL",
+        "tier_2": "PASS",
+        "tier_3": "FAIL"
+      },
+      "tier_reasons": {
+        "tier_1": [
+          "CARRY_FORWARD",
+          "EPS_NON_CORE_ANNUALIZED",
+          "FV_KE_G_MISMATCH",
+          "REPORT_NOT_VERIFIED"
+        ],
+        "tier_2": [],
+        "tier_3": [
+          "MOS_LOW",
+          "PRICE_BELOW_MA50"
+        ]
+      },
+      "blocking_flags": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "red_flag_count": 1,
+      "red_flags": [
+        {
+          "id": "RF1",
+          "name": "Ý kiến kiểm toán",
+          "status": "UNVERIFIED",
+          "evidence": "Data extract không lưu audit_opinion (chỉ có audit_status)"
+        },
+        {
+          "id": "RF2",
+          "name": "CFO âm 2 năm",
+          "status": "UNVERIFIED",
+          "evidence": "CFO kỳ này -3611.7 tỷ; thiếu CFO năm trước"
+        },
+        {
+          "id": "RF3",
+          "name": "Tồn kho + phải thu >70% TS",
+          "status": "TRIGGERED",
+          "evidence": "72.16%"
+        },
+        {
+          "id": "RF4",
+          "name": "Lãi vay dồn tích >10% TS",
+          "status": "NOT_TRIGGERED",
+          "evidence": "7.71%"
+        },
+        {
+          "id": "RF5",
+          "name": "Pha loãng bù nợ",
+          "status": "UNVERIFIED",
+          "evidence": "Không có dữ liệu nghị quyết/phát hành"
+        },
+        {
+          "id": "RF6",
+          "name": "Giao dịch bên liên quan",
+          "status": "UNVERIFIED",
+          "evidence": "Chưa bóc tách thuyết minh BCC/ủy thác"
+        }
+      ],
+      "z_score": 3.539137,
+      "z_components": {
+        "x1": 0.436104,
+        "x2": 0.077511,
+        "x3": 0.010633,
+        "x4": 0.337286
+      },
+      "ma50": 12142.6,
+      "adtv20_billion": 291.5045,
+      "quick_liquidity_ratio": 0.7921,
+      "total_debt_to_assets": 0.2819,
+      "degraded_flags": [
+        "[4/6 CỜ ĐỎ CHƯA XÁC MINH]",
+        "[BĐS: THIẾU LỊCH TRÁI PHIẾU — QUICK LIQUIDITY 0.79x]"
+      ],
+      "report_status": "SƠ BỘ (PRELIMINARY)"
+    },
+    {
+      "ticker": "VHM",
+      "sector": "BDS",
+      "price_close": 60300.0,
+      "fv_base": 78000.0,
+      "mos_pct": 22.69,
+      "gate_status": "FAIL",
+      "gate_reasons": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "MOS_LOW",
+        "PRICE_BELOW_MA50",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "tier_status": {
+        "tier_1": "FAIL",
+        "tier_2": "PASS",
+        "tier_3": "FAIL"
+      },
+      "tier_reasons": {
+        "tier_1": [
+          "CARRY_FORWARD",
+          "EPS_NON_CORE_ANNUALIZED",
+          "FV_KE_G_MISMATCH",
+          "REPORT_NOT_VERIFIED"
+        ],
+        "tier_2": [],
+        "tier_3": [
+          "MOS_LOW",
+          "PRICE_BELOW_MA50"
+        ]
+      },
+      "blocking_flags": [
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "REPORT_NOT_VERIFIED"
+      ],
+      "red_flag_count": 0,
+      "red_flags": [
+        {
+          "id": "RF1",
+          "name": "Ý kiến kiểm toán",
+          "status": "UNVERIFIED",
+          "evidence": "Data extract không lưu audit_opinion (chỉ có audit_status)"
+        },
+        {
+          "id": "RF2",
+          "name": "CFO âm 2 năm",
+          "status": "UNVERIFIED",
+          "evidence": "CFO kỳ này 41189.1 tỷ; thiếu CFO năm trước"
+        },
+        {
+          "id": "RF3",
+          "name": "Tồn kho + phải thu >70% TS",
+          "status": "NOT_TRIGGERED",
+          "evidence": "44.60%"
+        },
+        {
+          "id": "RF4",
+          "name": "Lãi vay dồn tích >10% TS",
+          "status": "NOT_TRIGGERED",
+          "evidence": "7.72%"
+        },
+        {
+          "id": "RF5",
+          "name": "Pha loãng bù nợ",
+          "status": "UNVERIFIED",
+          "evidence": "Không có dữ liệu nghị quyết/phát hành"
+        },
+        {
+          "id": "RF6",
+          "name": "Giao dịch bên liên quan",
+          "status": "UNVERIFIED",
+          "evidence": "Chưa bóc tách thuyết minh BCC/ủy thác"
+        }
+      ],
+      "z_score": 2.668895,
+      "z_components": {
+        "x1": 0.121595,
+        "x2": 0.257463,
+        "x3": 0.081263,
+        "x4": 0.462677
+      },
+      "ma50": 69676.0,
+      "adtv20_billion": 529.2677,
+      "quick_liquidity_ratio": 1.2039,
+      "total_debt_to_assets": 0.1856,
+      "degraded_flags": [
+        "[4/6 CỜ ĐỎ CHƯA XÁC MINH]",
+        "[BĐS: THIẾU LỊCH TRÁI PHIẾU — QUICK LIQUIDITY 1.20x]"
+      ],
+      "report_status": "SƠ BỘ (PRELIMINARY)"
+    }
+  ]
+}

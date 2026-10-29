@@ -1,0 +1,6 @@
+{
+  "errors": [],
+  "warnings": [],
+  "spec_deviation": "terms_mode=warn (spec rc2: fail)",
+  "disclaimer_spec_deviation": "disclaimer_mode=warn (spec rc2: fail)"
+}

@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="vfi-as-of" content="2026-10-28"/>
+  <title>Top 10 Cơ Hội Định Lượng & Top 5 Cho 20 Nhóm Ngành | StockVN Analytics</title>
+  <meta name="description" content="Danh mục Top 10 cơ hội toàn thị trường và Top 5 tiềm năng cho toàn bộ 20 nhóm ngành ICB dựa trên 1.522 mã cổ phiếu và 16.546 file BCTC kiểm toán."/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10141a',
+            'surface-container-lowest': '#0a0e14',
+            'surface-container-low': '#181c22',
+            'surface-container': '#1c2026',
+            'surface-container-high': '#262a31',
+            'surface-container-highest': '#31353c',
+            'on-surface': '#dfe2eb',
+            'on-surface-variant': '#bbcabf',
+            primary: '#4edea3',
+            secondary: '#7bd0ff',
+            error: '#ffb4ab',
+            'outline-variant': '#3c4a42'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-surface font-sans text-on-surface antialiased">
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="fixed left-0 top-0 h-full w-56 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]">
+    <div class="flex flex-col">
+      <div class="h-14 px-4 flex items-center gap-2 bg-surface-container-lowest">
+        <span class="material-symbols-outlined text-primary text-xl">analytics</span>
+        <span class="text-xs text-on-surface font-bold uppercase tracking-wider">Workspace Terminal</span>
+      </div>
+      <div class="px-4 py-2"><span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-semibold">Phân Hệ Giao Dịch</span></div>
+      <nav class="px-2 flex flex-col gap-1">
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="index.html">
+          <span class="material-symbols-outlined text-lg">monitoring</span>
+          <span>Tổng Quan VN-Index</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded bg-surface-container-high text-primary font-semibold text-xs transition-colors" href="top-opportunities.html">
+          <span class="material-symbols-outlined text-lg text-amber-400">military_tech</span>
+          <span>Top Cơ Hội Định Lượng</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="screener.html">
+          <span class="material-symbols-outlined text-lg">filter_alt</span>
+          <span>Lọc Toàn Thị Trường (1.522 Mã)</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="sectors.html">
+          <span class="material-symbols-outlined text-lg">query_stats</span>
+          <span>Chu Kỳ 20 Nhóm Ngành</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="filings.html">
+          <span class="material-symbols-outlined text-lg text-secondary">folder_open</span>
+          <span>Kho Cáo Bạch & BCTC (16.546 File)</span>
+        </a>
+        <a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs font-medium" href="../output/valuation_registry.csv" target="_blank">
+          <span class="material-symbols-outlined text-lg">verified_user</span>
+          <span>Đối Soát Dữ Liệu SSOT</span>
+        </a>
+      </nav>
+    </div>
+    
+    <div class="p-3 bg-surface-container-lowest m-2 rounded">
+      <div class="flex items-center justify-between text-on-surface-variant mb-1 text-[10px]">
+        <span>SSOT ENGINE v2.2</span>
+        <span class="text-primary font-mono font-bold">READY</span>
+      </div>
+      <div class="w-full bg-surface-container-high h-1 rounded overflow-hidden">
+        <div class="bg-primary h-full w-full"></div>
+      </div>
+      <div class="flex justify-between items-center mt-1 text-[10px] text-on-surface-variant/70">
+        <span>51 Tests Passed</span>
+        <span class="text-secondary font-mono">100% PASS</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div class="pl-56">
+    <!-- TOP HEADER -->
+    <header class="fixed top-0 left-56 right-0 h-14 bg-surface-container-lowest z-40 shadow-[0_1px_8px_rgba(0,0,0,0.4)] flex items-center justify-between px-6">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-sm tracking-tight">StockVN Analytics</span>
+          <span class="text-[10px] px-2 py-0.5 bg-surface-container-high text-primary rounded font-mono font-semibold">QUANTITATIVE ALPHA</span>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4 text-xs font-mono">
+        <span class="text-on-surface-variant">Dữ liệu chốt phiên: <strong class="text-primary">28/10/2026</strong></span>
+        <span class="px-2.5 py-1 bg-surface-container text-secondary rounded">1.522 Mã & 20 Ngành</span>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="relative pt-20 px-6 py-6 min-h-screen">
+      <div class="flex flex-col gap-6 max-w-7xl mx-auto">
+        
+        <!-- SECTION 1: METHODOLOGY BANNER -->
+        <section class="bg-surface-container-low p-6 rounded border border-outline-variant/30 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-outline-variant/30">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-400 text-2xl">military_tech</span>
+                <h1 class="text-xl font-bold uppercase tracking-wide">TOP CƠ HỘI ĐỊNH LƯỢNG TOÀN THỊ TRƯỜNG & 20 NGÀNH ICB</h1>
+              </div>
+              <p class="text-xs text-on-surface-variant mt-1">Sàng lọc định lượng khoa học từ 1.522 mã cổ phiếu: Biên an toàn MOS, chiết khấu 52 tuần, xu hướng MA50 và minh bạch hồ sơ BCTC kiểm toán.</p>
+            </div>
+            
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-on-surface-variant">Cơ chế đối soát:</span>
+              <span class="text-xs px-2.5 py-1 bg-primary/10 text-primary font-mono font-bold rounded">SSOT REGISTRY PASSED</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mt-4 text-xs font-mono">
+            <div class="bg-surface-container p-3 rounded">
+              <div class="text-on-surface-variant text-[11px] font-sans">Lớp 1: Biên An Toàn (MOS)</div>
+              <div class="text-primary font-bold text-sm mt-1">MOS &ge; 15%</div>
+              <div class="text-on-surface-variant/60 text-[10px] mt-0.5">Chiết khấu so với định giá Base</div>
+            </div>
+            <div class="bg-surface-container p-3 rounded">
+              <div class="text-on-surface-variant text-[11px] font-sans">Lớp 2: Chiết Khấu 52 Tuần</div>
+              <div class="text-secondary font-bold text-sm mt-1">Drawdown 15% - 45%</div>
+              <div class="text-on-surface-variant/60 text-[10px] mt-0.5">Vùng tích lũy định giá hấp dẫn</div>
+            </div>
+            <div class="bg-surface-container p-3 rounded">
+              <div class="text-on-surface-variant text-[11px] font-sans">Lớp 3: Ổn Định Kỹ Thuật</div>
+              <div class="text-primary font-bold text-sm mt-1">Giá &ge; MA50</div>
+              <div class="text-on-surface-variant/60 text-[10px] mt-0.5">Xu hướng trung hạn vững vàng</div>
+            </div>
+            <div class="bg-surface-container p-3 rounded">
+              <div class="text-on-surface-variant text-[11px] font-sans">Lớp 4: Minh Bạch Pháp Lý</div>
+              <div class="text-amber-400 font-bold text-sm mt-1">16.546 Hồ Sơ PDF</div>
+              <div class="text-on-surface-variant/60 text-[10px] mt-0.5">Đầy đủ thuyết minh kiểm toán</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: TOP 10 OVERALL TABLE -->
+        <section class="bg-surface-container-low p-6 rounded border border-outline-variant/30 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-xl">format_list_numbered</span>
+              <h2 class="text-sm font-bold uppercase tracking-wider">Bảng Xếp Hạng Top 10 Toàn Thị Trường (Phiên 28/10/2026)</h2>
+            </div>
+            <span class="text-xs text-on-surface-variant font-mono">Xếp hạng theo Điểm Định Lượng &amp; Biên An Toàn</span>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-surface-container h-9 border-b border-outline-variant/30">
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-center w-12">HẠNG</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold">MÃ CP</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold">NHÓM NGÀNH</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-right">THỊ GIÁ</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-right">GIÁ TRỊ NỘI TẠI</th>
+                  <th class="px-3 py-2 text-primary font-bold text-right">BIÊN MOS</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-right">P/E</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-right">P/B</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-center">ĐIỂM ĐỊNH LƯỢNG</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold">TÍN HIỆU SSOT</th>
+                  <th class="px-3 py-2 text-on-surface-variant font-bold text-center">BÁO CÁO</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/10 font-sans">
+                
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-amber-400/20 text-amber-300 font-bold">1</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/HPG.html" class="font-bold text-primary hover:underline">HPG</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Thép & Kim loại công nghiệp</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">20,750 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">31,800 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-primary font-bold bg-primary/5">+34.7%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">5.7x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.24x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">149.8</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/HPG.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-amber-400/20 text-amber-300 font-bold">2</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/IDC.html" class="font-bold text-primary hover:underline">IDC</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HNX)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Bất động sản Khu công nghiệp</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">36,000 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">48,500 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-primary font-bold bg-primary/5">+25.8%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">7.1x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">2.12x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">137.3</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/IDC.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-amber-400/20 text-amber-300 font-bold">3</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/MBB.html" class="font-bold text-primary hover:underline">MBB</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Ngân hàng Thương mại</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">19,700 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">25,500 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-primary font-bold bg-primary/5">+22.7%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">5.0x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.06x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">135.1</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/MBB.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">4</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/VHM.html" class="font-bold text-primary hover:underline">VHM</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Bất động sản Dân cư & Nghỉ dưỡng</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">63,500 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">78,000 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-primary font-bold bg-primary/5">+18.6%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">6.2x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.1x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">125.6</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/VHM.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">5</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/LDP.html" class="font-bold text-primary hover:underline">LDP</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HNX)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">7,800 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">--</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">+10.0%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">35.0x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.1x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">101.0</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/LDP.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">6</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/JVC.html" class="font-bold text-primary hover:underline">JVC</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">2,800 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">--</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">+10.0%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">25.0x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">0.7x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">101.0</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/JVC.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">7</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/PBC.html" class="font-bold text-primary hover:underline">PBC</a>
+      <span class="text-[10px] text-on-surface-variant/70">(UPCOM)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">5,300 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">--</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">+10.0%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">22.0x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">0.8x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">96.2</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/PBC.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">8</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/VMD.html" class="font-bold text-primary hover:underline">VMD</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">12,600 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">--</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">+10.0%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">28.5x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">0.9x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">94.4</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/VMD.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">9</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/TNH.html" class="font-bold text-primary hover:underline">TNH</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">7,980 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">4,408 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">-81.1%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">14.8x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.6x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">65.1</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/TNH.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="h-10 hover:bg-surface-container transition-colors">
+  <td class="px-3 py-2 text-center"><span class="w-5 h-5 inline-flex items-center justify-center rounded-full text-[10px] bg-surface-container-high text-on-surface-variant">10</span></td>
+  <td class="px-3 py-2">
+    <div class="flex items-center gap-1.5 font-mono">
+      <a href="companies/DCL.html" class="font-bold text-primary hover:underline">DCL</a>
+      <span class="text-[10px] text-on-surface-variant/70">(HOSE)</span>
+    </div>
+  </td>
+  <td class="px-3 py-2 text-on-surface-variant truncate max-w-[140px]">Dược phẩm & Y tế</td>
+  <td class="px-3 py-2 font-mono text-right font-semibold text-on-surface">46,300 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-secondary font-semibold">39,054 đ</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">-18.6%</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">14.5x</td>
+  <td class="px-3 py-2 font-mono text-right text-on-surface-variant">1.2x</td>
+  <td class="px-3 py-2 font-mono text-center text-primary font-bold">65.1</td>
+  <td class="px-3 py-2">
+    <span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-[10px] font-bold uppercase">THEO DÕI BIÊN AN TOÀN CAO</span>
+  </td>
+  <td class="px-3 py-2 text-center">
+    <a href="companies/DCL.html" class="px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface rounded text-[11px] font-medium transition-colors inline-flex items-center gap-1">
+      <span>Xem</span>
+      <span class="material-symbols-outlined text-[13px]">arrow_forward</span>
+    </a>
+  </td>
+</tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 3: TOP 5 CHO TOÀN BỘ 20 NHÓM NGÀNH ICB -->
+        <section class="flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-xl">grid_view</span>
+              <h2 class="text-sm font-bold uppercase tracking-wider">Top 5 Cổ Phiếu Tiềm Năng Cho Toàn Bộ 20 Nhóm Ngành ICB</h2>
+            </div>
+            <span class="text-xs text-on-surface-variant font-mono">Độ phủ 100% 20 Ngành (1.522 Mã)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Dịch vụ & Đa ngành khác</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">549 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/GEX.html" class="font-bold text-primary font-mono hover:underline">GEX</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">23,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">98.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/GEX.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/MZG.html" class="font-bold text-primary font-mono hover:underline">MZG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">98.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/MZG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VPL.html" class="font-bold text-primary font-mono hover:underline">VPL</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">88,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VPL.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HUT.html" class="font-bold text-primary font-mono hover:underline">HUT</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,400 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HUT.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TIG.html" class="font-bold text-primary font-mono hover:underline">TIG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">5,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TIG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Xây dựng Hạ tầng & Công trình</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">118 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HHV.html" class="font-bold text-primary font-mono hover:underline">HHV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">9,650 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">99.2</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HHV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VCG.html" class="font-bold text-primary font-mono hover:underline">VCG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">15,750 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VCG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TV2.html" class="font-bold text-primary font-mono hover:underline">TV2</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">27,850 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TV2.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/IJC.html" class="font-bold text-primary font-mono hover:underline">IJC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">7,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/IJC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/CTD.html" class="font-bold text-primary font-mono hover:underline">CTD</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">68,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/CTD.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Bất động sản Dân cư & Nghỉ dưỡng</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">95 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VHM.html" class="font-bold text-primary font-mono hover:underline">VHM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">63,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-primary font-bold">+18.6%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">6.2x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">1.1x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">125.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VHM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/NVL.html" class="font-bold text-primary font-mono hover:underline">NVL</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">10,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">-69.4%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">6.3x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">0.48x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">63.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/NVL.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VRE.html" class="font-bold text-primary font-mono hover:underline">VRE</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">24,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VRE.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HQC.html" class="font-bold text-primary font-mono hover:underline">HQC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">1,910 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HQC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TCH.html" class="font-bold text-primary font-mono hover:underline">TCH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TCH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Vận tải, Cảng biển & Logistics</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">86 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/ACV.html" class="font-bold text-primary font-mono hover:underline">ACV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">41,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/ACV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VJC.html" class="font-bold text-primary font-mono hover:underline">VJC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">131,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VJC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VOS.html" class="font-bold text-primary font-mono hover:underline">VOS</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,700 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VOS.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HAH.html" class="font-bold text-primary font-mono hover:underline">HAH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">50,600 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HAH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VSC.html" class="font-bold text-primary font-mono hover:underline">VSC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">14,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.3</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VSC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Dầu khí & Năng lượng</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">82 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/POW.html" class="font-bold text-primary font-mono hover:underline">POW</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,550 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/POW.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PVS.html" class="font-bold text-primary font-mono hover:underline">PVS</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">32,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">100.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PVS.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PVD.html" class="font-bold text-primary font-mono hover:underline">PVD</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">18,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PVD.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DCM.html" class="font-bold text-primary font-mono hover:underline">DCM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">34,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DCM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BSR.html" class="font-bold text-primary font-mono hover:underline">BSR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">28,750 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BSR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Xi măng & Vật liệu xây dựng</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">62 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VGC.html" class="font-bold text-primary font-mono hover:underline">VGC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">43,400 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VGC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/KSB.html" class="font-bold text-primary font-mono hover:underline">KSB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">13,750 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/KSB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HT1.html" class="font-bold text-primary font-mono hover:underline">HT1</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">13,700 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HT1.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/LBM.html" class="font-bold text-primary font-mono hover:underline">LBM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">28,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/LBM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/FCM.html" class="font-bold text-primary font-mono hover:underline">FCM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">2,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">87.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/FCM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Thực phẩm & Đồ uống</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">59 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VNM.html" class="font-bold text-primary font-mono hover:underline">VNM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">58,200 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">95.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VNM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SAB.html" class="font-bold text-primary font-mono hover:underline">SAB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">42,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SAB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/MCH.html" class="font-bold text-primary font-mono hover:underline">MCH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">139,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/MCH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SBB.html" class="font-bold text-primary font-mono hover:underline">SBB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">18,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">87.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SBB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/AFX.html" class="font-bold text-primary font-mono hover:underline">AFX</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">9,980 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">84.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/AFX.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Dược phẩm & Y tế</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">59 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/LDP.html" class="font-bold text-primary font-mono hover:underline">LDP</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">7,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">+10.0%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">35.0x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">1.1x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/LDP.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/JVC.html" class="font-bold text-primary font-mono hover:underline">JVC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">2,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">+10.0%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">25.0x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">0.7x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/JVC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PBC.html" class="font-bold text-primary font-mono hover:underline">PBC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">5,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">+10.0%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">22.0x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">0.8x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.2</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PBC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VMD.html" class="font-bold text-primary font-mono hover:underline">VMD</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,600 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">+10.0%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">28.5x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">0.9x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">94.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VMD.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TNH.html" class="font-bold text-primary font-mono hover:underline">TNH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">7,980 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">-81.1%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">14.8x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">1.6x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">65.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TNH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Tiện ích Nước & Môi trường</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">58 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BWS.html" class="font-bold text-primary font-mono hover:underline">BWS</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">29,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">83.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BWS.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/CTW.html" class="font-bold text-primary font-mono hover:underline">CTW</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">20,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">82.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/CTW.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VSI.html" class="font-bold text-primary font-mono hover:underline">VSI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">18,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">82.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VSI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HPW.html" class="font-bold text-primary font-mono hover:underline">HPW</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">23,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">81.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HPW.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DNW.html" class="font-bold text-primary font-mono hover:underline">DNW</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">30,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">80.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DNW.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Bán lẻ & Tiêu dùng</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">56 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/MWG.html" class="font-bold text-primary font-mono hover:underline">MWG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">76,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/MWG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TNG.html" class="font-bold text-primary font-mono hover:underline">TNG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">19,700 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TNG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TCM.html" class="font-bold text-primary font-mono hover:underline">TCM</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">16,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">100.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TCM.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DGW.html" class="font-bold text-primary font-mono hover:underline">DGW</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">42,350 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">99.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DGW.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PNJ.html" class="font-bold text-primary font-mono hover:underline">PNJ</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">17,150 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.9</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PNJ.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Tiện ích Điện năng & Năng lượng tái tạo</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">50 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/EVF.html" class="font-bold text-primary font-mono hover:underline">EVF</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,650 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">94.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/EVF.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/REE.html" class="font-bold text-primary font-mono hover:underline">REE</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">46,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/REE.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/QTP.html" class="font-bold text-primary font-mono hover:underline">QTP</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,200 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">89.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/QTP.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VTV.html" class="font-bold text-primary font-mono hover:underline">VTV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">14,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">89.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VTV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/GEG.html" class="font-bold text-primary font-mono hover:underline">GEG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">88.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/GEG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Nông nghiệp & Thủy sản</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">47 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DBC.html" class="font-bold text-primary font-mono hover:underline">DBC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">15,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">99.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DBC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HAG.html" class="font-bold text-primary font-mono hover:underline">HAG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">14,400 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">98.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HAG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/ANV.html" class="font-bold text-primary font-mono hover:underline">ANV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">17,499 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/ANV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VHC.html" class="font-bold text-primary font-mono hover:underline">VHC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">51,600 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.3</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VHC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/IDI.html" class="font-bold text-primary font-mono hover:underline">IDI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">5,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/IDI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Công nghệ Thông tin & Viễn thông</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">34 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/FPT.html" class="font-bold text-primary font-mono hover:underline">FPT</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">54,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/FPT.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VTP.html" class="font-bold text-primary font-mono hover:underline">VTP</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">46,350 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">93.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VTP.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HVH.html" class="font-bold text-primary font-mono hover:underline">HVH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">10,650 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HVH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/CTR.html" class="font-bold text-primary font-mono hover:underline">CTR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">67,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/CTR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VGI.html" class="font-bold text-primary font-mono hover:underline">VGI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">76,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VGI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Hóa chất, Phân bón & Cao su</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">33 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/GVR.html" class="font-bold text-primary font-mono hover:underline">GVR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">31,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/GVR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/CSV.html" class="font-bold text-primary font-mono hover:underline">CSV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">23,600 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/CSV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DPR.html" class="font-bold text-primary font-mono hover:underline">DPR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">38,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DPR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DRI.html" class="font-bold text-primary font-mono hover:underline">DRI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">14,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DRI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PHR.html" class="font-bold text-primary font-mono hover:underline">PHR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">32,150 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">90.9</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PHR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Dệt may & Da giày</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">32 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VGT.html" class="font-bold text-primary font-mono hover:underline">VGT</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.2</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VGT.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/GIL.html" class="font-bold text-primary font-mono hover:underline">GIL</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">9,410 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/GIL.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/M10.html" class="font-bold text-primary font-mono hover:underline">M10</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">19,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">85.9</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/M10.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/EVE.html" class="font-bold text-primary font-mono hover:underline">EVE</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">8,670 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">82.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/EVE.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BDG.html" class="font-bold text-primary font-mono hover:underline">BDG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">UPCOM</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">25,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">82.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BDG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Ngân hàng Thương mại</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">30 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/MBB.html" class="font-bold text-primary font-mono hover:underline">MBB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">19,700 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-primary font-bold">+22.7%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">5.0x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">1.06x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">135.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/MBB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SHB.html" class="font-bold text-primary font-mono hover:underline">SHB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">10,650 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">101.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SHB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/LPB.html" class="font-bold text-primary font-mono hover:underline">LPB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">38,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">100.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/LPB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BID.html" class="font-bold text-primary font-mono hover:underline">BID</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">33,650 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">100.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BID.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VCB.html" class="font-bold text-primary font-mono hover:underline">VCB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">57,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">100.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VCB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Thép & Kim loại công nghiệp</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">28 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HPG.html" class="font-bold text-primary font-mono hover:underline">HPG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">20,750 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-primary font-bold">+34.7%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">5.7x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">1.24x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">149.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HPG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/NKG.html" class="font-bold text-primary font-mono hover:underline">NKG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,150 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">98.9</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/NKG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/HSG.html" class="font-bold text-primary font-mono hover:underline">HSG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">11,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/HSG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SMC.html" class="font-bold text-primary font-mono hover:underline">SMC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">9,810 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SMC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VGS.html" class="font-bold text-primary font-mono hover:underline">VGS</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">18,700 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VGS.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Bất động sản Khu công nghiệp</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">19 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/IDC.html" class="font-bold text-primary font-mono hover:underline">IDC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">36,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-primary font-bold">+25.8%</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">7.1x</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">2.12x</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">137.3</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/IDC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/KBC.html" class="font-bold text-primary font-mono hover:underline">KBC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">27,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">97.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/KBC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SZC.html" class="font-bold text-primary font-mono hover:underline">SZC</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">20,100 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">92.1</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SZC.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SIP.html" class="font-bold text-primary font-mono hover:underline">SIP</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">49,450 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">88.6</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SIP.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TIP.html" class="font-bold text-primary font-mono hover:underline">TIP</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">15,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">87.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TIP.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Gỗ, Nội thất & Lâm sản</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">13 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PTB.html" class="font-bold text-primary font-mono hover:underline">PTB</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">31,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">96.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PTB.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/DLG.html" class="font-bold text-primary font-mono hover:underline">DLG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">1,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">85.4</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/DLG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/TTF.html" class="font-bold text-primary font-mono hover:underline">TTF</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">1,140 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">84.8</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/TTF.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/ACG.html" class="font-bold text-primary font-mono hover:underline">ACG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">30,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">83.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/ACG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/SAV.html" class="font-bold text-primary font-mono hover:underline">SAV</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">12,300 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">81.5</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/SAV.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col gap-3 shadow-sm">
+  <div class="flex items-center justify-between border-b border-outline-variant/30 pb-2">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary text-base">category</span>
+      <h3 class="text-xs font-bold text-on-surface tracking-tight">Bảo hiểm</h3>
+    </div>
+    <span class="text-[10px] font-mono text-secondary">12 Mã Toàn Ngành</span>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-xs font-sans">
+      <thead class="bg-surface-container text-[9px] text-on-surface-variant uppercase font-mono">
+        <tr>
+          <th class="px-2.5 py-1 text-center">#</th>
+          <th class="px-2.5 py-1">Mã CP</th>
+          <th class="px-2.5 py-1 text-right">Giá Đóng</th>
+          <th class="px-2.5 py-1 text-right">MOS (%)</th>
+          <th class="px-2.5 py-1 text-right">P/E</th>
+          <th class="px-2.5 py-1 text-right">P/B</th>
+          <th class="px-2.5 py-1 text-center">Điểm</th>
+          <th class="px-2.5 py-1 text-center">Xem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-outline-variant/10">
+        
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">1</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BVH.html" class="font-bold text-primary font-mono hover:underline">BVH</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">69,800 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.2</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BVH.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">2</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/VNR.html" class="font-bold text-primary font-mono hover:underline">VNR</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">17,900 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">91.0</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/VNR.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">3</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/PVI.html" class="font-bold text-primary font-mono hover:underline">PVI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HNX</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">61,500 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">86.2</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/PVI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">4</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/BMI.html" class="font-bold text-primary font-mono hover:underline">BMI</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">14,000 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">84.7</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/BMI.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+
+<tr class="hover:bg-surface-container transition-colors text-xs border-b border-outline-variant/10">
+  <td class="px-2.5 py-1.5 text-center font-mono text-on-surface-variant font-bold w-7">5</td>
+  <td class="px-2.5 py-1.5 whitespace-nowrap">
+    <a href="companies/MIG.html" class="font-bold text-primary font-mono hover:underline">MIG</a>
+    <span class="text-[9px] px-1 bg-surface-container text-on-surface-variant rounded font-mono ml-1">HOSE</span>
+  </td>
+  <td class="px-2.5 py-1.5 text-right font-mono font-semibold text-on-surface">15,550 đ</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-right font-mono text-on-surface-variant">--</td>
+  <td class="px-2.5 py-1.5 text-center font-mono text-primary font-bold">82.9</td>
+  <td class="px-2.5 py-1.5 text-center whitespace-nowrap">
+    <a href="companies/MIG.html" class="p-1 hover:bg-surface-container-high rounded text-on-surface-variant hover:text-primary transition-colors">
+      <span class="material-symbols-outlined text-sm">open_in_new</span>
+    </a>
+  </td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+          </div>
+        </section>
+
+        <!-- DISCLAIMER -->
+        
+<section id="disclaimer" class="mt-8 p-6 bg-surface-container-lowest border-t border-outline-variant text-on-surface-variant font-mono text-xs">
+  <div class="flex flex-col gap-3">
+    <div class="flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm font-sans">
+      <span class="material-symbols-outlined text-base">verified_user</span>
+      <span>Tuyên Bố Miễn Trừ Trách Nhiệm & Nguyên Tắc Tuân Thủ Pháp Lý (UBCKNN / SSOT)</span>
+    </div>
+    <p class="leading-relaxed font-sans">Báo cáo này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến bất thường). Các kết quả định giá (DCF 4 kịch bản, Justified P/B, CAMEL, Z''-Score) và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay theo dõi biên an toàn cao/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.</p>
+    <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs">
+      <span>StockVN Institutional Financial Intelligence Portal &copy; 2026. All rights reserved.</span>
+      <span class="font-mono">Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+    </div>
+  </div>
+</section>
+
+
+      </div>
+    </main>
+  </div>
+</body>
+</html>

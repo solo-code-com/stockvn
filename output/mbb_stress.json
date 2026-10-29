@@ -1,0 +1,15 @@
+{
+  "assumptions": {
+    "migration_group2": "20% [KICH BAN]",
+    "migration_re": "10% tren gia dinh 20% du no BDS [KICH BAN]",
+    "risk_weight": "0.75 [GIA DINH]"
+  },
+  "result": {
+    "new_npl": 44746.23,
+    "new_npl_ratio": 0.036452,
+    "additional_provision": 28083.33,
+    "new_llr": 0.372387,
+    "new_car": 0.099002,
+    "flags": []
+  }
+}

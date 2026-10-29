@@ -1,0 +1,77 @@
+{
+  "$schema": "https://vietnam-financial.pages.dev/schemas/signal_gates_v2.json",
+  "version": "2.2.0",
+  "description": "Cấu hình 3 vòng kiểm duyệt tín hiệu định giá, ngưỡng định lượng và quy tắc suy thoái an toàn (Fallback). Nguồn: SPEC-GUIDE v2.2.",
+  "gates": {
+    "tier_1_data_integrity": {
+      "enabled": true,
+      "max_cross_foot_delta": 0.5,
+      "require_nci_deduction": true,
+      "blocking_flags": [
+        "REPORT_NOT_VERIFIED",
+        "BLOCKING_FLAG",
+        "CARRY_FORWARD",
+        "EPS_NON_CORE_ANNUALIZED",
+        "FV_KE_G_MISMATCH",
+        "BANK_CAR_MISSING",
+        "CIRCULAR_VALUATION_FLAG",
+        "SHARES_OUTSTANDING_MISSING"
+      ]
+    },
+    "tier_2_forensic_solvency": {
+      "enabled": true,
+      "altman_z_score_thresholds": {
+        "safe_zone": 2.6,
+        "grey_zone_min": 1.1
+      },
+      "grey_zone_ocf_requirement_years": 2,
+      "red_flags_checklist": {
+        "max_tolerated_flags": 1,
+        "rules": [
+          { "id": "RF1", "name": "Ý kiến kiểm toán ngoại trừ hoặc nhấn mạnh nợ", "weight": 1 },
+          { "id": "RF2", "name": "Dòng tiền CFO âm liên tiếp 2 năm", "weight": 1 },
+          { "id": "RF3", "name": "Hàng tồn kho + Phải thu chiếm > 70% tổng tài sản", "weight": 1 },
+          { "id": "RF4", "name": "Lãi vay dồn tích chưa trả > 10% tổng tài sản", "weight": 1 },
+          { "id": "RF5", "name": "Pha loãng phát hành bù nợ hoặc hoán đổi nợ", "weight": 1 },
+          { "id": "RF6", "name": "Giao dịch bên liên quan (BCC, ủy thác mờ ám)", "weight": 1 }
+        ]
+      }
+    },
+    "tier_3_valuation_execution": {
+      "enabled": true,
+      "min_margin_of_safety_pct": 25.0,
+      "min_adtv20_billion_vnd": 10.0,
+      "technical_timing_filters": {
+        "require_price_ge_ma50": true,
+        "min_up_down_vol_ratio_50": 1.0
+      }
+    }
+  },
+  "fallback_matrix": {
+    "missing_bank_car": {
+      "action": "LOCK_SIGNAL",
+      "assigned_gate_reason": "BANK_CAR_MISSING",
+      "display_text": "[CHƯA XÁC MINH — THIẾU RWA/CAR]"
+    },
+    "missing_bank_nim_cof": {
+      "action": "USE_EARNING_ASSETS_PROXY",
+      "proxy_formula": "NII_annualized / (Loans + Investment_Securities + Interbank_Deposits)",
+      "assigned_flag": "NIM_INTERPOLATED_PROXY"
+    },
+    "missing_shares_outstanding": {
+      "action": "LOCK_SIGNAL",
+      "assigned_gate_reason": "SHARES_OUTSTANDING_MISSING",
+      "temporary_bvps": "IMPLIED_FROM_PB"
+    },
+    "missing_bond_tenor_schedule": {
+      "action": "ACTIVATE_STRESS_MODE",
+      "liquidity_stress_threshold": 0.2,
+      "formula": "(Cash + Short_Term_Investments) / Short_Term_Borrowings"
+    },
+    "missing_core_operating_earnings": {
+      "action": "USE_ANNUALIZED_6M",
+      "assigned_flag": "EPS_NON_CORE_ANNUALIZED",
+      "lock_valuation_exit": true
+    }
+  }
+}

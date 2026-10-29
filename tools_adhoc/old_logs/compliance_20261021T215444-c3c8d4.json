@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "warnings": [
+    "templates\\duoc-pham.html:137: 'TĂNG TỶ TRỌNG' → ĐỊNH GIÁ NGÀNH: THẤP/CAO HƠN TRUNG BÌNH LỊCH SỬ",
+    "templates\\duoc-pham.html:1192: 'BUY' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1223: 'BUY' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1254: 'BUY' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1285: 'BUY' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1316: 'ACCUMULATE' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1347: 'HOLD' → Nhãn tín hiệu CR-18.1",
+    "templates\\duoc-pham.html:1940: 'Position Sizing' → Kiểm định ràng buộc danh mục mô hình",
+    "templates\\duoc-pham.html:2054: 'giá mục tiêu' → Giá trị nội tại lý thuyết",
+    "templates\\duoc-pham.html:2156: 'POSITION SIZING' → Kiểm định ràng buộc danh mục mô hình",
+    "templates\\duoc-pham.html:2162: 'tối đa 10–15% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "templates\\duoc-pham.html:2166: 'tối đa 5–8% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "templates\\duoc-pham.html:2170: 'tối đa 2–3% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "templates\\duoc-pham.html:2181: 'Stop-loss' → Ngưỡng vô hiệu hóa giả định mô hình",
+    "templates\\duoc-pham.html:2200: 'khuyến nghị mua' → Nhãn tín hiệu CR-18.1",
+    "templates\\index.html:608: 'khuyến nghị mua' → Nhãn tín hiệu CR-18.1"
+  ],
+  "spec_deviation": "terms_mode=warn (spec rc2: fail)",
+  "disclaimer_spec_deviation": "disclaimer_mode=warn (spec rc2: fail)"
+}

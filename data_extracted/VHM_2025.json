@@ -1,0 +1,406 @@
+{
+  "ticker": "VHM",
+  "period": "2025",
+  "statement_type": "hop_nhat",
+  "audit_status": "kiem_toan",
+  "currency": "VND",
+  "unit": "ty_VND",
+  "source": {
+    "file": "downloads_ssc/VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf",
+    "file_size_bytes": 15141669,
+    "pages_used": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "cross_foot": {
+    "balance_sheet": {
+      "total_assets_code_270": 787857.3,
+      "total_resources_code_440": 787857.3,
+      "liabilities_plus_equity": 787857.3,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    "income_statement": {
+      "net_revenue_10": 153270.9,
+      "cogs_11": 106928.4,
+      "gross_profit_20": 46342.6,
+      "diff": 0.0,
+      "status": "PASS"
+    }
+  },
+  "metrics": {
+    "100": {
+      "name": "Tài sản ngắn hạn",
+      "value": 438890.1,
+      "raw_vnd": 438890087000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "110": {
+      "name": "Tiền và tương đương tiền",
+      "value": 49961.9,
+      "raw_vnd": 49961891000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "120": {
+      "name": "Đầu tư tài chính ngắn hạn",
+      "value": 2259.2,
+      "raw_vnd": 2259178000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "130": {
+      "name": "Các khoản phải thu ngắn hạn",
+      "value": 219950.0,
+      "raw_vnd": 219949950000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "131": {
+      "name": "Phải thu ngắn hạn của khách hàng",
+      "value": 23468.1,
+      "raw_vnd": 23468063000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "132": {
+      "name": "Trả trước cho người bán ngắn hạn",
+      "value": 67413.4,
+      "raw_vnd": 67413379000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "136": {
+      "name": "Phải thu ngắn hạn khác",
+      "value": 124810.1,
+      "raw_vnd": 124810100000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "140": {
+      "name": "Hàng tồn kho",
+      "value": 131414.6,
+      "raw_vnd": 131414569000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "150": {
+      "name": "Tài sản ngắn hạn khác",
+      "value": 35304.5,
+      "raw_vnd": 35304499000000,
+      "page": 14,
+      "confidence": 0.99
+    },
+    "200": {
+      "name": "Tài sản dài hạn",
+      "value": 348967.2,
+      "raw_vnd": 348967180000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "210": {
+      "name": "Các khoản phải thu dài hạn",
+      "value": 71613.9,
+      "raw_vnd": 71613853000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "220": {
+      "name": "Tài sản cố định",
+      "value": 22356.4,
+      "raw_vnd": 22356422000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "230": {
+      "name": "Bất động sản đầu tư",
+      "value": 15919.4,
+      "raw_vnd": 15919397000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "240": {
+      "name": "Tài sản dở dang dài hạn (XDCB)",
+      "value": 95922.4,
+      "raw_vnd": 95922435000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "250": {
+      "name": "Đầu tư tài chính dài hạn",
+      "value": 12417.4,
+      "raw_vnd": 12417414000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "260": {
+      "name": "Tài sản dài hạn khác",
+      "value": 72737.7,
+      "raw_vnd": 72737659000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "270": {
+      "name": "TỔNG CỘNG TÀI SẢN",
+      "value": 787857.3,
+      "raw_vnd": 787857267000000,
+      "page": 15,
+      "confidence": 0.99
+    },
+    "300": {
+      "name": "NỢ PHẢI TRẢ",
+      "value": 538640.6,
+      "raw_vnd": 538640560000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "310": {
+      "name": "Nợ ngắn hạn",
+      "value": 343090.2,
+      "raw_vnd": 343090159000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "312": {
+      "name": "Người mua trả tiền trước ngắn hạn",
+      "value": 87602.7,
+      "raw_vnd": 87602668000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "315": {
+      "name": "Chi phí phải trả ngắn hạn",
+      "value": 60793.7,
+      "raw_vnd": 60793730000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "318": {
+      "name": "Doanh thu chưa thực hiện ngắn hạn",
+      "value": 317.0,
+      "raw_vnd": 316958000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "319": {
+      "name": "Phải trả ngắn hạn khác",
+      "value": 118577.3,
+      "raw_vnd": 118577331000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "320": {
+      "name": "Vay và nợ thuê tài chính ngắn hạn",
+      "value": 43376.9,
+      "raw_vnd": 43376868000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "330": {
+      "name": "Nợ dài hạn",
+      "value": 195550.4,
+      "raw_vnd": 195550401000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "332": {
+      "name": "Người mua trả tiền trước dài hạn",
+      "value": 5486.0,
+      "raw_vnd": 5486025000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "336": {
+      "name": "Doanh thu chưa thực hiện dài hạn",
+      "value": 364.1,
+      "raw_vnd": 364063000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "338": {
+      "name": "Vay và nợ thuê tài chính dài hạn",
+      "value": 102845.9,
+      "raw_vnd": 102845888000000,
+      "page": 16,
+      "confidence": 0.99
+    },
+    "400": {
+      "name": "VỐN CHỦ SỞ HỮU",
+      "value": 249216.7,
+      "raw_vnd": 249216707000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "411": {
+      "name": "Vốn cổ phần",
+      "value": 41074.1,
+      "raw_vnd": 41074120000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "412": {
+      "name": "Thặng dư vốn cổ phần",
+      "value": -6755.6,
+      "raw_vnd": -6755610000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "420": {
+      "name": "Quỹ khác thuộc chủ sở hữu",
+      "value": 1118.3,
+      "raw_vnd": 1118316000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "421": {
+      "name": "Lợi nhuận sau thuế chưa phân phối",
+      "value": 202844.2,
+      "raw_vnd": 202844241000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "429": {
+      "name": "Lợi ích của cổ đông không kiểm soát (NCI)",
+      "value": 11137.8,
+      "raw_vnd": 11137840000000,
+      "page": 17,
+      "confidence": 0.99
+    },
+    "10": {
+      "name": "Doanh thu thuần về bán hàng và cung cấp dịch vụ",
+      "value": 153270.9,
+      "raw_vnd": 153270923000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "11": {
+      "name": "Giá vốn hàng bán và dịch vụ cung cấp",
+      "value": 106928.4,
+      "raw_vnd": 106928352000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "20": {
+      "name": "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ",
+      "value": 46342.6,
+      "raw_vnd": 46342571000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "21": {
+      "name": "Doanh thu hoạt động tài chính",
+      "value": 29331.6,
+      "raw_vnd": 29331638000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "22": {
+      "name": "Chi phí tài chính",
+      "value": 15151.2,
+      "raw_vnd": 15151171000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "23": {
+      "name": "Chi phí lãi vay",
+      "value": 11213.8,
+      "raw_vnd": 11213780000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "25": {
+      "name": "Chi phí bán hàng",
+      "value": 1899.3,
+      "raw_vnd": 1899284000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "26": {
+      "name": "Chi phí quản lý doanh nghiệp",
+      "value": 6188.4,
+      "raw_vnd": 6188358000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "30": {
+      "name": "Lợi nhuận thuần từ hoạt động kinh doanh",
+      "value": 52437.5,
+      "raw_vnd": 52437535000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "50": {
+      "name": "Tổng lợi nhuận kế toán trước thuế",
+      "value": 52809.9,
+      "raw_vnd": 52809906000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "60": {
+      "name": "Lợi nhuận sau thuế TNDN",
+      "value": 43334.8,
+      "raw_vnd": 43334776000000,
+      "page": 18,
+      "confidence": 0.99
+    },
+    "61": {
+      "name": "LNST của cổ đông công ty mẹ",
+      "value": 41895.3,
+      "raw_vnd": 41895255000000,
+      "page": 19,
+      "confidence": 0.99
+    },
+    "62": {
+      "name": "LNST của cổ đông không kiểm soát",
+      "value": 1439.5,
+      "raw_vnd": 1439521000000,
+      "page": 19,
+      "confidence": 0.99
+    },
+    "20_ocf": {
+      "name": "Lưu chuyển tiền thuần từ hoạt động kinh doanh (OCF)",
+      "value": 41189.1,
+      "raw_vnd": 41189141000000,
+      "page": 20,
+      "confidence": 0.99
+    },
+    "21_capex": {
+      "name": "Tiền chi mua sắm, xây dựng TSCĐ và tài sản dài hạn khác (CAPEX)",
+      "value": 15430.8,
+      "raw_vnd": 15430822000000,
+      "page": 21,
+      "confidence": 0.99
+    },
+    "36": {
+      "name": "Cổ tức, lợi nhuận đã trả cho chủ sở hữu",
+      "value": 1130.4,
+      "raw_vnd": 1130401000000,
+      "page": 21,
+      "confidence": 0.99
+    }
+  },
+  "derived": {
+    "equity_parent": 238078.87,
+    "bvps": 57963.23,
+    "interest_bearing_debt": 146222.76,
+    "total_cash": 52221.07,
+    "net_debt": 94001.69,
+    "de_ratio": 0.587,
+    "unearned_revenue_total": 93769.71,
+    "fcf": 25758.32
+  },
+  "notes": [
+    "BCTC HN Kiểm toán 2025 do Ernst & Young (EY) kiểm toán độc lập.",
+    "Doanh thu thuần đạt 153.270,9 tỷ VNĐ, LNST cổ đông mẹ đạt kỷ lục 41.895,3 tỷ VNĐ (EPS pha loãng 10.200 đ/cp).",
+    "Người mua trả tiền trước (Mã 312 + 332) và doanh thu chưa thực hiện đạt 93.769,7 tỷ VNĐ, bảo chứng doanh thu bàn giao các năm sau.",
+    "Dòng tiền thuần HĐKD (OCF) đạt mức khổng lồ +41.189,1 tỷ VNĐ; CAPEX 15.430,8 tỷ VNĐ; FCF dương +25.758,3 tỷ VNĐ."
+  ]
+}

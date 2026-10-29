@@ -1,0 +1,21 @@
+{
+  "errors": [],
+  "warnings": [
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:1807: 'Position Sizing' → Kiểm định ràng buộc danh mục mô hình",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:1935: 'giá mục tiêu' → Giá trị nội tại lý thuyết",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:2150: 'POSITION SIZING' → Kiểm định ràng buộc danh mục mô hình",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:2156: 'tối đa 10–15% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:2160: 'tối đa 5–8% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:2164: 'tối đa 2–3% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "BAO_CAO_HE_SINH_THAI_BDS_VIETNAM.html:2175: 'Stop-loss' → Ngưỡng vô hiệu hóa giả định mô hình",
+    "report\\bat-dong-san.html:1857: 'Position Sizing' → Kiểm định ràng buộc danh mục mô hình",
+    "report\\bat-dong-san.html:1994: 'giá mục tiêu' → Giá trị nội tại lý thuyết",
+    "report\\bat-dong-san.html:2224: 'POSITION SIZING' → Kiểm định ràng buộc danh mục mô hình",
+    "report\\bat-dong-san.html:2230: 'tối đa 10–15% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "report\\bat-dong-san.html:2234: 'tối đa 5–8% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "report\\bat-dong-san.html:2238: 'tối đa 2–3% NAV' → Kiểm định ràng buộc danh mục mô hình",
+    "report\\bat-dong-san.html:2249: 'Stop-loss' → Ngưỡng vô hiệu hóa giả định mô hình"
+  ],
+  "spec_deviation": "terms_mode=warn (spec rc2: fail)",
+  "disclaimer_spec_deviation": "disclaimer_mode=warn (spec rc2: fail)"
+}

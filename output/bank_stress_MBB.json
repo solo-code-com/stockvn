@@ -1,0 +1,42 @@
+{
+  "ticker": "MBB",
+  "period": "6T/2026",
+  "as_of": "2026-10-23",
+  "assumptions": {
+    "tax_rate": 0.2,
+    "provision_shock_pct": 0.3,
+    "collateral_haircut_pct": 0.3,
+    "car_rwa": "[CHƯA XÁC MINH]"
+  },
+  "base": {
+    "npl": 17797.2,
+    "provision": 16662.9,
+    "pbt": 20188.3,
+    "npat_parent": 15744.6,
+    "equity": 156762.6,
+    "roe_pct": 10.04
+  },
+  "stress": {
+    "provision_new": 21661.8,
+    "delta_provision": 4998.9,
+    "pbt_new": 15189.4,
+    "npat_new": 11745.5,
+    "equity_new": 152763.5,
+    "roe_new_pct": 7.69
+  },
+  "delta": {
+    "pbt": -4998.9,
+    "npat": -3999.1,
+    "roe_pp": -2.35
+  },
+  "car": {
+    "base": null,
+    "stress": null,
+    "delta": null,
+    "status": "[CAR/RWA CHƯA XÁC MINH]"
+  },
+  "flags": [
+    "[STRESS GIẢ ĐỊNH]",
+    "[CAR/RWA CHƯA XÁC MINH]"
+  ]
+}

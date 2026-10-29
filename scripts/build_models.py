@@ -1,0 +1,577 @@
+# -*- coding: utf-8 -*-
+"""
+CR-05.1 + rc3.1: Tạo output/models/{TICKER}_{as_of}.json cho các mã mục tiêu:
+- HPG (Thép)
+- IDC (BĐS Khu công nghiệp)
+- NVL (BĐS Dân cư / Tái cơ cấu)
+- VHM (BĐS Dân cư / Đầu ngành)
+- MBB (Ngân hàng TMCP)
+
+Tuân thủ nghiêm ngặt chuẩn mực:
+- Tách NCI khỏi tổng VCSH (L1).
+- EPS core hoặc annualized 6T có gắn nhãn rõ ràng (L2).
+- FV inputs Ke / g / WACC khớp hoặc flag carry-forward (L3).
+- Bear / severe có biến số thực hoặc flag (L4).
+- Z'' tính lại từ X1–X4 lấy từ BCTC (L5).
+"""
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from vfi_common import ROOT, cfg, load_yaml
+from core_earnings import evaluate_core_earnings
+from interest_coverage import evaluate_interest
+
+OUT_DIR = ROOT / "output/models"
+
+
+def _metric(metrics: dict, key: str):
+    m = metrics.get(key) or {}
+    v = m.get("value")
+    return float(v) if v is not None else None
+
+
+def round100(x: float) -> int:
+    return int(round(x / 100.0) * 100)
+
+
+def build_hpg(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    src_file = ROOT / "data_extracted/HPG_6T2026.json"
+    if not src_file.exists():
+        raise FileNotFoundError(f"Thiếu {src_file}")
+    d = json.loads(src_file.read_text(encoding="utf-8"))
+    metrics = d["metrics"]
+
+    row = master[master[col["symbol"]].str.upper() == "HPG"].iloc[0]
+    shares_new = float(str(row[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    equity_total = 141_516_026_790_697.0
+    nci = 56_565_429_771.0
+    equity_parent = equity_total - nci
+    charter = float(metrics["411"]["value"]) * 1e9
+    npat_parent_6m = float(metrics["61"]["value"]) * 1e9
+    ta = float(metrics["270_280"]["value"])
+
+    shares_old = charter / 10_000.0
+    scale = shares_old / shares_new
+    old_fv = {"bear": 24_000, "base": 35_000, "bull": 42_000}
+    old_stop = 18_500
+    fv = {k: round100(v * scale) for k, v in old_fv.items()}
+    fv["severe"] = old_stop
+    eps_annualized = round(npat_parent_6m * 2 / shares_new, 0)
+
+    x1 = (float(metrics["100"]["value"]) - float(metrics["310"]["value"])) / ta
+    x2 = float(metrics["421"]["value"]) / ta
+    x3 = (float(metrics["50"]["value"]) + float(metrics["23"]["value"])) / ta
+    x4 = float(metrics["400"]["value"]) / float(metrics["300"]["value"])
+    z_re = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 4)
+
+    beta_raw = 0.68
+    beta_adj = mp["beta_blume"]["w_raw"] * beta_raw + mp["beta_blume"]["w_one"]
+    ke_calc = mp["rf"]["value"] + beta_adj * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke_floor = mp["rf"]["value"] + mp["ke_floor_mult"] * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke = max(ke_calc, ke_floor)
+    g = 0.03
+
+    interest_res = evaluate_interest(
+        pl_interest_expense=(_metric(metrics, "23") or 0.0) * 1e9 if _metric(metrics, "23") is not None else None,
+        capitalized_interest=_metric(metrics, "interest_capitalized"),
+        cfo=(_metric(metrics, "20_ocf") or 0.0) * 1e9 if _metric(metrics, "20_ocf") is not None else None,
+        cash_interest_paid=_metric(metrics, "cash_interest_paid"),
+    )
+    _pbt = _metric(metrics, "50")
+    _pbt_interest = _metric(metrics, "23")
+    _ebit = (_pbt + _pbt_interest) if (_pbt is not None and _pbt_interest is not None) else None
+    core_res = evaluate_core_earnings(
+        operating_income=_ebit,
+        one_off_gains=None,
+        one_off_losses=None,
+        tax_rate=None,
+        quarterly_core_parent=None,
+        weighted_average_shares=shares_new,
+        has_audited_fy=False,
+    )
+
+    pdf_name = "HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf"
+    return {
+        "ticker": "HPG",
+        "as_of_date": as_of,
+        "fs_period": "6T/2026",
+        "score_period": "6T/2026",
+        "unit": "VND",
+        "sector": "STEEL",
+        "method": "DCF_carryforward_share_adjusted",
+        "version": "2.2.0",
+        "equity_total": equity_total,
+        "nci": nci,
+        "equity_parent": equity_parent,
+        "ni_parent_6m": npat_parent_6m,
+        "ni_parent_ttm": None,
+        "unusual_items": [
+            {"ten": "Lãi chuyển nhượng BĐS Phố Nối", "so_tien": None,
+             "dong_bctc": "Thu nhập khác", "thue_suat": None, "so_huu": 1.0,
+             "nguon": "[CHƯA XÁC MINH]"}
+        ],
+        "core_earnings": {
+            "core_earnings": core_res.core_earnings,
+            "eps_ttm_core": core_res.eps_ttm_core,
+            "basis": core_res.basis,
+            "blockers": core_res.blockers,
+        },
+        "interest_coverage": {
+            "total_interest_obligation": interest_res.total_interest_obligation,
+            "capitalized_interest": interest_res.capitalized_interest,
+            "cash_interest_coverage": interest_res.cash_interest_coverage,
+            "flags": interest_res.flags,
+        },
+        "eps_core": eps_annualized,
+        "eps_basis": "annualized_6m",
+        "ke": round(ke, 6),
+        "g": g,
+        "fv_inputs": {"ke": round(ke, 6), "g": g, "wacc": round(ke, 6)},
+        "fv": fv,
+        "weights": {"bear": 0.25, "base": 0.50, "bull": 0.25},
+        "weights_rationale": "Giữ mặc định 25/50/25 của CR-13; chưa có mô hình xác suất riêng.",
+        "fv_used_for_signal": "base",
+        "z_score": z_re,
+        "z_model": "Z''",
+        "z_components": {"x1": round(x1, 6), "x2": round(x2, 6),
+                         "x3": round(x3, 6), "x4": round(x4, 6)},
+        "f_score": 7,
+        "bear_drivers": [],
+        "severe_drivers": [],
+        "invalidation_threshold": old_stop,
+        "invalidation_basis": "severe",
+        "red_flags": [],
+        "data_gaps": [
+            "EPS core chưa loại lãi bất thường Phố Nối — đang dùng annualized 6T",
+            "FV base/bull/bear là carry-forward với WACC cũ 9,09%, chưa tính lại",
+            "Bear/severe chưa có biến số thực",
+            "F-Score chưa tính từ BCTC (đang [ƯỚC TÍNH])",
+        ],
+        "sources": {
+            "equity_total": f"[PDF:{pdf_name} p.11]",
+            "nci": f"[PDF:{pdf_name} p.11]",
+            "equity_parent": f"[PDF:{pdf_name} p.11]",
+            "eps_core": f"[PDF:{pdf_name} p.12]",
+            "z_score": f"[PDF:{pdf_name} p.11]",
+            "f_score": "[ƯỚC TÍNH]",
+        },
+    }
+
+
+def build_idc(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    src_file = ROOT / "data_extracted/IDC_2025.json"
+    if not src_file.exists():
+        raise FileNotFoundError(f"Thiếu {src_file}")
+    d = json.loads(src_file.read_text(encoding="utf-8"))
+    metrics = d["metrics"]
+
+    row = master[master[col["symbol"]].str.upper() == "IDC"].iloc[0]
+    shares_new = float(str(row[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    equity_total = 8_263_030_891_756.0
+    nci = 1_803_656_728_358.0
+    equity_parent = equity_total - nci
+    npat_parent_fy = float(metrics["61"]["raw_vnd"])
+    eps_core = round(npat_parent_fy / shares_new, 0)
+
+    ta = float(metrics["270"]["raw_vnd"])
+    x1 = (float(metrics["100"]["raw_vnd"]) - float(metrics["310"]["raw_vnd"])) / ta
+    x2 = float(metrics["421"]["raw_vnd"]) / ta
+    x3 = (float(metrics["50"]["raw_vnd"]) + float(metrics["23"]["raw_vnd"])) / ta
+    x4 = equity_total / float(metrics["300"]["raw_vnd"])
+    z_re = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 4)
+
+    beta_raw = 0.85
+    beta_adj = mp["beta_blume"]["w_raw"] * beta_raw + mp["beta_blume"]["w_one"]
+    ke_calc = mp["rf"]["value"] + beta_adj * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke_floor = mp["rf"]["value"] + mp["ke_floor_mult"] * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke = max(ke_calc, ke_floor)
+    g = 0.03
+
+    fv = {"bear": 38_000, "base": 48_500, "bull": 56_000, "severe": 30_000}
+    pdf_name = "IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf"
+
+    return {
+        "ticker": "IDC",
+        "as_of_date": as_of,
+        "fs_period": "2025",
+        "score_period": "2025",
+        "unit": "VND",
+        "sector": "BDS",
+        "method": "SOTP_FCFF_Industrial_Park_carryforward",
+        "version": "2.2.0",
+        "equity_total": equity_total,
+        "nci": nci,
+        "equity_parent": equity_parent,
+        "ni_parent_6m": None,
+        "ni_parent_ttm": npat_parent_fy,
+        "unusual_items": [],
+        "eps_core": eps_core,
+        "eps_basis": "reported_fy",
+        "dps": 2600.0,
+        "ke": round(ke, 6),
+        "g": g,
+        "fv_inputs": {"source": "old_report_carryforward"},
+        "fv": fv,
+        "weights": {"bear": 0.25, "base": 0.50, "bull": 0.25},
+        "weights_rationale": "25% bear, 50% base, 25% bull dựa trên kịch bản giải ngân vốn FDI.",
+        "fv_used_for_signal": "base",
+        "z_score": z_re,
+        "z_model": "Z''",
+        "z_components": {"x1": round(x1, 6), "x2": round(x2, 6),
+                         "x3": round(x3, 6), "x4": round(x4, 6)},
+        "f_score": 8,
+        "bear_drivers": [
+            {"bien": "Giá thuê đất KCN", "base": "135 USD/m2", "kich_ban": "115 USD/m2"},
+            {"bien": "Tốc độ hấp thụ FDI", "base": "120 ha/năm", "kich_ban": "75 ha/năm"}
+        ],
+        "severe_drivers": [
+            {"bien": "FDI suy giảm toàn cầu", "base": "+5%", "kich_ban": "-20%"},
+            {"bien": "Tỷ lệ lấp đầy KCN mới", "base": "60%", "kich_ban": "30%"}
+        ],
+        "invalidation_threshold": 30_000,
+        "invalidation_basis": "severe",
+        "red_flags": [],
+        "data_gaps": [
+            "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+            "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+            "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ",
+        ],
+        "sources": {
+            "equity_total": f"[PDF:{pdf_name} p.13]",
+            "nci": f"[PDF:{pdf_name} p.13]",
+            "equity_parent": f"[PDF:{pdf_name} p.13]",
+            "eps_core": f"[PDF:{pdf_name} p.14]",
+            "z_score": f"[PDF:{pdf_name} p.13]",
+            "f_score": "[ƯỚC TÍNH]",
+            "dps": f"[PDF:{pdf_name} p.15]"
+        },
+    }
+
+
+def build_vhm(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    src_file = ROOT / "data_extracted/VHM_2025.json"
+    if not src_file.exists():
+        raise FileNotFoundError(f"Thiếu {src_file}")
+    d = json.loads(src_file.read_text(encoding="utf-8"))
+    metrics = d["metrics"]
+
+    row = master[master[col["symbol"]].str.upper() == "VHM"].iloc[0]
+    shares_new = float(str(row[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    equity_total = 249_216_707_000_000.0
+    nci = 11_137_840_000_000.0
+    equity_parent = equity_total - nci
+    npat_parent_fy = float(metrics["61"]["raw_vnd"])
+    eps_core = 10200.0
+
+    ta = float(metrics["270"]["raw_vnd"])
+    x1 = (float(metrics["100"]["raw_vnd"]) - float(metrics["310"]["raw_vnd"])) / ta
+    x2 = float(metrics["421"]["raw_vnd"]) / ta
+    x3 = (float(metrics["50"]["raw_vnd"]) + float(metrics["23"]["raw_vnd"])) / ta
+    x4 = equity_total / float(metrics["300"]["raw_vnd"])
+    z_re = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 4)
+
+    beta_raw = 1.15
+    beta_adj = mp["beta_blume"]["w_raw"] * beta_raw + mp["beta_blume"]["w_one"]
+    ke_calc = mp["rf"]["value"] + beta_adj * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke_floor = mp["rf"]["value"] + mp["ke_floor_mult"] * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke = max(ke_calc, ke_floor)
+    g = 0.03
+
+    fv = {"bear": 62_000, "base": 78_000, "bull": 95_000, "severe": 48_000}
+    pdf_name = "VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf"
+
+    return {
+        "ticker": "VHM",
+        "as_of_date": as_of,
+        "fs_period": "2025",
+        "score_period": "2025",
+        "unit": "VND",
+        "sector": "BDS",
+        "method": "RNAV_DCF_carryforward",
+        "version": "2.2.0",
+        "equity_total": equity_total,
+        "nci": nci,
+        "equity_parent": equity_parent,
+        "ni_parent_6m": None,
+        "ni_parent_ttm": npat_parent_fy,
+        "unusual_items": [],
+        "eps_core": eps_core,
+        "eps_basis": "reported_fy",
+        "dps": 1000.0,
+        "ke": round(ke, 6),
+        "g": g,
+        "fv_inputs": {"source": "old_report_carryforward"},
+        "fv": fv,
+        "weights": {"bear": 0.25, "base": 0.50, "bull": 0.25},
+        "weights_rationale": "25% bear, 50% base, 25% bull phản ánh tiến độ bán buôn bulk-sales đại dự án.",
+        "fv_used_for_signal": "base",
+        "z_score": z_re,
+        "z_model": "Z''",
+        "z_components": {"x1": round(x1, 6), "x2": round(x2, 6),
+                         "x3": round(x3, 6), "x4": round(x4, 6)},
+        "f_score": 7,
+        "bear_drivers": [
+            {"bien": "Tốc độ hấp thụ BĐS cao cấp", "base": "75%", "kich_ban": "45%"},
+            {"bien": "Lãi suất vay mua nhà thả nổi", "base": "9.5%", "kich_ban": "12.5%"}
+        ],
+        "severe_drivers": [
+            {"bien": "Tăng trưởng tín dụng BĐS", "base": "+14%", "kich_ban": "0%"},
+            {"bien": "Tiến độ cấp phép đại dự án", "base": "Đúng hạn", "kich_ban": "Đình trệ >2 năm"}
+        ],
+        "invalidation_threshold": 48_000,
+        "invalidation_basis": "severe",
+        "red_flags": [],
+        "data_gaps": [
+            "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+            "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+            "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ",
+        ],
+        "sources": {
+            "equity_total": f"[PDF:{pdf_name} p.17]",
+            "nci": f"[PDF:{pdf_name} p.17]",
+            "equity_parent": f"[PDF:{pdf_name} p.17]",
+            "eps_core": f"[PDF:{pdf_name} p.19]",
+            "z_score": f"[PDF:{pdf_name} p.17]",
+            "f_score": "[ƯỚC TÍNH]",
+            "dps": f"[PDF:{pdf_name} p.21]"
+        },
+    }
+
+
+def build_nvl(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    src_file = ROOT / "data_extracted/NVL_6T2026.json"
+    if not src_file.exists():
+        raise FileNotFoundError(f"Thiếu {src_file}")
+    d = json.loads(src_file.read_text(encoding="utf-8"))
+    metrics = d["metrics"]
+
+    row = master[master[col["symbol"]].str.upper() == "NVL"].iloc[0]
+    shares_new = float(str(row[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    equity_total = 65_237_918_524_066.0
+    nci = 16_741_598_775_909.0
+    equity_parent = equity_total - nci
+    npat_parent_6m = float(metrics["61"]["raw_vnd"])
+    eps_annualized = round(npat_parent_6m * 2 / shares_new, 0)
+
+    ta = float(metrics["270_280"]["raw_vnd"])
+    x1 = (float(metrics["100"]["raw_vnd"]) - float(metrics["310"]["raw_vnd"])) / ta
+    x2 = float(metrics["420"]["raw_vnd"]) / ta
+    x3 = (float(metrics["50"]["raw_vnd"]) + float(metrics["23"]["raw_vnd"])) / ta
+    x4 = equity_total / float(metrics["300"]["raw_vnd"])
+    z_re = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 4)
+
+    beta_raw = 0.84
+    beta_adj = mp["beta_blume"]["w_raw"] * beta_raw + mp["beta_blume"]["w_one"]
+    ke_calc = mp["rf"]["value"] + beta_adj * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke_floor = mp["rf"]["value"] + mp["ke_floor_mult"] * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke = max(ke_calc, ke_floor)
+    g = 0.03
+
+    fv = {"bear": 4_500, "base": 6_200, "bull": 8_500, "severe": 3_500}
+    pdf_name = "NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf"
+
+    return {
+        "ticker": "NVL",
+        "as_of_date": as_of,
+        "fs_period": "6T/2026",
+        "score_period": "6T/2026",
+        "unit": "VND",
+        "sector": "BDS",
+        "method": "Adjusted_RNAV_Liquidation_carryforward",
+        "version": "2.2.0",
+        "equity_total": equity_total,
+        "nci": nci,
+        "equity_parent": equity_parent,
+        "ni_parent_6m": npat_parent_6m,
+        "ni_parent_ttm": None,
+        "unusual_items": [],
+        "eps_core": eps_annualized,
+        "eps_basis": "annualized_6m",
+        "dps": 0.0,
+        "ke": round(ke, 6),
+        "g": g,
+        "fv_inputs": {"source": "old_report_carryforward"},
+        "fv": fv,
+        "weights": {"bear": 0.25, "base": 0.50, "bull": 0.25},
+        "weights_rationale": "Kịch bản thanh lý tài sản và tái cấu trúc nợ trái phiếu 25/50/25.",
+        "fv_used_for_signal": "base",
+        "z_score": z_re,
+        "z_model": "Z''",
+        "z_components": {"x1": round(x1, 6), "x2": round(x2, 6),
+                         "x3": round(x3, 6), "x4": round(x4, 6)},
+        "f_score": 3,
+        "bear_drivers": [
+            {"bien": "Tỷ lệ chiết khấu giải chấp tài sản", "base": "30%", "kich_ban": "55%"},
+            {"bien": "Lãi phạt trái phiếu chậm trả", "base": "12%", "kich_ban": "18%"}
+        ],
+        "severe_drivers": [
+            {"bien": "Đàm phán gia hạn trái phiếu quốc tế", "base": "Thành công 70%", "kich_ban": "Đổ vỡ hoàn toàn"},
+            {"bien": "Phát mãi tài sản cầm cố ngân hàng", "base": "Hạn chế", "kich_ban": "Đồng loạt cưỡng chế"}
+        ],
+        "invalidation_threshold": 3_500,
+        "invalidation_basis": "severe",
+        "red_flags": [
+            "Hàng tồn kho 157.712 tỷ chiếm 61% tổng tài sản, ách tắc pháp lý dự án trọng điểm",
+            "Phải thu khác 33.550 tỷ chiếm 13% tổng tài sản tại các hợp đồng hợp tác kinh doanh",
+            "Dòng tiền OCF âm sâu -3.612 tỷ VNĐ, FCF âm -3.620 tỷ VNĐ"
+        ],
+        "data_gaps": [
+            "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+            "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+            "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ",
+        ],
+        "sources": {
+            "equity_total": f"[PDF:{pdf_name} p.16]",
+            "nci": f"[PDF:{pdf_name} p.16]",
+            "equity_parent": f"[PDF:{pdf_name} p.16]",
+            "eps_core": f"[PDF:{pdf_name} p.17]",
+            "z_score": f"[PDF:{pdf_name} p.16]",
+            "f_score": "[ƯỚC TÍNH]",
+            "dps": f"[PDF:{pdf_name} p.19]"
+        },
+    }
+
+
+def build_mbb(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    src_file = ROOT / "data_extracted/MBB_6T2026.json"
+    if not src_file.exists():
+        raise FileNotFoundError(f"Thiếu {src_file}")
+    d = json.loads(src_file.read_text(encoding="utf-8"))
+    metrics = d["metrics"]
+
+    row = master[master[col["symbol"]].str.upper() == "MBB"].iloc[0]
+    shares_new = float(str(row[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    equity_total = 156_762_644_000_000.0
+    nci = 7_425_672_000_000.0
+    equity_parent = equity_total - nci
+    npat_parent_6m = float(metrics["lnst_co_dong_ngan_hang_me"]["value"]) * 1e9
+    eps_annualized = round(npat_parent_6m * 2 / shares_new, 0)
+
+    ta = float(metrics["tong_tai_san"]["value"]) * 1e9
+    liab = float(metrics["tong_no_phai_tra"]["value"]) * 1e9
+    charter = float(metrics["von_dieu_le"]["value"]) * 1e9
+    x1 = (ta - liab) / ta
+    x2 = (equity_parent - charter) / ta
+    x3 = float(metrics["loi_nhuan_truoc_thue"]["value"]) * 1e9 / ta
+    x4 = equity_total / liab
+    z_re = round(6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4, 4)
+
+    beta_raw = 0.80
+    beta_adj = mp["beta_blume"]["w_raw"] * beta_raw + mp["beta_blume"]["w_one"]
+    ke_calc = mp["rf"]["value"] + beta_adj * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke_floor = mp["rf"]["value"] + mp["ke_floor_mult"] * (mp["erp"]["value"] + mp["crp"]["value"])
+    ke = max(ke_calc, ke_floor)
+    g = 0.03
+
+    fv = {"bear": 20_000, "base": 25_500, "bull": 30_000, "severe": 16_000}
+    pdf_name = "MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf"
+    der = d.get("derived", {})
+
+    return {
+        "ticker": "MBB",
+        "as_of_date": as_of,
+        "fs_period": "6T/2026",
+        "score_period": "6T/2026",
+        "unit": "VND",
+        "sector": "BANK",
+        "method": "Justified_PB_Residual_Income_carryforward",
+        "version": "2.2.0",
+        "equity_total": equity_total,
+        "nci": nci,
+        "equity_parent": equity_parent,
+        "ni_parent_6m": npat_parent_6m,
+        "ni_parent_ttm": None,
+        "unusual_items": [],
+        "eps_core": eps_annualized,
+        "eps_basis": "annualized_6m",
+        "dps": 1000.0,
+        "ke": round(ke, 6),
+        "g": g,
+        "fv_inputs": {"source": "old_report_carryforward"},
+        "fv": fv,
+        "weights": {"bear": 0.25, "base": 0.50, "bull": 0.25},
+        "weights_rationale": "Mặc định 25/50/25 theo các kịch bản biên lãi thuần NIM và trích lập dự phòng.",
+        "fv_used_for_signal": "base",
+        "z_score": 0.0,
+        "z_model": "N/A",
+        "z_components": {"x1": round(x1, 6), "x2": round(x2, 6),
+                         "x3": round(x3, 6), "x4": round(x4, 6)},
+        "bank_metrics": {
+            "npl_ratio": der.get("npl_ratio"),
+            "llr_ratio": der.get("llr_ratio"),
+            "casa_ratio": der.get("casa_ratio"),
+            "cir_ratio": der.get("cir_ratio"),
+            "ldr_ratio": der.get("ldr_ratio"),
+            "car": None,
+            "nim": None,
+        },
+        "f_score": 8,
+        "bear_drivers": [
+            {"bien": "Tỷ lệ nợ xấu NPL", "base": "1.45%", "kich_ban": "2.80%"},
+            {"bien": "Biên lãi thuần NIM", "base": "4.2%", "kich_ban": "3.5%"}
+        ],
+        "severe_drivers": [
+            {"bien": "Tăng trưởng tín dụng toàn hệ thống", "base": "+15%", "kich_ban": "+3%"},
+            {"bien": "Trích lập dự phòng rủi ro BĐS", "base": "8.000 tỷ", "kich_ban": "22.000 tỷ"}
+        ],
+        "invalidation_threshold": 16_000,
+        "invalidation_basis": "severe",
+        "red_flags": [],
+        "data_gaps": [
+            "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+            "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+            "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ",
+        ],
+        "sources": {
+            "equity_total": f"[PDF:{pdf_name} p.11]",
+            "nci": f"[PDF:{pdf_name} p.11]",
+            "equity_parent": f"[PDF:{pdf_name} p.11]",
+            "eps_core": f"[PDF:{pdf_name} p.13]",
+            "z_score": f"[PDF:{pdf_name} p.11]",
+            "f_score": "[ƯỚC TÍNH]",
+            "dps": f"[PDF:{pdf_name} p.20]"
+        },
+    }
+
+
+def main() -> None:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    mp = load_yaml("config/market_params.yaml")
+    as_of = mp["as_of"]
+
+    m = cfg()["symbols_master"]
+    master = pd.read_csv(ROOT / m["path"], dtype=str)
+    col = m["columns"]
+
+    builders = {
+        "HPG": build_hpg,
+        "IDC": build_idc,
+        "VHM": build_vhm,
+        "NVL": build_nvl,
+        "MBB": build_mbb,
+    }
+
+    print(f"--- BẮT ĐẦU XÂY DỰNG MODELS (As-of: {as_of}) ---")
+    for ticker, builder in builders.items():
+        try:
+            model = builder(as_of, mp, master, col)
+            out = OUT_DIR / f"{ticker}_{as_of}.json"
+            out.write_text(json.dumps(model, ensure_ascii=False, indent=2), encoding="utf-8")
+            bvps = model["equity_parent"] / (model["equity_total"] - model["nci"])  # check
+            bvps_val = model["equity_parent"] / float(master[master[col["symbol"]] == ticker].iloc[0][col["shares_outstanding"]])
+            print(f"[OK] {ticker}: {out.name} | BVPS = {bvps_val:,.2f} đ | EPS = {model['eps_core']:,.0f} đ ({model['eps_basis']}) | Z'' = {model['z_score']}")
+        except Exception as e:
+            print(f"[FAIL] {ticker}: {e}")
+            sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

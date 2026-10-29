@@ -1,0 +1,280 @@
+{
+  "ticker": "MBB",
+  "period": "6T/2026",
+  "statement_type": "hop_nhat",
+  "audit_status": "soat_xet",
+  "auditor": "KPMG Vietnam",
+  "accounting_standard": "TT49/2014/TT-NHNN",
+  "currency": "VND",
+  "unit": "ty_VND",
+  "source": {
+    "file": "downloads_ssc/MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf",
+    "pages_used": [
+      10,
+      11,
+      13,
+      53,
+      67
+    ]
+  },
+  "cross_foot": {
+    "balance_sheet": {
+      "total_assets": 1733012.7,
+      "total_liabilities_and_equity": 1733012.7,
+      "total_liabilities": 1576250.0,
+      "total_equity": 156762.6,
+      "diff": 0.1,
+      "threshold": 1.0,
+      "status": "PASS"
+    },
+    "income_statement": {
+      "toi": 37864.5,
+      "opex": 9974.4,
+      "provision": 7701.9,
+      "pbt_reported": 20188.3,
+      "pbt_computed": 20188.2,
+      "diff": 0.1,
+      "status": "PASS"
+    }
+  },
+  "metrics": {
+    "tong_tai_san": {
+      "name": "Tổng tài sản",
+      "value": 1733012.7,
+      "page": 10,
+      "raw_value": 1733012662,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "cho_vay_khach_hang_gross": {
+      "name": "Cho vay khách hàng (Gross)",
+      "value": 1227554.5,
+      "page": 10,
+      "raw_value": 1227554477,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "du_phong_cho_vay": {
+      "name": "Dự phòng rủi ro cho vay khách hàng",
+      "value": 16662.9,
+      "page": 10,
+      "raw_value": 16662881,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "cho_vay_khach_hang_net": {
+      "name": "Cho vay khách hàng thuần",
+      "value": 1210891.6,
+      "page": 10,
+      "raw_value": 1210891596,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "tien_gui_khach_hang": {
+      "name": "Tiền gửi của khách hàng",
+      "value": 963815.4,
+      "page": 11,
+      "raw_value": 963815357,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "phat_hanh_giay_to_co_gia": {
+      "name": "Phát hành giấy tờ có giá",
+      "value": 233504.0,
+      "page": 11,
+      "raw_value": 233503962,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "tong_no_phai_tra": {
+      "name": "Tổng nợ phải trả",
+      "value": 1576250.0,
+      "page": 11,
+      "raw_value": 1576250018,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "von_chu_so_huu": {
+      "name": "Tổng vốn chủ sở hữu",
+      "value": 156762.6,
+      "page": 11,
+      "raw_value": 156762644,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "von_dieu_le": {
+      "name": "Vốn điều lệ",
+      "value": 80550.0,
+      "page": 11,
+      "raw_value": 80549999,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "loi_ich_co_dong_thieu_so": {
+      "name": "Lợi ích của cổ đông không kiểm soát",
+      "value": 7425.7,
+      "page": 11,
+      "raw_value": 7425661,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "lai_phi_du_thu": {
+      "name": "Các khoản lãi, phí phải thu (Accrued Interest)",
+      "value": 16654.1,
+      "page": 10,
+      "raw_value": 16654128,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "thu_nhap_lai_va_tuong_tu": {
+      "name": "Thu nhập lãi và các khoản thu nhập tương tự",
+      "value": 62988.9,
+      "page": 13,
+      "raw_value": 62988909,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "thu_nhap_lai_thuan": {
+      "name": "Thu nhập lãi thuần (NII)",
+      "value": 31806.8,
+      "page": 13,
+      "raw_value": 31806771,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "tong_thu_nhap_hoat_dong": {
+      "name": "Tổng thu nhập hoạt động (TOI)",
+      "value": 37864.5,
+      "page": 13,
+      "raw_value": 37864520,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "chi_phi_hoat_dong": {
+      "name": "Chi phí hoạt động (OPEX)",
+      "value": 9974.4,
+      "page": 13,
+      "raw_value": 9974361,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "ppop": {
+      "name": "Lợi nhuận thuần trước chi phí dự phòng rủi ro",
+      "value": 27890.2,
+      "page": 13,
+      "raw_value": 27890169,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "chi_phi_du_phong_tin_dung": {
+      "name": "Chi phí dự phòng rủi ro tín dụng",
+      "value": 7701.9,
+      "page": 13,
+      "raw_value": 7701901,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "loi_nhuan_truoc_thue": {
+      "name": "Tổng lợi nhuận trước thuế (PBT)",
+      "value": 20188.3,
+      "page": 13,
+      "raw_value": 20188258,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "loi_nhuan_sau_thue_hop_nhat": {
+      "name": "Lợi nhuận sau thuế hợp nhất",
+      "value": 16148.2,
+      "page": 13,
+      "raw_value": 16148193,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "lnst_co_dong_ngan_hang_me": {
+      "name": "LNST thuộc về Ngân hàng mẹ (61)",
+      "value": 15744.6,
+      "page": 13,
+      "raw_value": 15744575,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "casa": {
+      "name": "Tiền gửi không kỳ hạn",
+      "value": 324045.2,
+      "page": 67,
+      "raw_value": 324045154,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0,
+      "notes": "Thuyết minh 20: Tiền gửi không kỳ hạn VND 283.968,1 tỷ + Ngoại tệ 40.077,0 tỷ"
+    },
+    "no_nhom_1": {
+      "name": "Nợ đủ tiêu chuẩn (Nhóm 1)",
+      "value": 1197767.5,
+      "page": 53,
+      "raw_value": 1197767532,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0,
+      "notes": "Thuyết minh 9.1: Nợ đủ tiêu chuẩn 1.180.939,5 tỷ + Ký quỹ/ứng trước 16.828,1 tỷ"
+    },
+    "no_nhom_2": {
+      "name": "Nợ cần chú ý (Nhóm 2)",
+      "value": 11989.7,
+      "page": 53,
+      "raw_value": 11989743,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "no_nhom_3": {
+      "name": "Nợ dưới tiêu chuẩn (Nhóm 3)",
+      "value": 4622.1,
+      "page": 53,
+      "raw_value": 4622128,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "no_nhom_4": {
+      "name": "Nợ nghi ngờ (Nhóm 4)",
+      "value": 4428.1,
+      "page": 53,
+      "raw_value": 4428065,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    },
+    "no_nhom_5": {
+      "name": "Nợ có khả năng mất vốn (Nhóm 5)",
+      "value": 8747.0,
+      "page": 53,
+      "raw_value": 8747009,
+      "raw_unit": "trieu_dong",
+      "confidence": 1.0
+    }
+  },
+  "derived": {
+    "npl_amount": 17797.2,
+    "npl_ratio": 0.0145,
+    "llr_ratio": 0.9363,
+    "no_nhom_2_ratio": 0.0098,
+    "casa_ratio": 0.3362,
+    "cir_ratio": 0.2634,
+    "ldr_ratio": 1.2736,
+    "credit_cost_annualized": 0.0133,
+    "accrued_interest_to_interest_income": 0.2644,
+    "equity_parent": 149337.0
+  },
+  "notes": [
+    "Dữ liệu được bóc tách hoàn toàn bằng Tesseract OCR cục bộ kết hợp PyMuPDF từ bản scan PDF chính thức.",
+    "Nợ xấu (N3 + N4 + N5) là 17.797,2 tỷ VNĐ, tương ứng tỷ lệ NPL kiểm soát rất tốt ở mức 1,45% (thấp hơn trần 3,0%).",
+    "Tỷ lệ CASA đạt 33,62% (tiền gửi không kỳ hạn 324.045,2 tỷ / tổng tiền gửi 963.815,4 tỷ), duy trì vị thế Top 2 toàn ngành ngân hàng.",
+    "Tỷ lệ CIR đạt 26,34% thể hiện hiệu quả quản trị chi phí hoạt động tối ưu bậc nhất hệ thống.",
+    "Bảng cân đối khớp tuyệt đối với chênh lệch chỉ 0,1 tỷ VNĐ do làm tròn từ hàng triệu đồng."
+  ],
+  "equity_total": 156762.6,
+  "nci": 7425.7,
+  "equity_parent": 149337.0,
+  "shares_out": 8055000000,
+  "shares_as_of": "2026-06-30",
+  "shares_source": "[PDF:MBB_06082026_... p.11, 411/10.000]",
+  "flags": [
+    "[SỐ CP TỪ BCTC]"
+  ]
+}

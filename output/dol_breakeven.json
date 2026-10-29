@@ -1,0 +1,56 @@
+{
+  "assumptions": "[GIẢ ĐỊNH] revenue_sensitivity=0.8 theo giá HRC; fixed cost tách khỏi COGS theo giả định",
+  "degree_of_operating_leverage": 1.2154587117033013,
+  "breakeven_revenue": 19155.24034248608,
+  "hrc_sensitivity": [
+    {
+      "hrc_usd": 500.0,
+      "revenue": 93651.74,
+      "contribution": 8506.84,
+      "dol": 1.9138686656887514,
+      "ebit": 4444.84
+    },
+    {
+      "hrc_usd": 525.0,
+      "revenue": 97253.73,
+      "contribution": 12108.83,
+      "dol": 1.5047950559412837,
+      "ebit": 8046.83
+    },
+    {
+      "hrc_usd": 550.0,
+      "revenue": 100855.72,
+      "contribution": 15710.82,
+      "dol": 1.3487048473579295,
+      "ebit": 11648.82
+    },
+    {
+      "hrc_usd": 575.0,
+      "revenue": 104457.71,
+      "contribution": 19312.81,
+      "dol": 1.2663465088083847,
+      "ebit": 15250.81
+    },
+    {
+      "hrc_usd": 600.0,
+      "revenue": 108059.7,
+      "contribution": 22914.8,
+      "dol": 1.2154587117033013,
+      "ebit": 18852.8
+    },
+    {
+      "hrc_usd": 625.0,
+      "revenue": 111661.69,
+      "contribution": 26516.79,
+      "dol": 1.1808968153342783,
+      "ebit": 22454.79
+    },
+    {
+      "hrc_usd": 650.0,
+      "revenue": 115263.68,
+      "contribution": 30118.78,
+      "dol": 1.1558903287359374,
+      "ebit": 26056.78
+    }
+  ]
+}

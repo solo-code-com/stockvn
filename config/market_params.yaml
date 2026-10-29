@@ -1,0 +1,28 @@
+as_of: "2026-10-28"
+
+rf:  {value: 0.030, source: "ĐIỀN: lợi suất TPCP VN 10 năm — cần nguồn + ngày"}
+erp: {value: 0.070, source: "ĐIỀN: ERP Việt Nam — cần nguồn + ngày"}
+crp: {value: 0.020, source: "ĐIỀN: country risk premium — cần nguồn + ngày"}
+
+ke_floor_mult: 0.8
+g_cap: 0.04
+beta_blume: {w_raw: 0.67, w_one: 0.33}
+beta_fallback: {adtv20_min_bn: 5, beta_min: 0.5, beta_max: 1.5, r2_min: 0.2}
+default_weights: {bear: 0.25, base: 0.50, bull: 0.25}
+signal: {mos_undervalued: 0.20, mos_fair_low: 0.0}
+zpp:
+  distress: {"Z''": 1.10, "Z''-EM": 4.35}
+  reference_only_sectors: [BDS, BANK]
+invalidation_tolerance: 0.05
+shares_stale_days: 90
+
+gate:
+  mos_min: 0.25
+  z_min: 2.60
+  z_relax: 2.00
+  adtv_min_bn: 10
+  require_price_ge_ma50: true
+  ma50_window: 50
+  bank_npl_max: 0.03
+  bank_llr_min: 0.70
+  bank_car_min: 0.08

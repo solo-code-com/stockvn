@@ -1,0 +1,11 @@
+{
+  "errors": [
+    "report\\_vfi_test.html: HPG|fv_base HTML='35.000' vs REG=31800.0"
+  ],
+  "warnings": [
+    "report\\bat-dong-san.html: chưa có data-vfi",
+    "report\\duoc-pham.html: chưa có data-vfi",
+    "report\\hpg-deepdive.html: chưa có data-vfi",
+    "report\\index.html: chưa có data-vfi"
+  ]
+}

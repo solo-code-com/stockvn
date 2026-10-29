@@ -1,0 +1,28 @@
+whitelist_attr: data-lint
+
+signal_labels:
+  no_signal:   "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+  undervalued: "TÍN HIỆU ĐỊNH GIÁ: THỊ GIÁ THẤP HƠN GIÁ TRỊ NỘI TẠI (MoS > 20%)"
+  fair:        "TÍN HIỆU ĐỊNH GIÁ: THỊ GIÁ GẦN GIÁ TRỊ NỘI TẠI (0% ≤ MoS ≤ 20%)"
+  overvalued:  "TÍN HIỆU ĐỊNH GIÁ: THỊ GIÁ CAO HƠN GIÁ TRỊ NỘI TẠI (MoS < 0%)"
+  risk_filter: "BỘ LỌC RỦI RO: VI PHẠM CỜ ĐỎ / Z''-SCORE VÙNG NGUY HIỂM"
+
+banned:
+  - {pattern: 'khuyến\s*nghị(\s*đầu\s*tư)?\s*:?\s*(mua|bán|tích\s*lũy|nắm\s*giữ|loại\s*bỏ)', replace: 'Nhãn tín hiệu CR-18.1'}
+  - {pattern: '\b(BUY|SELL|HOLD|REJECT|ACCUMULATE|OUTPERFORM|UNDERPERFORM)\b', case_sensitive: true, replace: 'Nhãn tín hiệu CR-18.1'}
+  - {pattern: '(tăng|giảm)\s*tỷ\s*trọng', replace: 'ĐỊNH GIÁ NGÀNH: THẤP/CAO HƠN TRUNG BÌNH LỊCH SỬ'}
+  - {pattern: 'giá\s*mục\s*tiêu|target\s*price', replace: 'Giá trị nội tại lý thuyết'}
+  - {pattern: 'stop[\s-]*loss|cắt\s*lỗ', replace: 'Ngưỡng vô hiệu hóa giả định mô hình'}
+  - {pattern: 'position\s*sizing|tối\s*đa\s*\d+([.,]\d+)?\s*([–-]\s*\d+([.,]\d+)?\s*)?%\s*NAV', replace: 'Kiểm định ràng buộc danh mục mô hình'}
+  - {pattern: 'nên\s*(mua|bán)|cơ\s*hội\s*vàng|chắc\s*chắn\s*tăng', replace: '(xóa)'}
+  - {pattern: 'zero[\s-]*hallucination|PASS\s*100\s*%|kiểm\s*chứng\s*tuyệt\s*đối', replace: 'Trạng thái theo CR-06'}
+
+disclaimer:
+  selectors: ['#disclaimer']
+  legacy_selectors: ['.disclaimer-box']
+  required_phrases:
+    - 'không\s+(phải|là)\b.*(tư\s*vấn|khuyến\s*nghị)'
+    - 'tham\s*khảo'
+    - 'giả\s*định'
+    - 'tự\s*chịu\s*trách\s*nhiệm'
+    - '\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}'

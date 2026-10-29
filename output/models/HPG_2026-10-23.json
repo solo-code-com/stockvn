@@ -1,0 +1,94 @@
+{
+  "ticker": "HPG",
+  "as_of_date": "2026-10-23",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "STEEL",
+  "method": "DCF_carryforward_share_adjusted",
+  "version": "2.2.0",
+  "equity_total": 141516026790697.0,
+  "nci": 56565429771.0,
+  "equity_parent": 141459461360926.0,
+  "ni_parent_6m": 15365000000000.0,
+  "ni_parent_ttm": null,
+  "unusual_items": [
+    {
+      "ten": "Lãi chuyển nhượng BĐS Phố Nối",
+      "so_tien": null,
+      "dong_bctc": "Thu nhập khác",
+      "thue_suat": null,
+      "so_huu": 1.0,
+      "nguon": "[CHƯA XÁC MINH]"
+    }
+  ],
+  "core_earnings": {
+    "core_earnings": null,
+    "eps_ttm_core": null,
+    "basis": "annualized_6m",
+    "blockers": [
+      "MISSING_NORMALIZED_TAX_RATE",
+      "MISSING_ONE_OFF_ITEMS",
+      "MISSING_TTM_QUARTERS_OR_SHARES"
+    ]
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 2853000000000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": [
+      "[CHƯA XÁC MINH — LÃI VAY VỐN HÓA]",
+      "[CHƯA XÁC MINH — TIỀN LÃI VAY THỰC TRẢ]"
+    ]
+  },
+  "eps_core": 3640.0,
+  "eps_basis": "annualized_6m",
+  "ke": 0.102,
+  "g": 0.03,
+  "fv_inputs": {
+    "ke": 0.102,
+    "g": 0.03,
+    "wacc": 0.102
+  },
+  "fv": {
+    "bear": 21800,
+    "base": 31800,
+    "bull": 38200,
+    "severe": 18500
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Giữ mặc định 25/50/25 của CR-13; chưa có mô hình xác suất riêng.",
+  "fv_used_for_signal": "base",
+  "z_score": 2.5746,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.053533,
+    "x2": 0.196603,
+    "x3": 0.07457,
+    "x4": 1.029853
+  },
+  "f_score": 7,
+  "bear_drivers": [],
+  "severe_drivers": [],
+  "invalidation_threshold": 18500,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [
+    "EPS core chưa loại lãi bất thường Phố Nối — đang dùng annualized 6T",
+    "FV base/bull/bear là carry-forward với WACC cũ 9,09%, chưa tính lại",
+    "Bear/severe chưa có biến số thực",
+    "F-Score chưa tính từ BCTC (đang [ƯỚC TÍNH])"
+  ],
+  "sources": {
+    "equity_total": "[PDF:HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf p.11]",
+    "nci": "[PDF:HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf p.11]",
+    "equity_parent": "[PDF:HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf p.11]",
+    "eps_core": "[PDF:HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf p.12]",
+    "z_score": "[PDF:HPG_28082026_20260828 - HPG - BCTC hop nhat soat xet 6 thang 2026 va giai trinh.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

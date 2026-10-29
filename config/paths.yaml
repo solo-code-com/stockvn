@@ -1,0 +1,52 @@
+version: "2.1-rc3.1"
+logs_dir: logs
+
+symbols_master:
+  path: market_data/symbols_master.csv
+  columns:
+    symbol: symbol
+    shares_outstanding: shares_outstanding
+    shares_as_of: shares_as_of
+    shares_source: shares_source
+
+market:
+  daily_dir: market_data/daily
+  daily_file_pattern: "{symbol}.csv"
+  date_col: date
+  close_col: close
+  dayfirst: false
+  price_multiplier: 1000      # CSV lưu giá theo nghìn VNĐ
+  price_adjusted: true        # chuỗi giá đã điều chỉnh cổ tức/chia tách
+
+inventory:
+  dirs:
+    - {name: pdf_ssc, path: downloads_ssc}
+    - {name: market_daily, path: market_data/daily}
+
+models:
+  dir: output/models
+  pattern: "*.json"
+
+registry:
+  path: output/valuation_registry.csv
+
+html:
+  render_targets: [report]
+  lint_targets: [report, templates]
+  as_of_meta: vfi-as-of
+
+consistency:
+  require_vfi: warn          # S2: fail
+
+compliance:
+  terms: config/compliance_terms.yaml
+  terms_mode: warn           # S2: fail
+  disclaimer_mode: warn      # S2: fail
+
+crossfoot:
+  log_pattern: "crossfoot_{ticker}_*.json"
+
+ocr:
+  tesseract_cmd: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  tessdata_dir: "F:\\Project\\stockvn\\tessdata"
+

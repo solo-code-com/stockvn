@@ -1,0 +1,87 @@
+{
+  "ticker": "IDC",
+  "as_of_date": "2026-10-23",
+  "fs_period": "2025",
+  "score_period": "2025",
+  "unit": "VND",
+  "sector": "BDS",
+  "method": "SOTP_FCFF_Industrial_Park_carryforward",
+  "version": "2.2.0",
+  "equity_total": 8263030891756.0,
+  "nci": 1803656728358.0,
+  "equity_parent": 6459374163398.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 1931791460452.0,
+  "unusual_items": [],
+  "eps_core": 5090.0,
+  "eps_basis": "reported_fy",
+  "dps": 2600.0,
+  "ke": 0.110955,
+  "g": 0.03,
+  "fv_inputs": {
+    "source": "old_report_carryforward"
+  },
+  "fv": {
+    "bear": 38000,
+    "base": 48500,
+    "bull": 56000,
+    "severe": 30000
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "25% bear, 50% base, 25% bull dựa trên kịch bản giải ngân vốn FDI.",
+  "fv_used_for_signal": "base",
+  "z_score": 2.9069,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.182588,
+    "x2": 0.074224,
+    "x3": 0.131897,
+    "x4": 0.553138
+  },
+  "f_score": 8,
+  "bear_drivers": [
+    {
+      "bien": "Giá thuê đất KCN",
+      "base": "135 USD/m2",
+      "kich_ban": "115 USD/m2"
+    },
+    {
+      "bien": "Tốc độ hấp thụ FDI",
+      "base": "120 ha/năm",
+      "kich_ban": "75 ha/năm"
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "FDI suy giảm toàn cầu",
+      "base": "+5%",
+      "kich_ban": "-20%"
+    },
+    {
+      "bien": "Tỷ lệ lấp đầy KCN mới",
+      "base": "60%",
+      "kich_ban": "30%"
+    }
+  ],
+  "invalidation_threshold": 30000,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [
+    "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+    "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+    "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ"
+  ],
+  "sources": {
+    "equity_total": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
+    "nci": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
+    "equity_parent": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
+    "eps_core": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.14]",
+    "z_score": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
+    "f_score": "[ƯỚC TÍNH]",
+    "dps": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.15]"
+  }
+}

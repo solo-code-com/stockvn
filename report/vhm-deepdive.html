@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="vfi-as-of" content="2026-10-28">
+<title>VHM — Phân tích định lượng v2.1-rc3.1 [CONSOLE 8-BIT]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090a0d;
+  --card: #0f1015;
+  --card-hover: #14161f;
+  --text: #e6e8ed;
+  --muted: #757b8a;
+  --line: #222530;
+  --line-dashed: #2e3240;
+  --num-cyan: #00e5ff;
+  --num-green: #00e676;
+  --num-amber: #ffb000;
+  --num-red: #ff3b5c;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+}
+* { box-sizing: border-box; border-radius: 0 !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  font-size: 13.5px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 1.2rem; }
+
+/* TERMINAL TOP STRIP */
+.terminal-top-strip {
+  background: #06070a;
+  border-bottom: 1px solid #1c1f2b;
+  padding: 0.35rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #636b7e;
+  user-select: none;
+  margin-bottom: 0.75rem;
+}
+.terminal-dots { display: flex; align-items: center; gap: 0.45rem; }
+.t-dot { width: 8px; height: 8px; display: inline-block; }
+.t-red { background: #ff3b5c; } .t-amber { background: #ffb000; } .t-green { background: #00e676; }
+.t-title { margin-left: 0.5rem; color: #8b93a7; font-size: 0.72rem; letter-spacing: 0.04em; }
+.terminal-meta { display: flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; }
+.t-badge-live { color: #00e676; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
+.t-pulse { width: 6px; height: 6px; background: #00e676; display: inline-block; box-shadow: 0 0 6px #00e676; }
+.t-sep { color: #333845; }
+
+/* CONSOLE TOP NAV */
+.portal-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c0d12;
+  border: 1px solid #2a2e3b;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.portal-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 700;
+}
+.cli-prompt { color: var(--num-green); font-weight: 800; }
+.portal-badge-vn {
+  background: #000;
+  border: 1px solid #444;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.72rem;
+  color: #fff;
+}
+.portal-title-text { color: #a0a6b5; font-size: 0.78rem; letter-spacing: 0.05em; }
+.portal-nav-links { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.portal-nav-item {
+  color: #8b92a2;
+  text-decoration: none;
+  padding: 0.3rem 0.65rem;
+  border: 1px dashed #303442;
+  background: #08090c;
+  font-size: 0.75rem;
+  transition: all 0.15s ease;
+}
+.portal-nav-item:hover {
+  color: #000;
+  background: #e6e8ed;
+  border-style: solid;
+  border-color: #e6e8ed;
+}
+.portal-nav-item.active {
+  color: #fff;
+  background: #181b24;
+  border: 1px solid #60687a;
+  font-weight: 700;
+}
+
+/* CONSOLE HEADER */
+header {
+  background: var(--card);
+  border: 1px solid var(--line-dashed);
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+header::before {
+  content: ":: SYSTEM TERMINAL :: TICKER ANALYSIS (REAL ESTATE)";
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+h1 { margin: 0.2rem 0; font-size: 1.45rem; color: #fff; font-weight: 800; letter-spacing: -0.01em; }
+h2 {
+  font-size: 0.95rem;
+  margin: 1.8rem 0 0.8rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+h2::before { content: ">"; color: var(--num-cyan); font-weight: 800; }
+
+.cli-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  background: #000;
+  border: 1px solid var(--num-amber);
+  color: var(--num-amber);
+  margin-bottom: 0.5rem;
+}
+
+/* GRIDS & CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+@media(max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card);
+  border: 1px dashed var(--line-dashed);
+  padding: 0.85rem 1rem;
+}
+.card:hover { border-color: #4a5266; background: var(--card-hover); }
+.k { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.v {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 0.25rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+/* NUMBER COLOR CLASSES */
+.v-cyan, [data-vfi$="price_close"], [data-vfi$="fv_base"], [data-vfi$="fv_bear"], [data-vfi$="fv_bull"], [data-vfi$="bvps"], [data-vfi$="eps_core"] {
+  color: var(--num-cyan) !important;
+}
+.v-amber, [data-vfi$="pb"], [data-vfi$="pe"] {
+  color: var(--num-amber) !important;
+}
+.v-green, [data-vfi$="mos"], [data-vfi$="upside"] {
+  color: var(--num-green) !important;
+}
+
+/* TABLES */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--line-dashed);
+  font-size: 0.82rem;
+}
+th, td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px dashed var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #13151c;
+  border-bottom: 2px solid #555c6e;
+  font-size: 0.72rem;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+tr:hover td { background: var(--card-hover); }
+td.val-num {
+  color: var(--num-cyan);
+  font-variant-numeric: tabular-nums;
+}
+
+/* FORENSIC BOXES */
+.box {
+  background: var(--card);
+  border: 1px dashed var(--line-dashed);
+  border-left: 3px solid var(--num-amber);
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0;
+  font-size: 0.82rem;
+}
+.box.rose { border-left-color: var(--num-red); }
+.box.blue { border-left-color: var(--num-cyan); }
+.box.teal { border-left-color: var(--num-green); }
+ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+.muted { color: var(--muted); font-size: 0.78rem; }
+.sig { font-weight: 800; color: var(--num-red); font-size: 0.88rem; }
+
+/* SHORT DIVIDER LINE */
+.cli-divider {
+  color: #333845;
+  font-size: 0.7rem;
+  margin: 1.5rem 0 0.5rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 2px;
+}
+html, body { max-width: 100%; overflow-x: hidden; }
+.table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+</style></head><body><div class="wrap">
+
+<!-- Terminal Window Top Bar -->
+<div class="terminal-top-strip">
+  <div class="terminal-dots">
+    <span class="t-dot t-red"></span>
+    <span class="t-dot t-amber"></span>
+    <span class="t-dot t-green"></span>
+    <span class="t-title">tty1 · stockvn@terminal // vhm-deepdive-model</span>
+  </div>
+  <div class="terminal-meta">
+    <span class="t-badge-live"><span class="t-pulse"></span> ONLINE</span>
+    <span class="t-sep">│</span>
+    <span>SSOT_VHM</span>
+    <span class="t-sep">│</span>
+    <span>2026-10-28</span>
+  </div>
+</div>
+
+<!-- Global Portal Navigation Bar -->
+<nav class="portal-nav-bar">
+  <div class="portal-nav-brand">
+    <span class="cli-prompt">&gt;_</span>
+    <span class="portal-badge-vn">[VN-CONSOLE]</span>
+    <span class="portal-title-text">FINANCIAL INTELLIGENCE v2.1</span>
+  </div>
+  <div class="portal-nav-links">
+    <a href="index.html" class="portal-nav-item">[01] TỔNG QUAN</a>
+    <a href="bat-dong-san.html" class="portal-nav-item">[02] BẤT ĐỘNG SẢN (75)</a>
+    <a href="duoc-pham.html" class="portal-nav-item">[03] DƯỢC PHẨM (17)</a>
+    <a href="hpg-deepdive.html" class="portal-nav-item">[04] HÒA PHÁT (HPG)</a>
+    <a href="mbb-deepdive.html" class="portal-nav-item">[05] MBB (NGÂN HÀNG)</a>
+    <a href="vhm-deepdive.html" class="portal-nav-item active">[06] VINHOMES (VHM)</a>
+    <a href="idc-deepdive.html" class="portal-nav-item">[07] IDICO (IDC)</a>
+  </div>
+</nav>
+
+<header>
+  <div class="cli-badge">[SƠ BỘ · PRELIMINARY] · 2.2.0</div>
+  <h1>VHM — CTCP VINHOMES</h1>
+  <div class="muted">Ngành: BẤT ĐỘNG SẢN DÂN CƯ · Kỳ BCTC: 2025 Kiểm toán · Ngày giá: 2026-10-28</div>
+  <div class="sig" style="margin-top: 0.5rem;">[TÍN HIỆU]: CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI</div>
+  <div class="muted" style="margin-top: 0.35rem;">Signal Gate: <b>FAIL</b> · REPORT_NOT_VERIFIED;BLOCKING_FLAG;PRICE_BELOW_MA50;MOS_LOW</div>
+ <div class="muted" style="margin-top:0.35rem;">Theo dõi định lượng: <b>THEO DÕI CHU KỲ</b> · MoS 18.6%; ADTV20 501.8 tỷ; giá dưới MA50; blocking flag · Mô hình: <b>SƠ BỘ</b></div>
+</header>
+
+<h2>A1. Data Provenance &amp; Audit</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Hạng mục</th><th>Giá trị</th></tr></thead><tbody>
+<tr><td>File PDF</td><td style="font-size:0.78rem;">downloads_ssc/VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf</td></tr>
+<tr><td>Kỳ / Loại BCTC</td><td>2025 / kiem_toan</td></tr>
+<tr><td>Trang sử dụng</td><td>[14, 15, 16, 17, 18, 19, 20, 21]</td></tr>
+<tr><td>Cross-foot Bảng cân đối</td><td>Δ = 0.0 — PASS</td></tr>
+<tr><td>Cross-foot KQKD</td><td>Δ = 0.0 — PASS</td></tr>
+</tbody></table></div>
+
+<div class="grid">
+  <div class="card"><div class="k">Thị giá (Close)</div><div class="v"><span data-vfi="VHM|price_close">63.500</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">BVPS mẹ (Trừ NCI)</div><div class="v"><span data-vfi="VHM|bvps">57.963,23</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">P/B Định giá</div><div class="v"><span data-vfi="VHM|pb">1,10x</span></div></div>
+  <div class="card"><div class="k">P/E Định giá</div><div class="v"><span data-vfi="VHM|pe">6,23x</span></div></div>
+  <div class="card"><div class="k">EPS (reported_fy)</div><div class="v"><span data-vfi="VHM|eps_core">10.200</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">FV Base (Hợp lý)</div><div class="v"><span data-vfi="VHM|fv_base">78.000</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">Margin of Safety</div><div class="v"><span data-vfi="VHM|mos">18,6%</span></div></div>
+  <div class="card"><div class="k">Upside Tiềm năng</div><div class="v"><span data-vfi="VHM|upside">22,8%</span></div></div>
+</div>
+
+<div class="cli-divider">-- ------------------------------------------------------------------------------------------------------ --</div>
+
+
+<h2>Biểu đồ Phân tích Định lượng (ECharts)</h2>
+<div class="card" style="margin-bottom:.7rem"><div class="k">Diễn biến giá 252 phiên & Ngưỡng 52W (VNĐ)</div><div id="chartVhmPrice" style="height:320px"></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.7rem">
+<div class="card"><div class="k">Kịch bản định giá đa chiều (VNĐ)</div><div id="chartVhmScenario" style="height:300px"></div></div>
+<div class="card"><div class="k">Altman Z''-Score (Bản sửa đổi TT43)</div><div id="chartVhmZ" style="height:300px"></div></div>
+<div class="card"><div class="k">Kết quả kinh doanh (tỷ VNĐ)</div><div id="chartVhmFinancials" style="height:300px"></div></div>
+<div class="card"><div class="k">Cơ cấu nguồn vốn (tỷ VNĐ)</div><div id="chartVhmCapital" style="height:300px"></div></div>
+<div class="card"><div class="k">Dòng tiền OCF vs CAPEX (tỷ VNĐ)</div><div id="chartVhmCash" style="height:300px"></div></div>
+<div class="card"><div class="k">Cơ cấu tài sản ngắn / dài hạn (tỷ VNĐ)</div><div id="chartVhmAssets" style="height:300px"></div></div>
+<div class="card"><div class="k">Dải định giá Football Field (VNĐ)</div><div id="chartVhmFootball" style="height:300px"></div></div>
+<div class="card"><div class="k">So sánh hiệu suất Peers BĐS Dân cư</div><div id="chartVhmPeers" style="height:300px"></div></div>
+<div class="card"><div class="k">Phân rã DuPont ROE (2025)</div><div id="chartVhmDuPont" style="height:300px"></div></div>
+</div>
+<div class="box"><b>Lưu ý cấu trúc:</b> Dòng tiền OCF đạt +41.189,1 tỷ đồng và Tiền người mua trả trước + Doanh thu chưa thực hiện đạt 93.769,8 tỷ đồng xác lập vị thế dòng tiền mặt tự thân lớn nhất lịch sử ngành BĐS Việt Nam.</div>
+
+
+<div class="cli-divider">-- ------------------------------------------------------------------------------------------------------ --</div>
+
+<div class="box rose">
+  <b>[!] VÌ SAO CHƯA CÓ TÍN HIỆU?</b>
+  <ul><li>[SỐ CP TỪ BCTC]</li><li>[SỐ CP CẦN CẬP NHẬT]</li><li>[EPS KHÔNG PHẢI CORE:reported_fy]</li><li>[FV KHÔNG DÙNG KE/G HIỆN HÀNH:thiếu fv_inputs]</li><li>[FV CARRY-FORWARD]</li></ul>
+  <div class="muted">Theo guide.md v2.1-rc3.1: FV carry-forward và MoS thấp hơn ngưỡng 25% → chặn tín hiệu (giữ nguyên trạng thái chưa có tín hiệu).</div>
+</div>
+
+<h2>I. Thanh khoản &amp; Rủi ro thị trường</h2>
+<div class="grid">
+  <div class="card"><div class="k">ADTV₂₀</div><div class="v" style="color:var(--num-cyan);">501,8 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
+  <div class="card"><div class="k">ADTV₅₀</div><div class="v" style="color:var(--num-cyan);">572,7 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
+  <div class="card"><div class="k">Beta 1Y / 3Y</div><div class="v" style="color:var(--num-amber);">1,88 / 1,34</div></div>
+  <div class="card"><div class="k">Vol 1Y (Biến động)</div><div class="v" style="color:var(--num-red);">54,5%</div></div>
+  <div class="card"><div class="k">Max DD Lịch sử</div><div class="v" style="color:var(--num-red);">-61,0%</div></div>
+  <div class="card"><div class="k">DD từ Đỉnh 52W</div><div class="v" style="color:var(--num-red);">-23,9%</div></div>
+  <div class="card"><div class="k">Đỉnh 52W</div><div class="v" style="color:var(--num-cyan);">83.444 <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">Ngày chốt số</div><div class="v" style="color:#fff;font-size:1rem;">28/10/2026</div></div>
+</div>
+
+<h2>II. BCTC Kiểm Toán &amp; Cơ cấu Tài chính</h2>
+<div class="table-scroll"><table>
+  <thead>
+    <tr><th>Chỉ tiêu BCTC</th><th style="text-align:right">Giá trị (tỷ VNĐ)</th><th>Nguồn PDF &amp; Trạng thái</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Doanh thu thuần (10)</td><td style="text-align:right" class="val-num">153.270,9</td><td>PDF Trang 18</td></tr>
+    <tr><td>Giá vốn hàng bán (11)</td><td style="text-align:right" class="val-num" style="color:var(--num-red);">106.928,4</td><td>PDF Trang 18</td></tr>
+    <tr><td>Lợi nhuận gộp (20)</td><td style="text-align:right" class="val-num" style="color:var(--num-green);">46.342,6</td><td>PDF Trang 18</td></tr>
+    <tr><td>LNST cổ đông mẹ (61)</td><td style="text-align:right" class="val-num" style="color:var(--num-green);">41.895,3</td><td>PDF Trang 19</td></tr>
+    <tr><td>Tổng tài sản (270)</td><td style="text-align:right" class="val-num">787.857,3</td><td>PDF Trang 15</td></tr>
+    <tr><td>VCSH mẹ (400 - 429) / NCI</td><td style="text-align:right" class="val-num">238.078,9 / 11.137,8</td><td>PDF Trang 17</td></tr>
+    <tr><td>Vay ngắn hạn (320) + Vay dài hạn (338)</td><td style="text-align:right" class="val-num" style="color:var(--num-red);">43.376,9 + 102.845,9</td><td>PDF Trang 16</td></tr>
+    <tr><td>Dòng tiền OCF (20) / CAPEX (21)</td><td style="text-align:right" class="val-num">41.189,1 / 15.430,8</td><td>PDF Trang 20-21</td></tr>
+    <tr><td>Hàng tồn kho (140)</td><td style="text-align:right" class="val-num" style="color:var(--num-amber);">131.414,6</td><td>PDF Trang 14</td></tr>
+    <tr><td>Người mua trả trước (312+332) + DT chưa thực hiện (318+336)</td><td style="text-align:right" class="val-num" style="color:var(--num-green);">93.769,8</td><td>PDF Trang 16 (Backlog kỷ lục)</td></tr>
+    <tr><td>Cross-foot Bảng cân đối kế toán</td><td style="text-align:right"><span style="color:var(--num-green);">Δ = 0.0</span></td><td>Trạng thái: <b>PASS</b></td></tr>
+    <tr><td>Cross-foot Báo cáo kết quả kinh doanh</td><td style="text-align:right"><span style="color:var(--num-green);">Δ = 0.0</span></td><td>Trạng thái: <b>PASS</b></td></tr>
+  </tbody>
+</table></div>
+
+<h2>III. Kế toán điều tra (Forensics &amp; Z''-Score)</h2>
+<div class="grid">
+  <div class="card"><div class="k">Z''-Score (Tính lại)</div><div class="v"><span data-vfi="VHM|z_score">2,6689</span></div><div class="muted">[VÙNG AN TOÀN (>2,60)]</div></div>
+  <div class="card"><div class="k">X1 (Vốn lưu động / TTS)</div><div class="v" style="color:var(--num-cyan);">0,1216</div></div>
+  <div class="card"><div class="k">X2 (LN giữ lại / TTS)</div><div class="v" style="color:var(--num-cyan);">0,2575</div></div>
+  <div class="card"><div class="k">X3 (EBIT / TTS)</div><div class="v" style="color:var(--num-cyan);">0,0813</div></div>
+  <div class="card"><div class="k">X4 (VCSH / Tổng Nợ)</div><div class="v" style="color:var(--num-amber);">0,4627</div></div>
+  <div class="card"><div class="k">Piotroski F-Score</div><div class="v" style="color:var(--num-green);">7/9</div><div class="muted">[ƯỚC TÍNH]</div></div>
+</div>
+<div class="box teal"><b>ĐÁNH GIÁ Z'' BĐS:</b> Z'' đạt 2,6689 nằm trong Vùng an toàn. Mặc dù tổng nợ phải trả lớn (538.640 tỷ), phần lớn là người mua trả tiền trước và phải trả đối tác (chiếm hơn 200.000 tỷ không chịu lãi vay), tổng nợ vay tài chính thực chỉ 146.222 tỷ được bảo đảm bởi 52.221 tỷ tiền mặt và OCF +41.189 tỷ.</div>
+
+<h2>IV. Định giá &amp; Kịch bản đa chiều (RNAV &amp; DCF)</h2>
+<div class="table-scroll"><table>
+  <thead>
+    <tr><th>Kịch bản định giá</th><th style="text-align:right">Giá trị (VNĐ)</th><th>Ghi chú &amp; Giả định</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Bear (Xác suất 25%)</td><td style="text-align:right;color:var(--num-red);font-weight:700;"><span data-vfi="VHM|fv_bear">62.000</span></td><td>Tốc độ hấp thụ BĐS cao cấp 45%, lãi thả nổi 12,5%</td></tr>
+    <tr><td>Base (Xác suất 50%)</td><td style="text-align:right;color:var(--num-cyan);font-weight:800;"><span data-vfi="VHM|fv_base">78.000</span></td><td>Tiến độ bán buôn bulk-sales đại dự án đúng tiến độ</td></tr>
+    <tr><td>Bull (Xác suất 25%)</td><td style="text-align:right;color:var(--num-green);font-weight:700;"><span data-vfi="VHM|fv_bull">95.000</span></td><td>Khởi công Cần Giờ & Hạ Long Xanh sớm hơn kỳ vọng</td></tr>
+    <tr><td>Severe Stress-Test</td><td style="text-align:right;color:var(--num-red);font-weight:700;">48.000</td><td>Tín dụng BĐS đóng băng 0%, cấp phép đình trệ &gt;2 năm</td></tr>
+    <tr><td>FV Weighted (Bình quân)</td><td style="text-align:right;color:var(--num-cyan);font-weight:700;">78.250</td><td>Trọng số 0,25 Bear / 0,50 Base / 0,25 Bull</td></tr>
+    <tr><td>MoS / Upside</td><td style="text-align:right;color:var(--num-green);font-weight:800;"><span data-vfi="VHM|mos">18,6%</span> / <span data-vfi="VHM|upside">22,8%</span></td><td>Tuân thủ chuẩn CR-04</td></tr>
+  </tbody>
+</table></div>
+<div class="muted" style="margin-top:0.5rem">Ke hiện hành 12,9% · g dài hạn 3,0%. Phương pháp: RNAV_DCF_carryforward.</div>
+
+<h2>A2. Data Gaps &amp; Limitations</h2>
+<div class="box blue"><b>KHOẢNG TRỐNG DỮ LIỆU (DATA GAPS):</b><ul><li>FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI</li><li>EPS chưa chuẩn hóa core (chưa loại khoản bất thường)</li><li>Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ</li></ul></div>
+<div class="box teal"><b>NGƯỠNG VÔ HIỆU HÓA MÔ HÌNH:</b> <span style="color:var(--num-cyan);font-weight:700;">48.000 VNĐ</span> (cơ sở: severe). Không xuất tỷ trọng % NAV cho tài khoản cá nhân; chỉ kiểm định ràng buộc danh mục mô hình.</div>
+
+<h2>V. Phân tích Đại đô thị &amp; Khối nợ Trái phiếu</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Dự án / Nghĩa vụ</th><th style="text-align:right">Quy mô ước tính</th><th>Trạng thái pháp lý &amp; Triển khai</th></tr></thead>
+<tbody>
+<tr><td>Vinhomes Ocean Park 2 &amp; 3</td><td style="text-align:right">~750 ha</td><td>Đang bàn giao phân khu thấp tầng, ghi nhận doanh thu chính</td></tr>
+<tr><td>Vinhomes Cần Giờ (Green Paradise)</td><td style="text-align:right">2.870 ha</td><td>Đã duyệt điều chỉnh quy hoạch 1/500, chuẩn bị khởi công</td></tr>
+<tr><td>Vinhomes Hạ Long Xanh (Quảng Ninh)</td><td style="text-align:right">4.110 ha</td><td>Đã chấp thuận chủ trương đầu tư, quỹ đất chiến lược</td></tr>
+<tr><td>Dư nợ trái phiếu doanh nghiệp</td><td style="text-align:right">~38.500 tỷ</td><td>Áp lực đáo hạn rải đều 2026-2028, OCF tự bảo đảm</td></tr>
+</tbody></table></div>
+
+<section id="disclaimer" style="margin-top:2rem;padding:1rem 1.2rem;border:1px dashed var(--line-dashed);background:var(--card);">
+  <b style="color:#fff;">[!] TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM PHÁP LÝ</b>
+  <p class="muted" style="margin-top:0.4rem;line-height:1.6;">Nội dung là phân tích định lượng dựa trên dữ liệu công khai, chỉ mang tính tham khảo, không phải tư vấn hoặc khuyến nghị đầu tư chứng khoán. Kết quả phụ thuộc giả định mô hình; giá trị nội tại có thể sai lệch đáng kể. Người đọc tự chịu trách nhiệm về quyết định của mình và nên tham khảo tổ chức được cấp phép. Ngày dữ liệu: 2026-10-28 · Phiên bản: 2.2.0 · Run ID: 20261029T102456-8ecd9f.</p>
+</section>
+
+<div class="box" style="display:flex;justify-content:space-between;align-items:center;background:#06070a;border:1px solid #222634;font-size:0.72rem;color:#7b8396;padding:0.4rem 0.8rem;margin-top:1.5rem;flex-wrap:wrap;gap:0.5rem;">
+  <div>
+    <span style="background:var(--num-amber);color:#000;font-weight:800;padding:0.1rem 0.4rem;">[GATE: PRELIMINARY]</span>
+    <span style="color:var(--num-cyan);font-weight:700;margin-left:0.5rem;">STATUS: SƠ BỘ</span>
+    <span style="margin-left:0.5rem;">MODEL: RNAV/DCF CARRY-FORWARD</span>
+  </div>
+  <div>
+    <span>AS-OF: 2026-10-28</span>
+    <span style="margin-left:0.5rem;color:var(--num-green);">● READY</span>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+(function(){
+  var darkTheme = {
+    textStyle: { fontFamily: 'JetBrains Mono, monospace', color: '#9ba2b3' },
+    axisLine: { lineStyle: { color: '#2e3342' } },
+    splitLine: { lineStyle: { color: '#181b24', type: 'dashed' } }
+  };
+  var dates = ["2025-10-23", "2025-10-24", "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-27", "2025-11-28", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-25", "2025-12-26", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-28", "2026-04-29", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28"], closes = [55373.0, 55132.0, 51280.0, 51521.0, 49980.0, 50076.0, 47765.0, 47428.0, 48246.0, 47957.0, 47620.0, 44298.0, 41842.0, 43335.0, 45261.0, 44924.0, 45213.0, 45743.0, 46706.0, 46657.0, 47091.0, 47813.0, 49450.0, 49402.0, 49161.0, 49354.0, 49546.0, 50895.0, 51424.0, 51424.0, 50654.0, 51521.0, 52965.0, 51761.0, 49835.0, 48680.0, 45309.0, 44539.0, 45743.0, 45694.0, 45694.0, 48872.0, 51713.0, 55324.0, 59128.0, 55035.0, 52965.0, 56673.0, 56576.0, 59706.0, 63847.0, 68277.0, 71984.0, 66977.0, 67410.0, 62691.0, 64521.0, 60813.0, 57780.0, 59754.0, 60188.0, 59225.0, 59176.0, 58021.0, 58984.0, 57250.0, 53254.0, 50220.0, 51521.0, 51039.0, 47476.0, 46850.0, 43961.0, 46994.0, 46946.0, 45743.0, 48776.0, 49595.0, 52484.0, 52484.0, 53302.0, 53447.0, 51521.0, 51809.0, 52002.0, 48391.0, 45020.0, 45020.0, 45743.0, 45743.0, 42565.0, 43239.0, 46176.0, 46176.0, 47187.0, 48150.0, 49113.0, 49113.0, 49257.0, 48150.0, 47187.0, 47669.0, 50172.0, 48680.0, 49595.0, 49595.0, 49595.0, 53061.0, 56769.0, 57395.0, 56336.0, 55373.0, 59225.0, 58743.0, 58310.0, 59176.0, 62065.0, 65966.0, 68903.0, 65340.0, 69866.0, 70203.0, 72369.0, 71744.0, 67988.0, 72707.0, 70299.0, 68373.0, 72803.0, 72707.0, 77762.0, 78966.0, 77522.0, 77136.0, 73429.0, 75596.0, 76077.0, 74151.0, 75596.0, 76992.0, 76944.0, 74055.0, 76414.0, 74055.0, 70973.0, 75933.0, 75114.0, 73188.0, 72610.0, 71455.0, 72225.0, 73188.0, 70636.0, 70299.0, 70684.0, 69577.0, 66784.0, 65532.0, 65725.0, 65003.0, 69529.0, 69962.0, 74825.0, 75114.0, 76847.0, 75355.0, 78003.0, 75150.0, 75900.0, 74350.0, 75200.0, 75800.0, 77050.0, 75050.0, 75000.0, 74350.0, 73500.0, 71500.0, 70400.0, 68000.0, 71400.0, 70250.0, 68450.0, 68200.0, 63450.0, 66000.0, 65000.0, 65500.0, 65950.0, 70000.0, 73950.0, 74050.0, 74000.0, 76450.0, 76500.0, 77100.0, 73000.0, 71600.0, 72100.0, 73800.0, 71800.0, 68200.0, 68200.0, 69200.0, 69100.0, 69500.0, 71700.0, 73400.0, 73600.0, 73600.0, 73800.0, 73000.0, 73400.0, 75200.0, 74500.0, 73600.0, 72100.0, 73100.0, 72000.0, 71700.0, 71400.0, 71000.0, 71300.0, 71000.0, 68100.0, 69400.0, 68200.0, 65400.0, 69100.0, 69500.0, 69800.0, 68500.0, 68400.0, 67900.0, 68300.0, 69000.0, 68000.0, 65700.0, 66000.0, 63900.0, 64400.0, 61000.0, 58900.0, 61000.0, 60300.0, 57800.0, 61800.0, 64000.0, 64300.0, 63900.0, 63500.0, 63500.0];
+  var c1 = echarts.init(document.getElementById('chartVhmPrice'));
+  c1.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#00e5ff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 62, right: 20, top: 20, bottom: 36 },
+    xAxis: { type: 'category', data: dates, axisLabel: { show: false }, axisLine: darkTheme.axisLine },
+    yAxis: { type: 'value', scale: true, axisLabel: { formatter: function(v){return (v/1000).toFixed(0)+'k'}, color: '#888' }, axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine },
+    series: [{ type: 'line', data: closes, smooth: true, showSymbol: false,
+      lineStyle: { width: 2, color: '#00e5ff' },
+      areaStyle: { opacity: 0.15, color: '#00e5ff' },
+      markLine: { silent: true, symbol: 'none', data: [
+        { yAxis: 83444.0, label: { formatter: 'Đỉnh 52W: {c}', color: '#ff3b5c' }, lineStyle: { color: '#ff3b5c', type: 'dashed' } },
+        { yAxis: 63500.0, label: { formatter: 'Hiện tại: {c}', color: '#00e5ff' }, lineStyle: { color: '#00e5ff', type: 'dotted' } }
+      ]}
+    }]
+  });
+  var c2 = echarts.init(document.getElementById('chartVhmScenario'));
+  c2.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 56, right: 20, top: 30, bottom: 36 },
+    xAxis: { type: 'category', data: ["Severe", "Bear", "Base", "Bull", "Hiện tại"], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 10 } },
+    yAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
+    series: [{ type: 'bar', data: [48000.0, 62000.0, 78000.0, 95000.0, 63500.0].map(function(v, i){
+        return { value: v, itemStyle: { color: ['#ff3b5c', '#ffb000', '#00e676', '#00e5ff', '#757b8a'][i] } };
+      }),
+      label: { show: true, position: 'top', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10, formatter: function(p){ return p.value.toLocaleString('vi-VN'); } }
+    }]
+  });
+  var c3 = echarts.init(document.getElementById('chartVhmZ'));
+  c3.setOption({
+    series: [{
+      type: 'gauge', min: 0, max: 6, startAngle: 210, endAngle: -30,
+      axisLine: { lineStyle: { width: 14, color: [[1.1/6, '#ff3b5c'], [2.6/6, '#ffb000'], [1, '#00e676']] } },
+      pointer: { width: 4, length: '65%', itemStyle: { color: '#fff' } },
+      axisTick: { show: false }, splitLine: { show: false },
+      axisLabel: { distance: -24, fontSize: 10, color: '#888' },
+      detail: { valueAnimation: true, formatter: '{value}', fontSize: 22, offsetCenter: [0, '70%'], color: '#00e676', fontFamily: 'JetBrains Mono' },
+      title: { offsetCenter: [0, '95%'], fontSize: 11, color: '#888' },
+      data: [{ value: 2.6689, name: "Z'' SCORE" }]
+    }]
+  });
+  var c4 = echarts.init(document.getElementById('chartVhmFinancials'));
+  c4.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 70, right: 20, top: 25, bottom: 40 },
+    xAxis: { type: 'category', data: ['Doanh thu', 'Giá vốn', 'LN gộp', 'LNST mẹ'], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 10 } },
+    yAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
+    series: [{ type: 'bar', data: [153270.9, 106928.4, 46342.6, 41895.3].map(function(v, i){
+        return { value: v, itemStyle: { color: ['#00e5ff', '#ff3b5c', '#00e676', '#ffb000'][i] } };
+      }),
+      label: { show: true, position: 'top', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10, formatter: function(p){ return (p.value/1000).toFixed(0)+'k tỷ'; } }
+    }]
+  });
+  var c5 = echarts.init(document.getElementById('chartVhmCapital'));
+  c5.setOption({
+    tooltip: { trigger: 'item', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    series: [{
+      type: 'pie', radius: ['40%', '70%'],
+      data: [
+        { value: 538640.6, name: 'Nợ phải trả (300)', itemStyle: { color: '#ff3b5c' } },
+        { value: 238078.9, name: 'VCSH công ty mẹ', itemStyle: { color: '#00e676' } },
+        { value: 11137.8, name: 'Lợi ích CĐ NCI (429)', itemStyle: { color: '#ffb000' } }
+      ],
+      label: { color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 9, formatter: '{b}: {d}%' }
+    }]
+  });
+  var c6 = echarts.init(document.getElementById('chartVhmCash'));
+  c6.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 70, right: 20, top: 25, bottom: 40 },
+    xAxis: { type: 'category', data: ['Dòng tiền OCF', 'Chi CAPEX', 'Dòng tiền FCF'], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 10 } },
+    yAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
+    series: [{ type: 'bar', data: [
+        { value: 41189.1, itemStyle: { color: '#00e676' } },
+        { value: 15430.8, itemStyle: { color: '#ff3b5c' } },
+        { value: 25758.3, itemStyle: { color: '#00e5ff' } }
+      ],
+      label: { show: true, position: 'top', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10, formatter: function(p){ return (p.value/1000).toFixed(1)+'k tỷ'; } }
+    }]
+  });
+  var c7 = echarts.init(document.getElementById('chartVhmAssets'));
+  c7.setOption({
+    tooltip: { trigger: 'item', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    series: [{
+      type: 'pie', radius: ['40%', '70%'],
+      data: [
+        { value: 438890.1, name: 'Tài sản ngắn hạn', itemStyle: { color: '#00e5ff' } },
+        { value: 348967.2, name: 'Tài sản dài hạn', itemStyle: { color: '#7c4dff' } }
+      ],
+      label: { color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 9, formatter: '{b}: {d}%' }
+    }]
+  });
+  var c8 = echarts.init(document.getElementById('chartVhmFootball'));
+  c8.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 80, right: 25, top: 25, bottom: 40 },
+    xAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { formatter: function(v){return (v/1000).toFixed(0)+'k'}, color: '#888' } },
+    yAxis: { type: 'category', data: ["Severe", "52W Low", "Bear", "Hiện tại", "Base", "52W High", "Bull"], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 9 } },
+    series: [{ type: 'bar', data: [48000.0, 41842.0, 62000.0, 63500.0, 78000.0, 83444.0, 95000.0].map(function(v, i){
+        return { value: v, itemStyle: { color: ["#be123c", "#64748b", "#b45309", "#0f172a", "#047857", "#64748b", "#1d4ed8"][i] } };
+      }),
+      label: { show: true, position: 'right', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 9, formatter: function(p){ return p.value.toLocaleString('vi-VN') + ' đ'; } }
+    }]
+  });
+  var c9 = echarts.init(document.getElementById('chartVhmPeers'));
+  c9.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    legend: { bottom: 0, textStyle: { fontSize: 10, color: '#a0a6b5', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 50, right: 20, top: 25, bottom: 50 },
+    xAxis: { type: 'category', data: ["VHM", "NVL", "KDH", "PDR", "DIG", "DXG"], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5' } },
+    yAxis: { type: 'value', name: '%', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
+    series: [
+      { name: '1Y', type: 'bar', data: [23.83, -17.6, -51.77, -47.62, -49.23, -43.62], itemStyle: { color: '#00e5ff' } },
+      { name: '3Y', type: 'bar', data: [195.69, -16.7, -38.02, -41.99, -43.77, -17.14], itemStyle: { color: '#00e676' } },
+      { name: 'Drawdown 52W', type: 'bar', data: [-23.9, -45.85, -57.0, -51.77, -53.35, -46.91], itemStyle: { color: '#ff3b5c' } }
+    ]
+  });
+  var c11 = echarts.init(document.getElementById('chartVhmDuPont'));
+  c11.setOption({
+    tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#fff', fontFamily: 'JetBrains Mono' } },
+    grid: { left: 55, right: 55, top: 25, bottom: 45 },
+    xAxis: { type: 'category', data: ['Net margin', 'Asset turnover', 'Leverage', 'ROE FY'], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 9 } },
+    yAxis: [{ type: 'value', name: '%', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
+            { type: 'value', name: 'x', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } }],
+    series: [
+      { name: '%', type: 'bar', data: [27.33, null, null, 17.6], itemStyle: { color: '#00e5ff' },
+        label: { show: true, position: 'top', fontSize: 9, color: '#fff', fontFamily: 'JetBrains Mono', formatter: function(p){ return p.value == null ? '' : p.value + '%'; } } },
+      { name: 'x', type: 'bar', yAxisIndex: 1, data: [null, 0.1945, 3.309, null], itemStyle: { color: '#ffb000' },
+        label: { show: true, position: 'top', fontSize: 9, color: '#fff', fontFamily: 'JetBrains Mono', formatter: function(p){ return p.value == null ? '' : p.value + 'x'; } } }
+    ]
+  });
+  window.addEventListener('resize', function(){ c1.resize(); c2.resize(); c3.resize(); c4.resize(); c5.resize(); c6.resize(); c7.resize(); c8.resize(); c9.resize(); c11.resize(); });
+})();
+</script>
+
+</div></body></html>

@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "errors": [],
+  "warnings": [
+    "report\\bat-dong-san.html: thiếu <meta name=\"vfi-as-of\"> → so với bản mới nhất",
+    "report\\duoc-pham.html: chưa có data-vfi",
+    "report\\hpg-deepdive.html: chưa có data-vfi",
+    "report\\index.html: chưa có data-vfi"
+  ]
+}

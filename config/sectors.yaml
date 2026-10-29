@@ -1,0 +1,158 @@
+# config/sectors.yaml
+# Phân loại ngành & Mô hình định giá chuẩn hóa cho AI Agent
+# Căn cứ: guide.md v2.1-rc3.1 & hệ thống SSOT StockVN
+
+sectors:
+  STEEL:
+    name: "Thép & Kim loại công nghiệp"
+    archetype: "CORPORATE_CYCLICAL"
+    primary_valuation: "DCF_FCFF"
+    secondary_valuation: "HISTORICAL_PB_BAND"
+    risk_framework: "ALTMAN_Z_SCORE"  # Z'' Score
+    key_metrics:
+      - "Gross Margin (Biên gộp theo chu kỳ giá HRC/Quặng)"
+      - "Capacity Utilization (Công suất lò cao / Dung Quất)"
+      - "Working Capital Cycle (Chu kỳ hàng tồn kho & khoản phải thu)"
+      - "Altman Z'' Score (>2.6: Safe, 1.1-2.6: Grey, <1.1: Distress)"
+    tickers:
+      - HPG
+      - HSG
+      - NKG
+      - VGS
+      - TVN
+      - SMC
+      - POM
+      - TLH
+      - TIS
+
+  BANK:
+    name: "Ngân hàng Thương mại"
+    archetype: "FINANCIAL_INSTITUTION"
+    primary_valuation: "JUSTIFIED_PB_RESIDUAL_INCOME"
+    secondary_valuation: "HISTORICAL_PE_PB"
+    risk_framework: "CAMEL_STRESS_TEST"
+    special_rules:
+      - "KHÔNG áp dụng Altman Z'' cho ngân hàng"
+      - "BVPS = Equity / Shares (sau khi trừ các quỹ dự phòng nếu có)"
+      - "EPS core loại trừ thu nhập bất thường từ hoàn nhập/thu hồi nợ ngoại bảng"
+    key_metrics:
+      - "NIM (Net Interest Margin)"
+      - "CASA Ratio (Tỷ lệ tiền gửi không kỳ hạn)"
+      - "NPL Ratio (Nợ xấu nhóm 3-5)"
+      - "LLR (Loan Loss Reserve - Tỷ lệ bao phủ nợ xấu)"
+      - "CAR (Capital Adequacy Ratio - An toàn vốn Basel II/III)"
+    tickers:
+      - MBB
+      - VCB
+      - TCB
+      - ACB
+      - CTG
+      - BID
+      - VPB
+      - STB
+      - HDB
+      - LPB
+      - SHB
+      - TPB
+      - VIB
+      - MSB
+      - OCB
+
+  REAL_ESTATE:
+    name: "Bất động sản Dân cư & Nghỉ dưỡng"
+    archetype: "ASSET_HEAVY_PROJECT"
+    primary_valuation: "RNAV_PROJECT_DCF"
+    secondary_valuation: "PB_ADJUSTED"
+    risk_framework: "DEBT_LIQUIDITY_PRESSURE"
+    special_rules:
+      - "Kiểm tra kỹ nợ trái phiếu đáo hạn & nghĩa vụ bảo lãnh"
+      - "Đánh giá chiết khấu tài sản dở dang (Mã 154 BCTC)"
+      - "Loại trừ lãi ảo từ đánh giá lại tài sản hoặc sáp nhập M&A nội bộ"
+    key_metrics:
+      - "Net Debt / Equity (Tỷ lệ đòn bẩy ròng)"
+      - "Presales / Backlog (Doanh số bán hàng chưa ghi nhận)"
+      - "Inventory Quality (Tồn kho dở dang vs Tồn kho thành phẩm)"
+      - "Short-term Debt vs Cash Flow"
+    tickers:
+      - VHM
+      - NVL
+      - KDH
+      - NLG
+      - PDR
+      - DIG
+      - DXG
+      - CEO
+      - TCH
+      - HDG
+      - HQC
+      - NBB
+      - QCG
+
+  INDUSTRIAL_PARK:
+    name: "Bất động sản Khu công nghiệp"
+    archetype: "HYBRID_RNAV_CASH_FLOW"
+    primary_valuation: "SOTP_FCFF"
+    secondary_valuation: "JUSTIFIED_PB"
+    risk_framework: "FDI_OCCUPANCY_RATE"
+    key_metrics:
+      - "Leasable Landbank (Quỹ đất thương phẩm còn lại)"
+      - "Rental Price (Đơn giá thuê USD/m2/chu kỳ)"
+      - "Unearned Revenue (Doanh thu chưa thực hiện dài hạn - Mã 3387 BCTC)"
+      - "Net Cash / Equity"
+    tickers:
+      - IDC
+      - KBC
+      - BCM
+      - SZC
+      - LHG
+      - TIP
+
+  PHARMA:
+    name: "Dược phẩm & Y tế"
+    archetype: "DEFENSIVE_DIVIDEND_COMPOUNDER"
+    primary_valuation: "JUSTIFIED_PB"
+    secondary_valuation: "PE_EXPANSION"
+    risk_framework: "GMP_COMPLIANCE_AND_POLICY"
+    key_metrics:
+      - "GMP Standards (EU-GMP, Japan-GMP, WHO-GMP)"
+      - "Dividend Yield (%) & Payout Ratio"
+      - "Gross Margin & D/E (thường đòn bẩy rất thấp < 0.3x)"
+      - "Tender Channel (Kênh đấu thầu bệnh viện ETC vs Kênh nhà thuốc OTC)"
+    tickers:
+      - DHG
+      - IMP
+      - TRA
+      - DBD
+      - DCL
+      - DMC
+      - OPC
+      - DP3
+      - PMC
+      - MKP
+      - TNH
+      - JVC
+      - LDP
+      - DVN
+      - VMD
+      - PBC
+
+  BUILDING_MATERIALS:
+    name: "Vật liệu Xây dựng & Nội thất"
+    archetype: "CYCLICAL_EXPORT"
+    primary_valuation: "DCF_FCFF"
+    secondary_valuation: "PE_PB_BAND"
+    risk_framework: "ALTMAN_Z_SCORE"
+    key_metrics:
+      - "Export Demand & FX Risk"
+      - "Raw Material Cost Margin"
+      - "Receivables Turnover"
+    tickers:
+      - VCS
+      - PTB
+      - GDT
+      - ACG
+      - TTF
+      - GTA
+      - SAV
+      - BCC
+      - HT1

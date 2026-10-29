@@ -1,0 +1,57 @@
+{
+  "run_id": "20261021T134032-e2f2e4",
+  "built_at": "2026-10-21T13:40:32",
+  "models": {
+    "HPG_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:9.09%/3.00%]",
+        "[FV CARRY-FORWARD]",
+        "[BEAR KHÔNG CÓ BIẾN SỐ]",
+        "[SEVERE KHÔNG CÓ BIẾN SỐ]"
+      ]
+    },
+    "IDC_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[SỐ CP TỪ BCTC]",
+        "[SỐ CP CẦN CẬP NHẬT]",
+        "[EPS KHÔNG PHẢI CORE:reported_fy]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:thiếu fv_inputs]",
+        "[FV CARRY-FORWARD]"
+      ]
+    },
+    "MBB_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[SỐ CP TỪ BCTC]",
+        "[SỐ CP CẦN CẬP NHẬT]",
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:thiếu fv_inputs]",
+        "[FV CARRY-FORWARD]",
+        "[Z'' KHÔNG ÁP DỤNG NGÂN HÀNG]"
+      ]
+    },
+    "NVL_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[SỐ CP TỪ BCTC]",
+        "[SỐ CP CẦN CẬP NHẬT]",
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:thiếu fv_inputs]",
+        "[FV CARRY-FORWARD]"
+      ]
+    },
+    "VHM_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[SỐ CP TỪ BCTC]",
+        "[SỐ CP CẦN CẬP NHẬT]",
+        "[EPS KHÔNG PHẢI CORE:reported_fy]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:thiếu fv_inputs]",
+        "[FV CARRY-FORWARD]"
+      ]
+    }
+  }
+}

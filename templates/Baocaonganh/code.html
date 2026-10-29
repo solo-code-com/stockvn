@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-tertiary-fixed":"#40000d","secondary-fixed-dim":"#7bd0ff","on-background":"#dfe2eb","outline":"#86948a","on-primary-fixed":"#002113","tertiary-container":"#ff7886","primary-fixed-dim":"#4edea3","surface-container":"#1c2026","primary":"#4edea3","surface-dim":"#10141a","on-primary":"#003824","secondary-container":"#00a6e0","outline-variant":"#3c4a42","on-tertiary-fixed-variant":"#92002a","surface-tint":"#4edea3","tertiary-fixed":"#ffdadb","on-surface-variant":"#bbcabf","primary-fixed":"#6ffbbe","surface-variant":"#31353c","inverse-primary":"#006c49","on-primary-fixed-variant":"#005236","tertiary-fixed-dim":"#ffb2b7","tertiary":"#ffb2b7","on-tertiary":"#67001b","primary-container":"#10b981","surface-container-high":"#262a31","surface-bright":"#353940","surface-container-low":"#181c22","on-primary-container":"#00422b","secondary":"#7bd0ff","error-container":"#93000a","secondary-fixed":"#c4e7ff","on-tertiary-container":"#780021","on-error-container":"#ffdad6","on-secondary-container":"#00374d","error":"#ffb4ab","surface-container-lowest":"#0a0e14","on-surface":"#dfe2eb","surface-container-highest":"#31353c","background":"#10141a","on-secondary-fixed-variant":"#004c69","inverse-surface":"#dfe2eb","on-secondary":"#00354a","inverse-on-surface":"#2d3137","on-error":"#690005","surface":"#10141a","on-secondary-fixed":"#001e2c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-md":"0.75rem","space-2xl":"1.5rem","margin-lg":"1rem","space-sm":"0.375rem","space-lg":"0.75rem","gutter-lg":"1rem","margin-md":"0.75rem","space-xs":"0.25rem","gutter":"0.5rem","space-md":"0.5rem","space-2xs":"0.125rem","margin":"0.5rem","space-xl":"1rem"},"fontFamily":{"display-lg":["Inter"],"label-md":["Inter"],"tabular-numeric-sm":["JetBrains Mono"],"headline-sm":["Inter"],"tabular-numeric-md":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"body-sm":["JetBrains Mono"],"body-md":["JetBrains Mono"],"body-lg":["JetBrains Mono"],"headline-md":["Inter"],"tabular-numeric-lg":["JetBrains Mono"],"headline-lg":["Inter"]},"fontSize":{"display-lg":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"600"}],"tabular-numeric-sm":["10px",{"lineHeight":"12px","letterSpacing":"0em","fontWeight":"500"}],"headline-sm":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"tabular-numeric-md":["12px",{"lineHeight":"16px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-sm":["9px",{"lineHeight":"12px","letterSpacing":"0.06em","fontWeight":"600"}],"body-sm":["11px",{"lineHeight":"14px","letterSpacing":"0em","fontWeight":"400"}],"body-md":["12px",{"lineHeight":"16px","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["14px",{"lineHeight":"20px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"600"}],"tabular-numeric-lg":["16px",{"lineHeight":"20px","letterSpacing":"-0.02em","fontWeight":"500"}],"headline-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-56 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-xs bg-surface-container-lowest"><span class="material-symbols-outlined text-primary text-headline-sm">analytics</span><span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Workspace Terminal</span></div><div class="px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">Phân Hệ Giao Dịch</span></div><nav class="px-space-xs flex flex-col gap-space-2xs" data-active-classes="bg-surface-container-high text-primary font-semibold"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="toan-canh-thi-truong" href="#"><span class="material-symbols-outlined text-headline-sm">monitoring</span><span class="font-label-md text-label-md">Tổng Quan VN-Index</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ban-do-heatmap" href="#"><span class="material-symbols-outlined text-headline-sm">grid_view</span><span class="font-label-md text-label-md">Ma Trận Dòng Tiền</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="bo-loc-screener" href="#"><span class="material-symbols-outlined text-headline-sm">filter_alt</span><span class="font-label-md text-label-md">Lọc Định Lượng CANSLIM</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="bao-cao-nganh" href="#"><span class="material-symbols-outlined text-headline-sm">query_stats</span><span class="font-label-md text-label-md">Chu Kỳ Ngành ICB</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ssot-audit" href="#"><span class="material-symbols-outlined text-headline-sm">verified_user</span><span class="font-label-md text-label-md">Đối Soát Dữ Liệu SSOT</span></a></nav><div class="mt-space-md px-space-md py-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant/60">Tài Nguyên Quỹ</span></div><div class="px-space-xs flex flex-col gap-space-2xs"><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="danh-muc-uy-thac" href="#"><span class="material-symbols-outlined text-headline-sm">account_balance_wallet</span><span class="font-label-md text-label-md">Danh Mục Quản Lý</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-DEFAULT text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="canh-bao-rui-ro" href="#"><span class="material-symbols-outlined text-headline-sm">warning</span><span class="font-label-md text-label-md">Quản Trị Rủi Ro VaR</span></a></div></div><div class="p-space-sm bg-surface-container-lowest m-space-xs rounded-DEFAULT"><div class="flex items-center justify-between text-on-surface-variant mb-space-2xs"><span class="font-label-sm text-label-sm">GATEWAY FIX 4.4</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">READY</span></div><div class="w-full bg-surface-variant h-1 rounded-DEFAULT overflow-hidden"><div class="bg-primary h-full w-full"></div></div><div class="flex justify-between items-center mt-space-2xs"><span class="font-label-sm text-label-sm text-on-surface-variant/70">Buffer Sync: 99.98%</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">PROD</span></div></div></aside><div class="pl-56"><header class="fixed top-0 left-56 right-0 h-14 bg-surface-container-lowest z-40 shadow-[0_1px_8px_rgba(0,0,0,0.4)] flex flex-col justify-center px-space-md"><div class="flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs"><img alt="StockVN Analytics Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XubDv34j9A9fMJlueED20oHMZobfEk5ciBEP1njA6QZHqRTG_5ZJU48dY7SFpCg9UMyPn3J7_lh7C2STmOlFoTDSfKbpZM4gNVFieYHZeoIBpW2hRPf5KVNQrBpHfdiFfMu0CPy5fbEx_L7ttNaCsLN46O1cuVd4bY2CPgMkAMXDoLgfMefYNPyRMZLAsIi855pOFooyW_912xgZ0Gi6E6XacQBzZipWESboSyAEg"/><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">StockVN Analytics</span><span class="font-label-sm text-label-sm px-space-xs py-space-2xs bg-surface-container-high text-primary rounded-DEFAULT uppercase tracking-wider font-semibold">INSTITUTIONAL v3.2</span></div><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-sm text-on-surface-variant text-headline-sm">search</span><input class="w-80 h-7 pl-8 pr-16 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-body-sm rounded-DEFAULT focus:outline-none focus:bg-surface-container-high transition-colors" placeholder="Gõ mã CP (VD: HPG, MBB) hoặc Ngành..." type="text"/><div class="absolute right-space-xs flex items-center gap-space-2xs px-space-xs py-space-2xs bg-surface-container-high rounded-DEFAULT text-on-surface-variant"><span class="font-label-sm text-label-sm">Ctrl+K</span></div></div></div><nav class="hidden xl:flex items-center gap-space-2xs" data-active-classes="bg-surface-container text-primary font-semibold"><a class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="toan-canh-thi-truong" href="#">Toàn cảnh Thị trường</a><a class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="ban-do-heatmap" href="#">Bản đồ Heatmap</a><a class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="bo-loc-screener" href="#">Bộ lọc Screener</a><a class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="bao-cao-nganh" href="#">Báo cáo Ngành</a><a class="px-space-sm py-1 font-label-md text-label-md rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-path="ssot-audit" href="#">SSOT Audit</a></nav><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-low rounded-DEFAULT"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span></span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface">HOSE: MỞ CỬA | 14:15:30 ICT</span></div><div class="flex items-center gap-space-xs"><div class="flex items-center gap-space-2xs px-space-xs py-1 bg-surface-container-low rounded-DEFAULT text-on-surface-variant"><span class="material-symbols-outlined text-label-md text-secondary">network_ping</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">12ms</span></div><button class="relative p-1 bg-surface-container-low rounded-DEFAULT text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-headline-sm">notifications</span><span class="absolute -top-1 -right-1 h-3.5 w-3.5 bg-error-container text-on-error-container font-label-sm text-label-sm flex items-center justify-center rounded-full">3</span></button></div><div class="flex items-center gap-space-xs pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHiezt88la_j3E_KB7hNblZuIzHMKHHXZGj4T-Iu9cOwPeivUhEcBdBqRH_zrZtlq7hSDgzMogrEum_hc4yFJ3ninG9J0nawQLdIkA_-xOMBZqwlBdaS0fhfGgrlgbdKGcw6B1DPUW1xnwCDDr9OngIbOS7sJKcfdgv_7ivZ7z0-puKVVX-4DZlfNWerZH7KpiySt4CsTKWRhdhvAZs5baSRQ3_8kqQWQK9qJrM-8"/><div class="hidden 2xl:flex flex-col"><span class="font-label-md text-label-md text-on-surface leading-none">Nguyễn Quốc Hưng</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none mt-space-2xs">Senior Portfolio Mgr</span></div><span class="material-symbols-outlined text-on-surface-variant text-label-md cursor-pointer hover:text-on-surface">expand_more</span></div></div></div></header><div class="fixed top-14 left-56 right-0 h-8 bg-surface-container-low z-30 flex items-center px-space-md gap-space-xl overflow-x-auto shadow-[0_1px_4px_rgba(0,0,0,0.2)]"><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">VN-INDEX</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">1,288.42</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">+14.32 (+1.12%)</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant/70">| GT: 22,450 Tỷ</span></div><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">VN30</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">1,324.15</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">+16.80 (+1.28%)</span></div><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">HNX-INDEX</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-error font-bold">243.60</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-error">-0.85 (-0.35%)</span></div><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">UPCOM</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">94.12</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">+0.42 (+0.45%)</span></div><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">KHỐI NGOẠI</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">+384.2 Tỷ</span><span class="font-label-sm text-label-sm px-1 py-0 bg-primary/10 text-primary rounded-DEFAULT">MUA RÒNG</span></div><div class="flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase">TỰ DOANH</span><span class="font-tabular-numeric-md text-tabular-numeric-md text-error font-bold">-112.5 Tỷ</span><span class="font-label-sm text-label-sm px-1 py-0 bg-error/10 text-error rounded-DEFAULT">BÁN RÒNG</span></div><div class="ml-auto flex items-center gap-space-xs whitespace-nowrap"><span class="font-label-sm text-label-sm text-on-surface-variant">TỔNG THANH KHOẢN TOÀN TT:</span><span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface font-semibold">25,892.4 TỶ VND</span></div></div><main class="relative pt-22 bg-surface min-h-screen px-space-md py-space-md w-full"><div class="flex flex-col w-full gap-space-md text-on-surface">
+<!-- ================= TOP SECTOR BAR & CONTROLS ================= -->
+<header class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col gap-space-md shadow-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- Sector Identifier & Dropdown Picker -->
+<div class="flex items-center gap-space-md">
+<div class="h-10 w-10 rounded-DEFAULT bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">ICB 8300 • TÀI CHÍNH NGÂN HÀNG</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm px-1.5 py-0.5 rounded-DEFAULT bg-primary/10 text-primary uppercase font-semibold">Tăng tốc Tín dụng</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm px-1.5 py-0.5 rounded-DEFAULT bg-secondary/10 text-secondary font-semibold">Q3/2024 UPDATE</span>
+</div>
+<div class="flex items-center gap-space-sm mt-0.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Ngành Ngân hàng (Commercial Banking)</h1>
+<div class="relative group">
+<button class="flex items-center gap-1 px-space-xs py-0.5 bg-surface-container rounded-DEFAULT text-on-surface-variant hover:text-on-surface text-body-sm transition-colors">
+<span>Đổi phân ngành</span>
+<span class="material-symbols-outlined text-label-md">arrow_drop_down</span>
+</button>
+<div class="absolute left-0 top-full mt-1 hidden group-hover:flex flex-col w-56 bg-surface-container-high rounded-DEFAULT shadow-xl z-50 p-space-xs">
+<a class="px-space-sm py-1.5 rounded-DEFAULT bg-primary/10 text-primary font-body-sm flex justify-between" href="#"><span>Ngân hàng (ICB 8300)</span><span class="text-label-sm">Active</span></a>
+<a class="px-space-sm py-1.5 rounded-DEFAULT hover:bg-surface-container text-on-surface-variant font-body-sm" href="#">Bất động sản (ICB 8600)</a>
+<a class="px-space-sm py-1.5 rounded-DEFAULT hover:bg-surface-container text-on-surface-variant font-body-sm" href="#">Tài nguyên Thép (ICB 1750)</a>
+<a class="px-space-sm py-1.5 rounded-DEFAULT hover:bg-surface-container text-on-surface-variant font-body-sm" href="#">BĐS Khu công nghiệp</a>
+<a class="px-space-sm py-1.5 rounded-DEFAULT hover:bg-surface-container text-on-surface-variant font-body-sm" href="#">Bán lẻ Thực phẩm &amp; Đồ uống</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Utilities -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-DEFAULT font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-headline-sm text-secondary">table_view</span>
+<span>Tải Dữ Liệu Excel (SSOT)</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-surface-container text-on-surface hover:bg-surface-container-high rounded-DEFAULT font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-headline-sm text-tertiary">notifications_active</span>
+<span>Cảnh Báo MOS &lt; 15%</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 bg-primary text-surface-container-lowest font-body-sm font-semibold rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors shadow-sm">
+<span class="material-symbols-outlined text-headline-sm">download_for_offline</span>
+<span>Xuất Báo Cáo PDF Institutional</span>
+</button>
+</div>
+</div>
+<!-- Metric High-Density Ribbon -->
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-space-xs pt-space-xs">
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">KHUYẾN NGHỊ TỔNG THỂ</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">KHẢ QUAN</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">OVERWEIGHT</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ĐỊNH GIÁ P/B NGÀNH</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-on-surface">1.45x</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">Chiết khấu 14.7% vs TB 5N (1.70x)</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">VỐN HÓA VÀ TỶ TRỌNG</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-on-surface">1,940,280 Tỷ</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant">34.2% VN-Index</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">TỔNG DƯ NỢ TOÀN NGÀNH</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-on-surface">14.62 Tr Tỷ</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">+9.4% YTD</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ROE TOÀN NGÀNH (TTM)</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-primary">18.6%</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant">Dẫn đầu TT</span>
+</div>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">TỶ LỆ NỢ XẤU NPL GỘP</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-tertiary">2.14%</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-error">+12 bps QoQ</span>
+</div>
+</div>
+</div>
+<!-- Analytical Framework Navigator Anchors -->
+<nav class="flex items-center gap-space-xs overflow-x-auto pt-space-xs font-label-md text-label-md">
+<a class="px-space-sm py-1 rounded-DEFAULT bg-primary/15 text-primary whitespace-nowrap hover:bg-primary/25 transition-colors" href="#tang-1">Tầng 1: Vĩ Mô &amp; Động Lực</a>
+<a class="px-space-sm py-1 rounded-DEFAULT bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high whitespace-nowrap transition-colors" href="#tang-2">Tầng 2: Chu Kỳ &amp; Cung Cầu</a>
+<a class="px-space-sm py-1 rounded-DEFAULT bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high whitespace-nowrap transition-colors" href="#tang-3">Tầng 3: Ma Trận Cạnh Tranh Peer</a>
+<a class="px-space-sm py-1 rounded-DEFAULT bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high whitespace-nowrap transition-colors" href="#tang-4">Tầng 4: Định Giá &amp; Biên An Toàn MOS</a>
+<a class="px-space-sm py-1 rounded-DEFAULT bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high whitespace-nowrap transition-colors" href="#tang-5">Tầng 5: Bảng Cân Đối &amp; Stress Test</a>
+<span class="ml-auto font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant/60 uppercase">MÔ HÌNH 5 TẦNG QUỸ ĐẦU TƯ SSOT</span>
+</nav>
+</header>
+<!-- ================= TẦNG 1: VĨ MÔ & ĐỘNG LỰC ================= -->
+<section class="flex flex-col gap-space-sm" id="tang-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-bold">TẦNG 1</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Vĩ mô, Chính sách &amp; Động lực Tăng trưởng Ngành</h2>
+</div>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant">Trọng số Động lực: 25% | Tác động 12 Tháng tới: KHẢ QUAN TÍCH CỰC</span>
+</div>
+<!-- Macro Indicators 4-Card Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Card 1: Tín Dụng -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-2xs">
+<span class="font-label-sm text-label-sm uppercase">TĂNG TRƯỞNG TÍN DỤNG HỆ THỐNG</span>
+<span class="material-symbols-outlined text-headline-sm text-primary">trending_up</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-primary">+9.42%</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant">YTD (Mục tiêu NHNN: 15.0%)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-DEFAULT mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-DEFAULT" style="width: 62.8%;"></div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container/50 p-space-xs rounded-DEFAULT font-body-sm text-body-sm text-on-surface-variant">
+          Dư địa mở rộng còn lại ~5.6% (~810 nghìn tỷ) sẽ tập trung giải ngân vào mùa vụ Quý 4. Tín dụng DN bán lẻ và sản xuất phục hồi mạnh.
+        </div>
+</div>
+<!-- Card 2: Lãi Suất & NIM -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-2xs">
+<span class="font-label-sm text-label-sm uppercase">MẶT BẰNG LÃI SUẤT &amp; CHÊNH LỆCH</span>
+<span class="material-symbols-outlined text-headline-sm text-secondary">tune</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-on-surface">3.82%</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">NIM Toàn Hệ Thống TB</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs mt-space-sm text-tabular-numeric-sm font-tabular-numeric-sm">
+<div class="bg-surface-container p-1 rounded-DEFAULT"><span class="text-on-surface-variant">Huy động 12M:</span> <span class="text-on-surface font-semibold">5.15%</span></div>
+<div class="bg-surface-container p-1 rounded-DEFAULT"><span class="text-on-surface-variant">Cho vay TB:</span> <span class="text-on-surface font-semibold">8.32%</span></div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container/50 p-space-xs rounded-DEFAULT font-body-sm text-body-sm text-on-surface-variant">
+          Chi phí vốn (CoF) duy trì vùng thấp kỷ lục. NIM bắt đầu tạo đáy từ Q2/2024 và phục hồi mở rộng nhờ tăng tỷ trọng CASA.
+        </div>
+</div>
+<!-- Card 3: Tỷ Giá & Thanh Khoản -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-2xs">
+<span class="font-label-sm text-label-sm uppercase">TỶ GIÁ USD/VND &amp; ÁP LỰC DỰ TRỮ</span>
+<span class="material-symbols-outlined text-headline-sm text-tertiary">swap_horiz</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-tabular-numeric-lg text-tabular-numeric-lg font-bold text-on-surface">25,180</span>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">-1.35% (Hạ nhiệt)</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs mt-space-sm text-tabular-numeric-sm font-tabular-numeric-sm">
+<div class="bg-surface-container p-1 rounded-DEFAULT"><span class="text-on-surface-variant">Lãi suất OMO:</span> <span class="text-on-surface font-semibold">4.0%</span></div>
+<div class="bg-surface-container p-1 rounded-DEFAULT"><span class="text-on-surface-variant">Dự trữ SBV:</span> <span class="text-on-surface font-semibold">~$88B</span></div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container/50 p-space-xs rounded-DEFAULT font-body-sm text-body-sm text-on-surface-variant">
+          FED cắt giảm lãi suất 50 bps giảm sức ép mất giá tiền đồng. NHNN đã dừng phát hành tín phiếu hút ròng, bơm thanh khoản liên ngân hàng.
+        </div>
+</div>
+<!-- Card 4: Khung Pháp Lý -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-space-2xs">
+<span class="font-label-sm text-label-sm uppercase">CHÍNH SÁCH ĐIỀU HÀNH THEN CHỐT</span>
+<span class="material-symbols-outlined text-headline-sm text-primary">policy</span>
+</div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">THÔNG TƯ 02 &amp; LUẬT TCTD</span>
+</div>
+<div class="flex flex-col gap-1 mt-space-sm text-tabular-numeric-sm font-tabular-numeric-sm">
+<div class="flex justify-between items-center bg-surface-container px-1.5 py-0.5 rounded-DEFAULT">
+<span class="text-on-surface-variant">Gia hạn TT02:</span>
+<span class="text-primary font-semibold">Đến hết 31/12/2024</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container px-1.5 py-0.5 rounded-DEFAULT">
+<span class="text-on-surface-variant">Luật TCTD mới:</span>
+<span class="text-secondary font-semibold">Siết tỷ lệ sở hữu chéo</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container/50 p-space-xs rounded-DEFAULT font-body-sm text-body-sm text-on-surface-variant">
+          Tạo khoảng đệm phân loại nợ cho các ngân hàng lớn trích lập dự phòng đầy đủ trước thời điểm bình thường hóa báo cáo nợ xấu 2025.
+        </div>
+</div>
+</div>
+<!-- Policy Impact Matrix Grid -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md flex flex-col gap-space-xs shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md uppercase tracking-wider text-on-surface font-semibold">Ma trận Phân hóa Tác động Chính sách &amp; Luật TCTD 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SO SÁNH 2 KHỐI: BIG 4 NHÀ NƯỚC VS NHTM CỔ PHẦN TƯ NHÂN</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Big 4 Nhà Nước -->
+<div class="bg-surface-container rounded-DEFAULT p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Khối NHTM Nhà Nước (VCB, BID, CTG)</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-primary/20 text-primary font-semibold">Lợi thế Cạnh tranh Tuyệt đối</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            • Chi phí huy động siêu rẻ từ KBNN và doanh nghiệp quốc doanh lớn.<br/>
+            • Đang hoàn tất kế hoạch tăng vốn điều lệ thông qua chia cổ tức cổ phiếu để cải thiện hệ số CAR.<br/>
+            • Rủi ro tín dụng BĐS thấp hơn đáng kể so với mặt bằng chung (Tỷ trọng cho vay BĐS &lt; 12%).
+          </p>
+<div class="flex items-center gap-space-xs mt-space-2xs text-tabular-numeric-sm font-tabular-numeric-sm">
+<span class="text-on-surface-variant">Tác động tổng hợp:</span>
+<span class="text-primary font-bold">+18.4% EPS Dự phóng FY24</span>
+</div>
+</div>
+<!-- Tư Nhân Lớn -->
+<div class="bg-surface-container rounded-DEFAULT p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm font-bold text-secondary">Khối NHTM Tư Nhân (MBB, TCB, ACB, VPB, HDB)</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-secondary/20 text-secondary font-semibold">Phục hồi Động lực Bán lẻ</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            • Dẫn dắt thanh khoản từ CASA cá nhân, áp dụng số hóa sâu rộng giảm CIR xuống mức kỷ lục (&lt; 32%).<br/>
+            • Tín dụng tiêu dùng và cho vay mua nhà đang dần hồi phục khi thanh khoản phân khúc chung cư ấm lên.<br/>
+            • Áp lực trích lập dự phòng trái phiếu doanh nghiệp đã hấp thụ 70-80% trong giai đoạn 2022-2023.
+          </p>
+<div class="flex items-center gap-space-xs mt-space-2xs text-tabular-numeric-sm font-tabular-numeric-sm">
+<span class="text-on-surface-variant">Tác động tổng hợp:</span>
+<span class="text-primary font-bold">+21.2% EPS Dự phóng FY24</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= TẦNG 2: CHU KỲ & CUNG CẦU ================= -->
+<section class="flex flex-col gap-space-sm" id="tang-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-secondary text-surface-container-lowest font-bold">TẦNG 2</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Chu kỳ Ngành, Biên Lợi Nhuận &amp; Chuỗi Giá Trị Nguồn Vốn</h2>
+</div>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">Vị thế Chu kỳ: ĐANG TRONG PHA PHỤC HỒI MỞ RỘNG (MID-CYCLE EXPANSION)</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- 8-Quarter NIM Dynamics Spark-Table -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-xs">
+<div>
+<span class="font-label-md text-label-md uppercase font-semibold text-on-surface">Diễn Biến NIM (%) 8 Quý Liên Tiếp (Q4/22 - Q3/24)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Khảo sát Top 5 Ngân hàng có NIM cao nhất và khả năng bảo vệ biên lãi ròng</p>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface-variant uppercase font-semibold">Tra Cứu Lịch Sử</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-1.5 px-space-xs">Mã CP</th>
+<th class="py-1.5 px-space-xs text-right">Q4/22</th>
+<th class="py-1.5 px-space-xs text-right">Q1/23</th>
+<th class="py-1.5 px-space-xs text-right">Q2/23</th>
+<th class="py-1.5 px-space-xs text-right">Q3/23</th>
+<th class="py-1.5 px-space-xs text-right">Q4/23</th>
+<th class="py-1.5 px-space-xs text-right">Q1/24</th>
+<th class="py-1.5 px-space-xs text-right">Q2/24</th>
+<th class="py-1.5 px-space-xs text-right">Q3/24</th>
+<th class="py-1.5 px-space-xs text-center w-28">Xu Hướng 8Q</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-tabular-numeric-sm text-tabular-numeric-sm">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-1.5 px-space-xs font-bold text-primary font-body-md text-body-md">MBB</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">5.68%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">5.42%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">5.10%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.88%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.95%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.92%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.98%</td>
+<td class="py-1.5 px-space-xs text-right font-bold text-primary">5.04%</td>
+<td class="py-1.5 px-space-xs text-center">
+<!-- SVG Sparkline MBB -->
+<svg class="w-24 h-4 mx-auto" fill="none" viewbox="0 0 96 16">
+<path d="M2,4 L15,6 L28,9 L41,12 L54,11 L67,11 L80,10 L94,8" stroke="#4edea3" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-1.5 px-space-xs font-bold text-secondary font-body-md text-body-md">TCB</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">5.30%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.60%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.30%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.05%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.12%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.20%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.35%</td>
+<td class="py-1.5 px-space-xs text-right font-bold text-secondary">4.46%</td>
+<td class="py-1.5 px-space-xs text-center">
+<svg class="w-24 h-4 mx-auto" fill="none" viewbox="0 0 96 16">
+<path d="M2,3 L15,8 L28,11 L41,13 L54,12 L67,11 L80,9 L94,7" stroke="#7bd0ff" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-1.5 px-space-xs font-bold text-on-surface font-body-md text-body-md">VCB</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.51%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.40%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.25%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.12%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.15%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.18%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.22%</td>
+<td class="py-1.5 px-space-xs text-right font-bold text-on-surface">3.26%</td>
+<td class="py-1.5 px-space-xs text-center">
+<svg class="w-24 h-4 mx-auto" fill="none" viewbox="0 0 96 16">
+<path d="M2,4 L15,5 L28,8 L41,10 L54,9 L67,9 L80,8 L94,7" stroke="#86948a" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-1.5 px-space-xs font-bold text-on-surface font-body-md text-body-md">ACB</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.30%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">4.10%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.95%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.88%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.90%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.92%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.95%</td>
+<td class="py-1.5 px-space-xs text-right font-bold text-on-surface">3.98%</td>
+<td class="py-1.5 px-space-xs text-center">
+<svg class="w-24 h-4 mx-auto" fill="none" viewbox="0 0 96 16">
+<path d="M2,4 L15,6 L28,9 L41,10 L54,9 L67,9 L80,8 L94,8" stroke="#86948a" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-1.5 px-space-xs font-bold text-on-surface font-body-md text-body-md">CTG</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">3.05%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.98%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.88%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.85%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.89%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.92%</td>
+<td class="py-1.5 px-space-xs text-right text-on-surface-variant">2.95%</td>
+<td class="py-1.5 px-space-xs text-right font-bold text-on-surface">2.99%</td>
+<td class="py-1.5 px-space-xs text-center">
+<svg class="w-24 h-4 mx-auto" fill="none" viewbox="0 0 96 16">
+<path d="M2,6 L15,7 L28,9 L41,10 L54,9 L67,8 L80,7 L94,7" stroke="#86948a" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- CASA Structure & NFI Breakdown -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md uppercase font-semibold text-on-surface">Cấu Trúc CASA &amp; Lợi Thế Vốn Rẻ</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">Q3/24 SSOT</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+            Tỷ lệ tiền gửi không kỳ hạn phản ánh khả năng hạ thấp chi phí CoF của từng ngân hàng.
+          </p>
+<div class="space-y-space-xs">
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-bold">TCB (Dẫn đầu hệ thống)</span>
+<span class="text-primary font-tabular-numeric-sm font-bold">40.2%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-DEFAULT overflow-hidden">
+<div class="bg-secondary h-full rounded-DEFAULT" style="width: 80.4%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface font-bold">MBB (Bám sát &amp; đà tăng)</span>
+<span class="text-primary font-tabular-numeric-sm font-bold">39.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-DEFAULT overflow-hidden">
+<div class="bg-primary h-full rounded-DEFAULT" style="width: 79.6%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">VCB (Khách hàng DN lớn)</span>
+<span class="text-on-surface font-tabular-numeric-sm font-semibold">33.5%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-DEFAULT overflow-hidden">
+<div class="bg-outline h-full rounded-DEFAULT" style="width: 67%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">MSB</span>
+<span class="text-on-surface font-tabular-numeric-sm">29.1%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-DEFAULT overflow-hidden">
+<div class="bg-outline-variant h-full rounded-DEFAULT" style="width: 58.2%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-on-surface">Trung bình Toàn Ngành</span>
+<span class="text-on-surface-variant font-tabular-numeric-sm">22.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-DEFAULT overflow-hidden">
+<div class="bg-surface-variant h-full rounded-DEFAULT" style="width: 45.6%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md p-space-xs bg-surface-container rounded-DEFAULT">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant mb-1">
+<span>ĐÓNG GÓP THU NGOÀI LÃI (NFI)</span>
+<span class="text-secondary font-bold">23.6% Tổng TN HĐ</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+            Doanh thu Bancassurance bắt đầu hồi phục chậm sau khi thanh tra thị trường hoàn tất; phí dịch vụ thẻ số và FX tăng 16.5% YoY.
+          </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= TẦNG 3: BẢN ĐỒ CẠNH TRANH PEER ================= -->
+<section class="flex flex-col gap-space-sm" id="tang-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-bold">TẦNG 3</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Ma Trận Vị Thế Cạnh Tranh &amp; So Sánh Ngang Hàng (Peer Comparison)</h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant">Lọc dữ liệu: Top 10 Ngân hàng Chiếm 78.5% Thị phần Dư nợ</span>
+</div>
+</div>
+<!-- Multi-dimensional Institutional Peer Table -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm overflow-x-auto">
+<table class="w-full text-left font-body-sm">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-2 px-space-xs">Hạng</th>
+<th class="py-2 px-space-xs">Mã CP</th>
+<th class="py-2 px-space-xs">Tên Định Chế</th>
+<th class="py-2 px-space-xs text-right">Thị Phần</th>
+<th class="py-2 px-space-xs text-right">Tăng Tín Dụng</th>
+<th class="py-2 px-space-xs text-right">CASA (%)</th>
+<th class="py-2 px-space-xs text-right">NIM (%)</th>
+<th class="py-2 px-space-xs text-right">CIR (%)</th>
+<th class="py-2 px-space-xs text-right">NPL (%)</th>
+<th class="py-2 px-space-xs text-right">LLR (%)</th>
+<th class="py-2 px-space-xs text-right">ROE (%)</th>
+<th class="py-2 px-space-xs text-center">Vị Thế Phân Hạng</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-tabular-numeric-sm text-tabular-numeric-sm">
+<!-- VCB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-secondary">#01</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">VCB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">Vietcombank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">10.1%</td>
+<td class="py-2 px-space-xs text-right text-primary">+8.2%</td>
+<td class="py-2 px-space-xs text-right">33.5%</td>
+<td class="py-2 px-space-xs text-right">3.26%</td>
+<td class="py-2 px-space-xs text-right text-primary">31.2%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">1.03%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">231%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">20.4%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-primary/20 text-primary font-label-sm text-label-sm font-bold uppercase">Asset Quality Apex</span>
+</td>
+</tr>
+<!-- MBB -->
+<tr class="hover:bg-surface-container transition-colors bg-surface-container/30">
+<td class="py-2 px-space-xs font-bold text-primary">#02</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-primary">MBB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">MB Bank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">5.2%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">+11.8%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">39.8%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">5.04%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">28.4%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.62%</td>
+<td class="py-2 px-space-xs text-right">115%</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary">22.8%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-label-sm text-label-sm font-bold uppercase">Top Pick Retail</span>
+</td>
+</tr>
+<!-- TCB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-secondary">#03</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-secondary">TCB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">Techcombank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">4.8%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">+13.2%</td>
+<td class="py-2 px-space-xs text-right text-secondary font-bold">40.2%</td>
+<td class="py-2 px-space-xs text-right text-secondary">4.46%</td>
+<td class="py-2 px-space-xs text-right text-primary">30.8%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.48%</td>
+<td class="py-2 px-space-xs text-right">112%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">18.9%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-secondary/20 text-secondary font-label-sm text-label-sm font-bold uppercase">Capital King</span>
+</td>
+</tr>
+<!-- ACB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-on-surface-variant">#04</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">ACB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">Á Châu Bank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">3.8%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">+9.1%</td>
+<td class="py-2 px-space-xs text-right">24.2%</td>
+<td class="py-2 px-space-xs text-right">3.98%</td>
+<td class="py-2 px-space-xs text-right text-primary">31.5%</td>
+<td class="py-2 px-space-xs text-right text-primary">1.21%</td>
+<td class="py-2 px-space-xs text-right">132%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">23.2%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-sm text-label-sm font-bold uppercase">Conservative Risk</span>
+</td>
+</tr>
+<!-- CTG -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-on-surface-variant">#05</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">CTG</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">VietinBank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">11.4%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">+7.8%</td>
+<td class="py-2 px-space-xs text-right">25.0%</td>
+<td class="py-2 px-space-xs text-right">2.99%</td>
+<td class="py-2 px-space-xs text-right">28.9%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.45%</td>
+<td class="py-2 px-space-xs text-right text-primary">164%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">17.2%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-sm text-label-sm font-bold uppercase">State Engine</span>
+</td>
+</tr>
+<!-- BID -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-on-surface-variant">#06</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">BID</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">BIDV</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">13.2%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">+6.5%</td>
+<td class="py-2 px-space-xs text-right">21.8%</td>
+<td class="py-2 px-space-xs text-right">2.68%</td>
+<td class="py-2 px-space-xs text-right">31.2%</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.52%</td>
+<td class="py-2 px-space-xs text-right text-primary">158%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">18.5%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-sm text-label-sm font-bold uppercase">Asset Scale #1</span>
+</td>
+</tr>
+<!-- HDB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-primary">#07</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-primary">HDB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">HDBank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">2.9%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">+14.5%</td>
+<td class="py-2 px-space-xs text-right">13.5%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">5.20%</td>
+<td class="py-2 px-space-xs text-right text-primary font-bold">34.1%</td>
+<td class="py-2 px-space-xs text-right text-tertiary">1.75%</td>
+<td class="py-2 px-space-xs text-right">92%</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary">24.6%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-primary/20 text-primary font-label-sm text-label-sm font-bold uppercase">High Yield Growth</span>
+</td>
+</tr>
+<!-- VPB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-on-surface-variant">#08</td>
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">VPB</td>
+<td class="py-2 px-space-xs text-on-surface-variant font-body-sm">VPBank</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">4.4%</td>
+<td class="py-2 px-space-xs text-right text-primary">+10.2%</td>
+<td class="py-2 px-space-xs text-right">16.8%</td>
+<td class="py-2 px-space-xs text-right text-primary">5.82%</td>
+<td class="py-2 px-space-xs text-right">27.6%</td>
+<td class="py-2 px-space-xs text-right text-tertiary font-bold">2.85%</td>
+<td class="py-2 px-space-xs text-right text-tertiary">54%</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">12.1%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-1.5 py-0.5 rounded-DEFAULT bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase">FE Credit Drag</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Leader Quadrant & Competitive Insights -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">QUADRANT 1: HIỆU QUẢ CAO &amp; CHẤT LƯỢNG CAO</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">
+<strong class="text-primary font-bold">MBB &amp; TCB:</strong> Hội tụ cả tăng trưởng quy mô, đệm vốn dày và CASA vượt trội ~40%, cho phép hấp thụ chi phí tín dụng và duy trì ROE &gt; 20%.
+        </p>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">QUADRANT 2: PHÒNG THỦ VỮNG VÀNG</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">
+<strong class="text-secondary font-bold">VCB &amp; ACB:</strong> NPL thấp kỷ lục &lt; 1.2%, danh mục cho vay phân tán an toàn, không vướng nợ tái cơ cấu rủi ro cao. VCB sở hữu tỷ lệ bao phủ nợ xấu 231%.
+        </p>
+</div>
+<div class="bg-surface-container-low rounded-DEFAULT p-space-sm flex flex-col justify-between">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">QUADRANT 3: HƯỞNG LỢI BETA CAO</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">
+<strong class="text-tertiary font-bold">HDB &amp; VPB:</strong> Đòn bẩy cao, NIM cao nhất ngành. Khi nền kinh tế phục hồi mạnh vào 2025, nhóm này có độ nhạy tăng trưởng lợi nhuận cao nhất.
+        </p>
+</div>
+</div>
+</section>
+<!-- ================= TẦNG 4: ĐỊNH GIÁ & BIÊN AN TOÀN MOS ================= -->
+<section class="flex flex-col gap-space-sm" id="tang-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-bold">TẦNG 4</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Định Giá Chuyên Sâu &amp; Khung Biên An Toàn (Margin of Safety - MOS)</h2>
+</div>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">PHƯƠNG PHÁP: PB REGRESSION + RESIDUAL INCOME (RI) + DDM</span>
+</div>
+<!-- Valuation Gauge & Percentile Spectrum Ribbon -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Thước Đo Định Giá Toàn Ngành P/B (10-Year Historical Spectrum)</span>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="font-headline-md text-headline-md text-primary font-bold">P/B Hiện tại: 1.45x</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">(Trung vị 10 năm: 1.80x | -1SD: 1.35x | +1SD: 2.25x)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-1 rounded-DEFAULT bg-primary/20 text-primary font-label-md text-label-md font-bold uppercase">PERCENTILE 25% • VÙNG GOM CHIẾN LƯỢC</span>
+</div>
+</div>
+<!-- Spectrum Bar Visual -->
+<div class="relative w-full h-5 bg-surface-container rounded-DEFAULT overflow-hidden flex items-center">
+<div class="h-full bg-primary/20 w-1/4"></div>
+<div class="h-full bg-primary/40 w-1/4"></div>
+<div class="h-full bg-surface-variant w-1/4"></div>
+<div class="h-full bg-tertiary/30 w-1/4"></div>
+<!-- Indicator Needle -->
+<div class="absolute h-full w-1 bg-primary left-[25%] shadow-[0_0_8px_rgba(78,222,163,0.8)]"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant font-tabular-numeric-sm">
+<span>0.95x (Cực rẻ - Covid/Khủng hoảng)</span>
+<span class="text-primary font-bold">1.45x (Hiện tại)</span>
+<span>1.80x (Mean)</span>
+<span>2.25x (+1SD)</span>
+<span>2.70x (Đỉnh chu kỳ 2021)</span>
+</div>
+</div>
+<!-- Institutional MOS Target Table -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm overflow-x-auto">
+<table class="w-full text-left font-body-sm">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-2 px-space-xs">Mã CP</th>
+<th class="py-2 px-space-xs text-right">Thị Giá (VND)</th>
+<th class="py-2 px-space-xs text-right">P/B TTM</th>
+<th class="py-2 px-space-xs text-right">Target P/B</th>
+<th class="py-2 px-space-xs text-right">Định Giá Nội Tại (Fair Value)</th>
+<th class="py-2 px-space-xs text-right">Biên An Toàn MOS (%)</th>
+<th class="py-2 px-space-xs text-center">Khuyến Nghị Hành Động</th>
+<th class="py-2 px-space-xs text-right">Tỷ Trọng Đề Xuất</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-tabular-numeric-sm text-tabular-numeric-sm">
+<!-- MBB -->
+<tr class="hover:bg-surface-container transition-colors bg-surface-container/30">
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-primary">MBB</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">24,800</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.02x</td>
+<td class="py-2 px-space-xs text-right text-primary font-semibold">1.25x</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary font-tabular-numeric-md text-tabular-numeric-md">31,800 đ</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary text-tabular-numeric-lg text-tabular-numeric-lg">+28.2%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-2 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-label-sm text-label-sm font-bold uppercase tracking-wider">STRONG BUY</span>
+</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">12.0%</td>
+</tr>
+<!-- TCB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-secondary">TCB</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">23,450</td>
+<td class="py-2 px-space-xs text-right text-on-surface">0.98x</td>
+<td class="py-2 px-space-xs text-right text-secondary font-semibold">1.20x</td>
+<td class="py-2 px-space-xs text-right font-bold text-secondary font-tabular-numeric-md text-tabular-numeric-md">28,200 đ</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary text-tabular-numeric-lg text-tabular-numeric-lg">+20.3%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-2 py-0.5 rounded-DEFAULT bg-primary/20 text-primary font-label-sm text-label-sm font-bold uppercase tracking-wider">BUY</span>
+</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">10.0%</td>
+</tr>
+<!-- HDB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-primary">HDB</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">26,100</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.08x</td>
+<td class="py-2 px-space-xs text-right text-primary font-semibold">1.35x</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary font-tabular-numeric-md text-tabular-numeric-md">32,500 đ</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary text-tabular-numeric-lg text-tabular-numeric-lg">+24.5%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-2 py-0.5 rounded-DEFAULT bg-primary text-surface-container-lowest font-label-sm text-label-sm font-bold uppercase tracking-wider">STRONG BUY</span>
+</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">6.0%</td>
+</tr>
+<!-- ACB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">ACB</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">25,200</td>
+<td class="py-2 px-space-xs text-right text-on-surface">1.28x</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">1.45x</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">29,000 đ</td>
+<td class="py-2 px-space-xs text-right font-bold text-primary text-tabular-numeric-lg text-tabular-numeric-lg">+15.1%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface font-label-sm text-label-sm font-bold uppercase tracking-wider">ACCUMULATE</span>
+</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">8.0%</td>
+</tr>
+<!-- VCB -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-2 px-space-xs font-bold text-headline-sm font-headline-sm text-on-surface">VCB</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">89,500</td>
+<td class="py-2 px-space-xs text-right text-on-surface">2.54x</td>
+<td class="py-2 px-space-xs text-right text-on-surface font-semibold">2.80x</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface font-tabular-numeric-md text-tabular-numeric-md">98,000 đ</td>
+<td class="py-2 px-space-xs text-right font-bold text-secondary text-tabular-numeric-lg text-tabular-numeric-lg">+9.5%</td>
+<td class="py-2 px-space-xs text-center">
+<span class="px-2 py-0.5 rounded-DEFAULT bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-bold uppercase tracking-wider">CORE HOLD</span>
+</td>
+<td class="py-2 px-space-xs text-right font-bold text-on-surface">7.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ================= TẦNG 5: SỨC KHỎE BẢNG CÂN ĐỐI & STRESS TEST ================= -->
+<section class="flex flex-col gap-space-sm" id="tang-5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded-DEFAULT bg-tertiary-container text-on-tertiary-container font-bold">TẦNG 5</span>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Sức Khỏe Bảng Cân Đối Kế Toán &amp; Mô Phỏng Căng Thẳng (Stress Test)</h2>
+</div>
+<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-tertiary">BASEL II/III READINESS • NỢ XẤU TIỀM ẨN THÔNG TƯ 02</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-md">
+<!-- Risk Metrics Grid -->
+<div class="bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-label-md text-label-md uppercase font-semibold text-on-surface">Chỉ Số An Toàn Vốn (CAR) &amp; Bao Phủ LLR</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">Ngưỡng tối thiểu CAR theo chuẩn Basel II là 8.0%</p>
+<div class="space-y-space-xs">
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">HỆ SỐ CAR TRUNG BÌNH NGÀNH</span>
+<span class="font-tabular-numeric-md text-tabular-numeric-md font-bold text-primary">11.85%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-DEFAULT overflow-hidden">
+<div class="bg-primary h-full rounded-DEFAULT" style="width: 74%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-1 block">Cao nhất: VPB (14.8%), TCB (14.2%)</span>
+</div>
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<div class="flex justify-between items-baseline mb-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">TỔNG ĐỆM DỰ PHÒNG LLR TOÀN HỆ THỐNG</span>
+<span class="font-tabular-numeric-md text-tabular-numeric-md font-bold text-secondary">98.4%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-DEFAULT overflow-hidden">
+<div class="bg-secondary h-full rounded-DEFAULT" style="width: 65%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant/70 mt-1 block">Khối Nhà Nước: 165% | Khối Tư Nhân: 81%</span>
+</div>
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<div class="flex justify-between items-baseline">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">DƯ NỢ CƠ CẤU THEO TT02</span>
+<span class="font-tabular-numeric-md text-tabular-numeric-md font-bold text-tertiary">~1.24% Dư Nợ</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1 block">Ước tính ~185,000 Tỷ VND cần trích lập bổ sung nếu hết hạn cuối năm 2024.</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+          Đánh giá an toàn thanh khoản LDR (Cho vay/Huy động) toàn hệ thống đạt 82.5%, nằm trong giới hạn trần 85% của NHNN.
+        </div>
+</div>
+<!-- Stress Testing Sensitivity Scenario Matrix -->
+<div class="lg:col-span-2 bg-surface-container-low rounded-DEFAULT p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<div>
+<span class="font-label-md text-label-md uppercase font-semibold text-on-surface">Stress Test: Mô Phỏng Kịch Bản Bất Lợi 2024 - 2025</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Đo lường độ chịu đựng của Vốn Tự Có &amp; LNST nếu Nợ xấu NPL tăng vọt</p>
+</div>
+<span class="px-2 py-0.5 rounded-DEFAULT bg-tertiary/20 text-tertiary font-label-sm text-label-sm font-bold uppercase">MONTE CARLO SIM</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-xs my-space-sm font-tabular-numeric-sm text-tabular-numeric-sm">
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">KỊCH BẢN CƠ SỞ (BASE)</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">NPL giữ mức 1.95% - 2.10%</p>
+<div class="mt-space-xs space-y-1">
+<div class="flex justify-between"><span class="text-on-surface-variant">Tăng LNST:</span> <span class="text-primary font-bold">+18.5% YoY</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">CAR Hệ thống:</span> <span class="text-on-surface">11.9%</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Chi phí tín dụng:</span> <span class="text-on-surface">1.25%</span></div>
+</div>
+</div>
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold">KỊCH BẢN BẤT LỢI 1 (+50 bps NPL)</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">TT02 hết hạn, nợ nhóm 2 nhảy nhóm</p>
+<div class="mt-space-xs space-y-1">
+<div class="flex justify-between"><span class="text-on-surface-variant">Tăng LNST:</span> <span class="text-secondary font-bold">+10.2% YoY</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">CAR Hệ thống:</span> <span class="text-on-surface">11.4%</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Chi phí tín dụng:</span> <span class="text-tertiary">1.60%</span></div>
+</div>
+</div>
+<div class="bg-surface-container p-space-xs rounded-DEFAULT">
+<span class="font-label-sm text-label-sm text-tertiary uppercase font-bold">KỊCH BẢN ĐẶC BIỆT CĂNG THẲNG (+100 bps)</span>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Thị trường BĐS đình trệ kéo dài</p>
+<div class="mt-space-xs space-y-1">
+<div class="flex justify-between"><span class="text-on-surface-variant">Tăng LNST:</span> <span class="text-tertiary font-bold">+1.8% YoY</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">CAR Hệ thống:</span> <span class="text-on-surface">10.8% (&gt;8%)</span></div>
+<div class="flex justify-between"><span class="text-on-surface-variant">Chi phí tín dụng:</span> <span class="text-tertiary font-bold">2.10%</span></div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container/60 p-space-sm rounded-DEFAULT flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-headline-sm text-primary mt-0.5">verified_user</span>
+<div class="font-body-sm text-body-sm text-on-surface">
+<strong class="text-primary font-bold">Kết luận Quản Trị Rủi Ro:</strong> Ngay cả trong kịch bản xấu nhất (NPL tăng thêm 100 bps), hệ số CAR toàn ngành vẫn đạt 10.8%, cao hơn đáng kể so với mức sàn 8.0%. Không có nguy cơ đứt gãy thanh khoản hay xói mòn vốn cổ đông đối với Top 10 ngân hàng niêm yết hàng đầu.
+            </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Executive Action Playbook Card -->
+<div class="bg-surface-container rounded-DEFAULT p-space-md shadow-md flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="h-12 w-12 rounded-DEFAULT bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+<span class="material-symbols-outlined text-headline-lg">fact_check</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">INSTITUTIONAL STRATEGY PLAYBOOK • QUÝ 4/2024 - 2025</span>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mt-0.5">Chiến Lược Phân Bổ Danh Mục Ngành Ngân Hàng</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Đề xuất tỷ trọng mục tiêu ngành trong danh mục ủy thác: <strong class="text-primary font-bold">35.0% - 38.0% NAV</strong> (Tương đương Overweight +300 bps so với tỷ trọng VN-Index). Trọng tâm phân bổ vào <strong class="text-on-surface">MBB</strong> (Tăng trưởng cốt lõi), <strong class="text-secondary">TCB</strong> (Mở rộng đòn bẩy CASA &amp; BĐS) và <strong class="text-on-surface">ACB / VCB</strong> (Trụ cột phòng thủ rủi ro).
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<button class="px-space-md py-2 bg-primary text-surface-container-lowest font-body-sm font-bold rounded-DEFAULT hover:bg-primary-fixed-dim transition-colors shadow-sm whitespace-nowrap">
+          Cập Nhật Mô Hình Danh Mục
+        </button>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Smooth scroll handler for Layer anchors
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script></main></div></body></html>

@@ -1,0 +1,96 @@
+{
+  "ticker": "MBB",
+  "as_of_date": "2026-10-28",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "BANK",
+  "method": "Justified_PB_Residual_Income_carryforward",
+  "version": "2.2.0",
+  "equity_total": 156762644000000.0,
+  "nci": 7425672000000.0,
+  "equity_parent": 149336972000000.0,
+  "ni_parent_6m": 15744600000000.0,
+  "ni_parent_ttm": null,
+  "unusual_items": [],
+  "eps_core": 3909.0,
+  "eps_basis": "annualized_6m",
+  "dps": 1000.0,
+  "ke": 0.10794,
+  "g": 0.03,
+  "fv_inputs": {
+    "source": "old_report_carryforward"
+  },
+  "fv": {
+    "bear": 20000,
+    "base": 25500,
+    "bull": 30000,
+    "severe": 16000
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Mặc định 25/50/25 theo các kịch bản biên lãi thuần NIM và trích lập dự phòng.",
+  "fv_used_for_signal": "base",
+  "z_score": 0.0,
+  "z_model": "N/A",
+  "z_components": {
+    "x1": 0.090457,
+    "x2": 0.039692,
+    "x3": 0.011649,
+    "x4": 0.099453
+  },
+  "bank_metrics": {
+    "npl_ratio": 0.0145,
+    "llr_ratio": 0.9363,
+    "casa_ratio": 0.3362,
+    "cir_ratio": 0.2634,
+    "ldr_ratio": 1.2736,
+    "car": null,
+    "nim": null
+  },
+  "f_score": 8,
+  "bear_drivers": [
+    {
+      "bien": "Tỷ lệ nợ xấu NPL",
+      "base": "1.45%",
+      "kich_ban": "2.80%"
+    },
+    {
+      "bien": "Biên lãi thuần NIM",
+      "base": "4.2%",
+      "kich_ban": "3.5%"
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng tín dụng toàn hệ thống",
+      "base": "+15%",
+      "kich_ban": "+3%"
+    },
+    {
+      "bien": "Trích lập dự phòng rủi ro BĐS",
+      "base": "8.000 tỷ",
+      "kich_ban": "22.000 tỷ"
+    }
+  ],
+  "invalidation_threshold": 16000,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [
+    "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+    "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+    "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ"
+  ],
+  "sources": {
+    "equity_total": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.11]",
+    "nci": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.11]",
+    "equity_parent": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.11]",
+    "eps_core": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.13]",
+    "z_score": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]",
+    "dps": "[PDF:MBB_06082026_20260806 - MBB - BCTC hop nhat soat xet ban nien 2026.pdf p.20]"
+  }
+}

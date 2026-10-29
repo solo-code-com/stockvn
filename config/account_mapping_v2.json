@@ -1,0 +1,227 @@
+{
+  "$schema": "https://vietnam-financial.pages.dev/schemas/account_mapping_v2.json",
+  "version": "2.2.0",
+  "description": "Từ điển ánh xạ chuẩn hóa BCTC toàn thị trường (TT200, TT43/2026 và BCTC Ngân hàng TT49/TT22). Nguồn: SPEC-GUIDE v2.2.",
+  "canonical_keys": {
+    "TOTAL_ASSETS": {
+      "standard_name": "Tổng cộng tài sản",
+      "data_type": "currency",
+      "tt200_codes": ["270"],
+      "tt43_codes": ["280", "270"],
+      "bank_codes": ["B01_TỔNG_TÀI_SẢN", "III_TONG_TAI_SAN"]
+    },
+    "CURRENT_ASSETS": {
+      "standard_name": "Tài sản ngắn hạn",
+      "data_type": "currency",
+      "tt200_codes": ["100"],
+      "tt43_codes": ["100"],
+      "bank_codes": []
+    },
+    "CASH_AND_EQUIVALENTS": {
+      "standard_name": "Tiền và tương đương tiền",
+      "data_type": "currency",
+      "tt200_codes": ["110"],
+      "tt43_codes": ["110"],
+      "bank_codes": ["B01_01_TIEN_MAT_VANG_BAC", "B01_02_TIEN_GUI_NHNN"]
+    },
+    "SHORT_TERM_INVESTMENTS": {
+      "standard_name": "Đầu tư tài chính ngắn hạn (tiền gửi)",
+      "data_type": "currency",
+      "tt200_codes": ["120"],
+      "tt43_codes": ["120"],
+      "bank_codes": ["B01_03_TIEN_GUI_TAI_TCTD"]
+    },
+    "SHORT_TERM_RECEIVABLES": {
+      "standard_name": "Các khoản phải thu ngắn hạn",
+      "data_type": "currency",
+      "tt200_codes": ["130"],
+      "tt43_codes": ["130"],
+      "bank_codes": []
+    },
+    "INVENTORIES": {
+      "standard_name": "Hàng tồn kho",
+      "data_type": "currency",
+      "tt200_codes": ["140"],
+      "tt43_codes": ["140"],
+      "bank_codes": []
+    },
+    "CONSTRUCTION_IN_PROGRESS": {
+      "standard_name": "Chi phí xây dựng cơ bản dở dang",
+      "data_type": "currency",
+      "tt200_codes": ["242"],
+      "tt43_codes": ["242"],
+      "match_rules": [
+        { "ticker": "HPG", "target_code": "242", "note": "Dự án Dung Quất 2" },
+        { "ticker": "DIG", "target_code": "242", "note": "Đại dự án Long Tân" }
+      ]
+    },
+    "CURRENT_LIABILITIES": {
+      "standard_name": "Nợ ngắn hạn",
+      "data_type": "currency",
+      "tt200_codes": ["310"],
+      "tt43_codes": ["310"],
+      "bank_codes": []
+    },
+    "CUSTOMER_ADVANCES": {
+      "standard_name": "Người mua trả tiền trước ngắn hạn",
+      "data_type": "currency",
+      "tt200_codes": ["312"],
+      "tt43_codes": ["312"],
+      "match_rules": [
+        { "ticker": "VHM", "target_code": "312", "note": "Backlog bán lẻ & bulk sales" },
+        { "ticker": "NVL", "target_code": "312", "note": "Khách hàng trả trước các phân kỳ" }
+      ]
+    },
+    "SHORT_TERM_ACCRUED_EXPENSES": {
+      "standard_name": "Chi phí phải trả ngắn hạn (lãi vay dồn tích)",
+      "data_type": "currency",
+      "tt200_codes": ["315"],
+      "tt43_codes": ["315", "316"],
+      "match_rules": [
+        { "ticker": "NVL", "target_code": "316", "note": "Lãi vay dồn tích và chi phí hợp đồng" }
+      ]
+    },
+    "UNEARNED_REVENUE": {
+      "standard_name": "Doanh thu chưa thực hiện (ngắn + dài hạn)",
+      "data_type": "currency",
+      "tt200_codes": ["318", "336"],
+      "tt43_codes": ["318", "336"],
+      "match_rules": [
+        { "ticker": "IDC", "target_code": "336", "note": "Tiền thuê đất KCN nhận trước" },
+        { "ticker": "VHM", "target_code": "336", "note": "Bàn giao bất động sản phân bổ sau" }
+      ]
+    },
+    "SHORT_TERM_DEBT": {
+      "standard_name": "Vay và nợ thuê tài chính ngắn hạn",
+      "data_type": "currency",
+      "tt200_codes": ["320"],
+      "tt43_codes": ["320", "321"],
+      "match_rules": [
+        { "ticker": "HPG", "target_code": "320" },
+        { "ticker": "NVL", "target_code": "321", "note": "NVL mã 320 là Phải trả ngắn hạn khác" }
+      ]
+    },
+    "LONG_TERM_DEBT": {
+      "standard_name": "Vay và nợ thuê tài chính dài hạn",
+      "data_type": "currency",
+      "tt200_codes": ["338"],
+      "tt43_codes": ["338", "339"],
+      "match_rules": [
+        { "ticker": "HPG", "target_code": "338" },
+        { "ticker": "NVL", "target_code": "339" }
+      ]
+    },
+    "TOTAL_EQUITY": {
+      "standard_name": "Vốn chủ sở hữu",
+      "data_type": "currency",
+      "tt200_codes": ["400"],
+      "tt43_codes": ["400"],
+      "bank_codes": ["B01_VỐN_CHỦ_SỞ_HỮU"]
+    },
+    "PAID_IN_CAPITAL": {
+      "standard_name": "Vốn góp của chủ sở hữu (Vốn điều lệ)",
+      "data_type": "currency",
+      "tt200_codes": ["411"],
+      "tt43_codes": ["411"],
+      "bank_codes": ["B01_VỐN_ĐIỀU_LỆ"]
+    },
+    "RETAINED_EARNINGS": {
+      "standard_name": "Lợi nhuận sau thuế chưa phân phối",
+      "data_type": "currency",
+      "tt200_codes": ["421"],
+      "tt43_codes": ["421"],
+      "bank_codes": ["B01_LỢI_NHUẬN_CHƯA_PHÂN_PHỐI"]
+    },
+    "NON_CONTROLLING_INTEREST": {
+      "standard_name": "Lợi ích cổ đông không kiểm soát (NCI)",
+      "data_type": "currency",
+      "tt200_codes": ["429"],
+      "tt43_codes": ["429"],
+      "bank_codes": ["B01_LỢI_ÍCH_CĐNKS"]
+    },
+    "NET_REVENUE": {
+      "standard_name": "Doanh thu thuần",
+      "data_type": "currency",
+      "tt200_codes": ["10"],
+      "tt43_codes": ["10"],
+      "bank_codes": []
+    },
+    "OPERATING_PROFIT_EBIT": {
+      "standard_name": "Lợi nhuận thuần từ hoạt động kinh doanh (EBIT)",
+      "data_type": "currency",
+      "tt200_codes": ["30"],
+      "tt43_codes": ["30"],
+      "bank_codes": ["B02_LỢI_NHUẬN_THUẦN_TRƯỚC_DỰ_PHÒNG"]
+    },
+    "NET_PROFIT_PARENT": {
+      "standard_name": "Lợi nhuận sau thuế của cổ đông công ty mẹ",
+      "data_type": "currency",
+      "tt200_codes": ["61", "60"],
+      "tt43_codes": ["61", "60"],
+      "bank_codes": ["B02_LỢI_NHUẬN_SAU_THUẾ_CỦA_CỔ_ĐÔNG_MẸ"]
+    },
+    "CFO_OPERATING_CASH_FLOW": {
+      "standard_name": "Lưu chuyển tiền thuần từ hoạt động kinh doanh",
+      "data_type": "currency",
+      "tt200_codes": ["20"],
+      "tt43_codes": ["20"],
+      "bank_codes": ["B03_LCTT_KINH_DOANH"]
+    },
+    "CAPEX_PURCHASE_ASSETS": {
+      "standard_name": "Tiền mua sắm TSCĐ và tài sản dài hạn khác",
+      "data_type": "currency",
+      "tt200_codes": ["21"],
+      "tt43_codes": ["21"],
+      "bank_codes": []
+    },
+    "BANK_NET_INTEREST_INCOME": {
+      "standard_name": "Thu nhập lãi thuần (NII)",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["B02_01_THU_NHẬP_LÃI_THUẦN"]
+    },
+    "BANK_TOTAL_OPERATING_INCOME": {
+      "standard_name": "Tổng thu nhập hoạt động (TOI)",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["B02_TỔNG_THU_NHẬP_HOẠT_ĐỘNG"]
+    },
+    "BANK_GROSS_LOANS": {
+      "standard_name": "Cho vay khách hàng (dư nợ gộp)",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["B01_CHO_VAY_KHÁCH_HÀNG"]
+    },
+    "BANK_CUSTOMER_DEPOSITS": {
+      "standard_name": "Tiền gửi của khách hàng",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["B01_TIỀN_GỬI_CỦA_KHÁCH_HÀNG"]
+    },
+    "BANK_CASA_DEPOSITS": {
+      "standard_name": "Tiền gửi không kỳ hạn & vốn chuyên dùng",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["TM_TIỀN_GỬI_KHÔNG_KỲ_HẠN"]
+    },
+    "BANK_NPL_GROUPS_3_TO_5": {
+      "standard_name": "Nợ xấu nhóm 3 đến nhóm 5",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["TM_NỢ_NHÓM_3_4_5"]
+    },
+    "BANK_LOAN_LOSS_RESERVES": {
+      "standard_name": "Dự phòng rủi ro cho vay khách hàng",
+      "data_type": "currency",
+      "tt200_codes": [],
+      "tt43_codes": [],
+      "bank_codes": ["B01_DỰ_PHÒNG_RỦI_RO_CHO_VAY"]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "ticker": "NVL",
+  "as_of_date": "2026-10-28",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "BDS",
+  "method": "Adjusted_RNAV_Liquidation_carryforward",
+  "version": "2.2.0",
+  "equity_total": 65237918524066.0,
+  "nci": 16741598775909.0,
+  "equity_parent": 48496319748157.0,
+  "ni_parent_6m": 1870049284775.0,
+  "ni_parent_ttm": null,
+  "unusual_items": [],
+  "eps_core": 1674.0,
+  "eps_basis": "annualized_6m",
+  "dps": 0.0,
+  "ke": 0.110352,
+  "g": 0.03,
+  "fv_inputs": {
+    "source": "old_report_carryforward"
+  },
+  "fv": {
+    "bear": 4500,
+    "base": 6200,
+    "bull": 8500,
+    "severe": 3500
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Kịch bản thanh lý tài sản và tái cấu trúc nợ trái phiếu 25/50/25.",
+  "fv_used_for_signal": "base",
+  "z_score": 3.5391,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.436104,
+    "x2": 0.077511,
+    "x3": 0.010633,
+    "x4": 0.337286
+  },
+  "f_score": 3,
+  "bear_drivers": [
+    {
+      "bien": "Tỷ lệ chiết khấu giải chấp tài sản",
+      "base": "30%",
+      "kich_ban": "55%"
+    },
+    {
+      "bien": "Lãi phạt trái phiếu chậm trả",
+      "base": "12%",
+      "kich_ban": "18%"
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Đàm phán gia hạn trái phiếu quốc tế",
+      "base": "Thành công 70%",
+      "kich_ban": "Đổ vỡ hoàn toàn"
+    },
+    {
+      "bien": "Phát mãi tài sản cầm cố ngân hàng",
+      "base": "Hạn chế",
+      "kich_ban": "Đồng loạt cưỡng chế"
+    }
+  ],
+  "invalidation_threshold": 3500,
+  "invalidation_basis": "severe",
+  "red_flags": [
+    "Hàng tồn kho 157.712 tỷ chiếm 61% tổng tài sản, ách tắc pháp lý dự án trọng điểm",
+    "Phải thu khác 33.550 tỷ chiếm 13% tổng tài sản tại các hợp đồng hợp tác kinh doanh",
+    "Dòng tiền OCF âm sâu -3.612 tỷ VNĐ, FCF âm -3.620 tỷ VNĐ"
+  ],
+  "data_gaps": [
+    "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
+    "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
+    "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ"
+  ],
+  "sources": {
+    "equity_total": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.16]",
+    "nci": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.16]",
+    "equity_parent": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.16]",
+    "eps_core": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.17]",
+    "z_score": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.16]",
+    "f_score": "[ƯỚC TÍNH]",
+    "dps": "[PDF:NVL_29082026_20260829 - NVL - Bao cao tai chinh Hop nhat soat xet ban nien 2026 va giai trinh LNST.pdf p.19]"
+  }
+}

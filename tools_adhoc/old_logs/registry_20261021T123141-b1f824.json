@@ -1,0 +1,36 @@
+{
+  "run_id": "20261021T123141-b1f824",
+  "built_at": "2026-10-21T12:31:41",
+  "models": {
+    "HPG_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]",
+        "[FV KHÔNG DÙNG KE/G HIỆN HÀNH:9.09%/3.00%]",
+        "[FV CARRY-FORWARD]",
+        "[BEAR KHÔNG CÓ BIẾN SỐ]",
+        "[SEVERE KHÔNG CÓ BIẾN SỐ]"
+      ]
+    },
+    "IDC_2026-10-19.json": {
+      "errors": [],
+      "flags": []
+    },
+    "MBB_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]"
+      ]
+    },
+    "NVL_2026-10-19.json": {
+      "errors": [],
+      "flags": [
+        "[EPS KHÔNG PHẢI CORE:annualized_6m]"
+      ]
+    },
+    "VHM_2026-10-19.json": {
+      "errors": [],
+      "flags": []
+    }
+  }
+}
