@@ -48,3 +48,7 @@ agents_md_complete_sdlc_guide_for_ai_agents.md
 guard-exec-off-*/
 secretpat-exec-off-*/
 tmp9n2i6nev/
+
+# Cloudflare Wrangler
+.wrangler/
+report/.wrangler/
