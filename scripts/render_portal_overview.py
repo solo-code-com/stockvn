@@ -129,6 +129,9 @@ inspector_data = {
 with open('templates/Baocaotoanbothitruong/code.html', 'r', encoding='utf-8') as f:
     html = f.read()
 
+# Tuân thủ Content Security Policy (CSP): Sử dụng Tailwind cục bộ ('self')
+html = html.replace('https://cdn.tailwindcss.com', 'assets/tailwind.js')
+
 # 5. Cập nhật Meta & Title
 html = re.sub(r'<title>.*?</title>', '<title>Vietnam Institutional Financial Intelligence Portal: Tổng Quan Thị Trường 2026</title>', html)
 if '<meta name="vfi-as-of"' not in html:
