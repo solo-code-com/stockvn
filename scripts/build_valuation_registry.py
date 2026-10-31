@@ -3,13 +3,21 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import json
+import os
 import sys
 
 import pandas as pd
 
 from vfi_common import (SOURCE_TAG, cfg, load_close, load_yaml, mos, new_run_id,
                         now_iso, parse_num, path, upside, write_log)
+from accounting_risk import evaluate as evaluate_accounting_risk
+
+EXTRACTED_DIR = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data_extracted"
+)
+AR_BLOCKING_SCORE = 60.0
 
 COLUMNS = [
     "ticker", "as_of_date", "fs_period", "score_period", "unit", "sector",
@@ -21,7 +29,9 @@ COLUMNS = [
     "fv_weighted", "fv_used_for_signal", "fv_signal", "mos", "upside",
     "z_score", "z_recomputed", "z_model", "f_score", "signal_label",
     "gate_status", "gate_reason", "model_confidence", "valuation_stance", "stance_reason",
-    "invalidation_threshold", "invalidation_basis", "flags", "report_status",
+    "invalidation_threshold", "invalidation_basis",
+    "ar_status", "ar_score", "ar_grade", "ar_coverage", "ar_reason", "ar_missing",
+    "flags", "report_status",
     "method", "version", "run_id", "built_at",
 ]
 REQUIRED = ["ticker", "as_of_date", "fs_period", "score_period", "unit", "sector",
@@ -33,7 +43,7 @@ CORE_SOURCED = ("equity_parent", "eps_core", "dps", "z_score", "f_score")
 Z_CONST = {"Z''": 0.0, "Z''-EM": 3.25}
 EPS_OK = {"core_ttm", "core_fy_forecast"}
 BLOCKING = ("[FV CARRY-FORWARD]", "[FV KHÔNG DÙNG KE/G", "[EPS KHÔNG PHẢI CORE",
-            "[Z'' CHƯA TÍNH LẠI]")
+            "[Z'' CHƯA TÍNH LẠI]", "[RỦI RO KẾ TOÁN CAO]")
 
 
 def num(x) -> float:
@@ -99,6 +109,18 @@ def crossfoot_pass(ticker: str) -> bool:
 def params_sourced(mp: dict) -> bool:
     return all(mp[k].get("source") and "ĐIỀN" not in str(mp[k]["source"])
                for k in ("rf", "erp", "crp"))
+
+
+def load_extracted_payload(ticker):
+    """Nạp JSON BCTC bóc tách mới nhất của một mã; None nếu không có."""
+    matches = sorted(glob.glob(os.path.join(EXTRACTED_DIR, f"{ticker}_*.json")))
+    if not matches:
+        return None
+    try:
+        with open(matches[-1], encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
 
 
 def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str):
@@ -335,6 +357,17 @@ def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str
     else:
         label = labels["overvalued"]
 
+    payload = load_extracted_payload(m.get("ticker") or "")
+    if payload is None:
+        ar = {"status": "NO_DATA", "reason": "KHÔNG CÓ BCTC BÓC TÁCH", "missing": []}
+    else:
+        ar = evaluate_accounting_risk(payload, m.get("sector") or "")
+    if ar.get("status") == "OK":
+        if ar["score"] >= AR_BLOCKING_SCORE:
+            flags.append("[RỦI RO KẾ TOÁN CAO]")
+        if float(ar.get("coverage") or 0) < 0.99:
+            flags.append("[RỦI RO KẾ TOÁN THIẾU THÀNH PHẦN]")
+
     row = {
         "ticker": t, "as_of_date": as_of, "fs_period": m["fs_period"],
         "score_period": m["score_period"], "unit": "VND", "sector": m["sector"],
@@ -360,6 +393,12 @@ def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str
         "model_confidence": model_confidence, "valuation_stance": stance,
         "stance_reason": stance_reason,
         "invalidation_threshold": thr, "invalidation_basis": basis,
+        "ar_status": ar.get("status", ""),
+        "ar_score": ar.get("score", ""),
+        "ar_grade": ar.get("grade", ""),
+        "ar_coverage": ar.get("coverage", ""),
+        "ar_reason": ar.get("reason", ""),
+        "ar_missing": "|".join(ar.get("missing") or []),
         "flags": ";".join(flags),
         "report_status": report_status,
         "method": m["method"], "version": m["version"], "run_id": run_id, "built_at": now_iso(),
