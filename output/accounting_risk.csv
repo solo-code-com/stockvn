@@ -1,10 +1,10 @@
 ticker,period,audit_status,sector,archetype,status,reason,score,grade,coverage,missing,accrual,accrual_risk,cash_conversion,cash_conversion_risk,other_receivables,other_receivables_risk,capitalized_wip,capitalized_wip_risk,inventory,inventory_risk,leverage,leverage_risk
-FPT,2025/2026,kiem_toan,TECHNOLOGY,DEFAULT,OK,,15.1,THAP,0.5,136|140|240|320|338|400,0.006204,22.5,0.959454,4.1,,,,,,,,
+FPT,2025/2026,kiem_toan,TECHNOLOGY,DEFAULT,OK,,10.0,THAP,1.0,,0.006204,22.5,0.959454,4.1,0.018102,10.1,0.026627,0.0,0.036393,0.0,0.617086,9.4
 HPG,6T/2026,soat_xet,STEEL,HEAVY_ASSET,OK,,18.3,THAP,1.0,,0.010177,24.1,0.816626,18.3,0.006931,0.0,0.298820,37.2,0.199362,0.0,0.648631,11.9
 IDC,2025,kiem_toan,INDUSTRIAL_PARK,HEAVY_ASSET,OK,,11.2,THAP,1.0,,-0.067228,6.6,1.662589,0.0,0.016939,8.7,0.305765,38.9,0.055971,0.0,0.711255,16.9
 MBB,6T/2026,soat_xet,BANK,,EXCLUDED,TỔ CHỨC TÀI CHÍNH (ngân hàng/bảo hiểm): Sloan không áp dụng cho bảng cân đối loại này,,,,,,,,,,,,,,,,
-MWG,2025/2026,kiem_toan,RETAIL,DEFAULT,OK,,1.0,THAP,0.5,136|140|240|320|338|400,-0.092000,1.6,2.493506,0.0,,,,,,,,
+MWG,2025/2026,kiem_toan,RETAIL,DEFAULT,OK,,20.8,TRUNG_BINH,1.0,,-0.092000,1.6,2.493506,0.0,0.046037,45.0,0.001454,0.0,0.436270,84.1,1.160112,49.6
 NVL,6T/2026,soat_xet,REAL_ESTATE,HEAVY_ASSET,OK,,44.2,GIA_TANG,1.0,,0.020812,28.3,-2.038666,100.0,0.067507,67.5,0.019491,0.0,0.609731,89.9,0.234568,0.0
 TCB,2025/2026,kiem_toan,BANK,,EXCLUDED,TỔ CHỨC TÀI CHÍNH (ngân hàng/bảo hiểm): Sloan không áp dụng cho bảng cân đối loại này,,,,,,,,,,,,,,,,
 VHM,2025,kiem_toan,REAL_ESTATE,HEAVY_ASSET,OK,,18.4,THAP,1.0,,0.002723,21.1,0.950486,5.0,0.158417,100.0,0.121751,0.0,0.166800,0.0,0.586730,6.9
-VNM,2025/2026,kiem_toan,FOOD_BEVERAGE,DEFAULT,OK,,9.2,THAP,0.5,136|140|240|320|338|400,-0.023183,15.4,1.136490,0.0,,,,,,,,
+VNM,2025/2026,kiem_toan,FOOD_BEVERAGE,DEFAULT,OK,,5.5,THAP,1.0,,-0.023183,15.4,1.136490,0.0,0.017249,9.1,0.024874,0.0,0.128800,0.0,0.261232,0.0

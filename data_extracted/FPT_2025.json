@@ -7,7 +7,14 @@
   "unit": "ty_VND",
   "source": {
     "file": "downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf",
-    "pages_used": [8, 9, 10, 11, 12, 13]
+    "pages_used": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
   },
   "cross_foot": {
     "balance_sheet": {
@@ -76,6 +83,62 @@
       "name": "Lợi ích cổ đông không kiểm soát (NCI)",
       "value": 6200.0,
       "page": 10,
+      "confidence": 0.99
+    },
+    "131": {
+      "name": "Phải thu ngắn hạn của khách hàng",
+      "value": 12734.6,
+      "raw_vnd": 12734600596550,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "136": {
+      "name": "Phải thu ngắn hạn khác",
+      "value": 1091.2,
+      "raw_vnd": 1091244484321,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "140": {
+      "name": "Hàng tồn kho",
+      "value": 2193.8,
+      "raw_vnd": 2193769802339,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "240": {
+      "name": "Tài sản dở dang dài hạn",
+      "value": 1605.1,
+      "raw_vnd": 1605078004898,
+      "page": 9,
+      "confidence": 0.99
+    },
+    "242": {
+      "name": "Chi phí xây dựng cơ bản dở dang",
+      "value": 1605.1,
+      "raw_vnd": 1605078004898,
+      "page": 9,
+      "confidence": 0.99
+    },
+    "320": {
+      "name": "Vay và nợ thuê tài chính ngắn hạn",
+      "value": 19169.7,
+      "raw_vnd": 19169697497955,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "338": {
+      "name": "Vay và nợ thuê tài chính dài hạn",
+      "value": 1903.8,
+      "raw_vnd": 1903789988184,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "21_capex": {
+      "name": "Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác (CAPEX)",
+      "value": 5097.9,
+      "raw_vnd": 5097919349856,
+      "page": 13,
       "confidence": 0.99
     }
   }

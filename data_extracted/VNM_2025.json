@@ -7,7 +7,14 @@
   "unit": "ty_VND",
   "source": {
     "file": "downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf",
-    "pages_used": [8, 9, 10, 11, 12, 13]
+    "pages_used": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
   },
   "cross_foot": {
     "balance_sheet": {
@@ -76,6 +83,62 @@
       "name": "Lợi ích cổ đông không kiểm soát (NCI)",
       "value": 350.0,
       "page": 10,
+      "confidence": 0.99
+    },
+    "131": {
+      "name": "Phải thu khách hàng",
+      "value": 4701.7,
+      "raw_vnd": 4701653413423,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "136": {
+      "name": "Phải thu ngắn hạn khác",
+      "value": 915.9,
+      "raw_vnd": 915887527352,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "140": {
+      "name": "Hàng tồn kho",
+      "value": 6839.3,
+      "raw_vnd": 6839279842936,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "240": {
+      "name": "Tài sản dở dang dài hạn",
+      "value": 1320.8,
+      "raw_vnd": 1320803519138,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "242": {
+      "name": "Xây dựng cơ bản dở dang",
+      "value": 871.8,
+      "raw_vnd": 871782892761,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "320": {
+      "name": "Vay ngắn hạn",
+      "value": 9393.7,
+      "raw_vnd": 9393736731992,
+      "page": 9,
+      "confidence": 0.99
+    },
+    "338": {
+      "name": "Vay dài hạn",
+      "value": 62.9,
+      "raw_vnd": 62907826150,
+      "page": 9,
+      "confidence": 0.99
+    },
+    "21_capex": {
+      "name": "Tiền chi mua tài sản cố định và tài sản dài hạn khác (CAPEX)",
+      "value": 1762.0,
+      "raw_vnd": 1762010725342,
+      "page": 13,
       "confidence": 0.99
     }
   }

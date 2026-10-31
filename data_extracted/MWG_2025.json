@@ -7,7 +7,14 @@
   "unit": "ty_VND",
   "source": {
     "file": "downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf",
-    "pages_used": [8, 9, 10, 11, 12, 13]
+    "pages_used": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
   },
   "cross_foot": {
     "balance_sheet": {
@@ -75,6 +82,63 @@
     "429": {
       "name": "Lợi ích cổ đông không kiểm soát (NCI)",
       "value": 120.0,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "131": {
+      "name": "Phải thu ngắn hạn của khách hàng",
+      "value": 253.4,
+      "raw_vnd": 253358838280,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "136": {
+      "name": "Phải thu ngắn hạn khác",
+      "value": 2877.3,
+      "raw_vnd": 2877349952391,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "140": {
+      "name": "Hàng tồn kho",
+      "value": 27266.9,
+      "raw_vnd": 27266851974258,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "240": {
+      "name": "Tài sản dở dang dài hạn",
+      "value": 90.9,
+      "raw_vnd": 90899467872,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "242": {
+      "name": "Chi phí xây dựng cơ bản dở dang",
+      "value": 90.9,
+      "raw_vnd": 90899467872,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "320": {
+      "name": "Vay ngắn hạn",
+      "value": 29930.9,
+      "raw_vnd": 29930942961668,
+      "page": 8,
+      "confidence": 0.99
+    },
+    "338": {
+      "name": "Vay và nợ thuê tài chính dài hạn",
+      "value": null,
+      "raw_vnd": null,
+      "page": 8,
+      "confidence": 0.99,
+      "note": "MWG không có nợ dài hạn (Mã 300 = Mã 310)"
+    },
+    "21_capex": {
+      "name": "Tiền chi để mua sắm, xây dựng TSCĐ và các tài sản dài hạn khác (CAPEX)",
+      "value": 888.5,
+      "raw_vnd": 888461890189,
       "page": 10,
       "confidence": 0.99
     }

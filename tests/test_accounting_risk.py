@@ -86,6 +86,8 @@ def test_evaluate_tren_idc_that_phu_du_thanh_phan():
 def test_evaluate_tren_fpt_thieu_thanh_phan_khong_bia():
     with open(FPT_PATH, encoding="utf-8") as fh:
         payload = json.load(fh)
+    payload["metrics"].pop("320", None)
+    payload["metrics"].pop("338", None)
     result = ar.evaluate(payload, "TECHNOLOGY")
     assert result["status"] == "OK"
     assert 0.0 < result["coverage"] < 1.0
@@ -94,9 +96,21 @@ def test_evaluate_tren_fpt_thieu_thanh_phan_khong_bia():
 def test_missing_fpt_ghi_ro_ma_chi_tieu_can_boc_tach_lai():
     with open(FPT_PATH, encoding="utf-8") as fh:
         payload = json.load(fh)
+    payload["metrics"].pop("320", None)
+    payload["metrics"].pop("338", None)
+    payload["metrics"].pop("140", None)
     result = ar.evaluate(payload, "TECHNOLOGY")
     assert "320" in result["missing"]
     assert "140" in result["missing"]
+
+
+def test_fpt_du_thanh_phan_sau_ocr():
+    with open(FPT_PATH, encoding="utf-8") as fh:
+        payload = json.load(fh)
+    result = ar.evaluate(payload, "TECHNOLOGY")
+    assert result["status"] == "OK"
+    assert result["coverage"] == 1.0
+    assert result["missing"] == []
 
 
 def test_missing_hpg_rong_vi_du_thanh_phan():
