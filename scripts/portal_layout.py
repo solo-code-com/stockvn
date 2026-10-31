@@ -25,27 +25,41 @@ LAYOUT_MARKER = "<!-- pn-layout:v1 -->"
 
 # Canonical navigation. Order, labels, icons and hrefs are defined once.
 NAV = [
-    {"group": "Phân Hệ Giao Dịch"},
+    {"group": "Phân Hệ Thị Trường"},
     {"id": "index", "label": "Tổng Quan VN-Index", "href": "index.html", "icon": "monitoring"},
-    {"id": "top-opportunities", "label": "Top Cơ Hội Định Lượng", "href": "top-opportunities.html",
+    {"id": "screener", "label": "Bộ Lọc 1.522 Cổ Phiếu", "href": "screener.html", "icon": "filter_alt"},
+    {"id": "top-opportunities", "label": "Top 10 Cơ Hội Biên An Toàn", "href": "top-opportunities.html",
      "icon": "military_tech", "tone": "pn-amber"},
-    {"id": "screener", "label": "Lọc Định Lượng CANSLIM", "href": "screener.html", "icon": "filter_alt"},
-    {"id": "sectors", "label": "Chu Kỳ Ngành ICB", "href": "sectors.html", "icon": "query_stats"},
-    {"id": "filings", "label": "Kho Cáo Bạch & BCTC", "href": "filings.html",
+    {"id": "top-risks", "label": "Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ", "href": "top-risks.html",
+     "icon": "warning", "tone": "pn-rose"},
+    {"id": "filings", "label": "Kho Cáo Bạch & BCTC (16.546 file)", "href": "filings.html",
      "icon": "folder_open", "tone": "pn-cyan"},
-    {"group": "Báo Cáo Chuyên Sâu"},
-    {"id": "hpg-deepdive", "label": "Hòa Phát (HPG)", "href": "companies/HPG.html", "icon": "factory"},
-    {"id": "mbb-deepdive", "label": "MBB (Ngân Hàng)", "href": "companies/MBB.html", "icon": "account_balance"},
-    {"id": "vhm-deepdive", "label": "Vinhomes (VHM)", "href": "companies/VHM.html", "icon": "apartment"},
-    {"id": "idc-deepdive", "label": "IDICO (IDC)", "href": "companies/IDC.html", "icon": "warehouse"},
-    {"id": "bat-dong-san", "label": "Bất Động Sản (75)", "href": "bat-dong-san.html", "icon": "domain"},
-    {"id": "duoc-pham", "label": "Dược Phẩm (17)", "href": "duoc-pham.html", "icon": "medication"},
-    {"group": "Dữ Liệu"},
-    {"id": "ssot", "label": "Đối Soát Dữ Liệu SSOT", "href": "data/valuation_registry.csv",
-     "icon": "verified_user", "target": "_blank"},
+
+    {"group": "Báo Cáo 20 Nhóm Ngành"},
+    {"id": "sectors", "label": "Tổng Hợp 20 Ngành ICB", "href": "sectors.html", "icon": "query_stats"},
+    {"id": "sec-bank", "label": "Ngân Hàng", "href": "sectors/bank.html", "icon": "account_balance"},
+    {"id": "sec-real-estate", "label": "Bất Động Sản Dân Cư", "href": "sectors/real-estate.html", "icon": "apartment"},
+    {"id": "sec-industrial-park", "label": "BĐS Khu Công Nghiệp", "href": "sectors/industrial-park.html", "icon": "factory"},
+    {"id": "sec-steel", "label": "Thép & Kim Loại", "href": "sectors/steel.html", "icon": "construction"},
+    {"id": "sec-pharma", "label": "Dược Phẩm & Y Tế", "href": "sectors/pharma.html", "icon": "medication"},
+    {"id": "sec-oil-gas", "label": "Dầu Khí & Năng Lượng", "href": "sectors/oil-gas.html", "icon": "local_gas_station"},
+    {"id": "sec-technology", "label": "Công Nghệ Thông Tin", "href": "sectors/technology.html", "icon": "terminal"},
+    {"id": "sec-retail", "label": "Bán Lẻ & Tiêu Dùng", "href": "sectors/retail.html", "icon": "shopping_cart"},
+    {"id": "sec-logistics", "label": "Vận Tải & Logistics", "href": "sectors/logistics.html", "icon": "directions_boat"},
+    {"id": "sec-construction", "label": "Xây Dựng & Hạ Tầng", "href": "sectors/construction.html", "icon": "engineering"},
+    {"id": "sec-building-materials", "label": "Xi Măng & VLXD", "href": "sectors/building-materials.html", "icon": "foundation"},
+    {"id": "sec-food-beverage", "label": "Thực Phẩm & Đồ Uống", "href": "sectors/food-beverage.html", "icon": "restaurant"},
+    {"id": "sec-power-energy", "label": "Điện & NL Tái Tạo", "href": "sectors/power-energy.html", "icon": "bolt"},
+    {"id": "sec-chemicals", "label": "Hóa Chất & Phân Bón", "href": "sectors/chemicals.html", "icon": "science"},
+    {"id": "sec-agriculture", "label": "Nông Nghiệp & Thủy Sản", "href": "sectors/agriculture.html", "icon": "set_meal"},
+    {"id": "sec-textiles", "label": "Dệt May & Da Giày", "href": "sectors/textiles.html", "icon": "checkroom"},
+    {"id": "sec-furniture", "label": "Gỗ & Nội Thất", "href": "sectors/furniture.html", "icon": "chair"},
+    {"id": "sec-insurance", "label": "Bảo Hiểm", "href": "sectors/insurance.html", "icon": "shield"},
+    {"id": "sec-water-env", "label": "Nước & Môi Trường", "href": "sectors/water-env.html", "icon": "water_drop"},
+    {"id": "sec-other", "label": "Dịch Vụ & Đa Ngành Khác", "href": "sectors/other.html", "icon": "more_horiz"},
 ]
 
-DEFAULT_STATUS = [("SSOT", "READY"), ("Buffer Sync", "99.98%")]
+DEFAULT_STATUS = [("Hệ Thống", "HOẠT ĐỘNG"), ("Độ Bao Phủ", "1.522 Mã")]
 
 
 # ---------------------------------------------------------------------------
@@ -128,10 +142,18 @@ def sidebar_html(active=None, prefix="", status_rows=None):
             parts.append('<nav class="pn-nav">')
             nav_open = True
         tone = f' {item["tone"]}' if item.get("tone") else ""
-        is_active = " pn-active" if item["id"] == active else ""
+        item_slug = item["href"].split("/")[-1].replace(".html", "")
+        matches_active = (
+            active == item["id"]
+            or (active and active == item["id"].replace("sec-", ""))
+            or (active and active == item_slug)
+            or (active and active == item["href"])
+        )
+        is_active = " pn-active" if matches_active else ""
         target = f' target="{item["target"]}" rel="noopener"' if item.get("target") else ""
+        aria_current = ' aria-current="page"' if is_active else ""
         parts.append(
-            f'<a class="pn-link{tone}{is_active}" href="{prefix}{item["href"]}"{target}>'
+            f'<a class="pn-link{tone}{is_active}" href="{prefix}{item["href"]}"{target}{aria_current}>'
             f'<span class="material-symbols-outlined">{item["icon"]}</span>'
             f'<span class="pn-link-text">{item["label"]}</span></a>'
         )
@@ -224,16 +246,21 @@ def _ensure_head_assets(html, prefix):
     return html
 
 
-def inject(html, active=None, prefix="", terminal=False, status_rows=None):
+def inject(html, active=None, prefix="", terminal=False, status_rows=None, force=False):
     """Replace any page-local navigation with the canonical one.
 
-    Idempotent: a second call on already-injected HTML returns it unchanged.
+    If force=True, replaces existing navigation chrome with the canonical one.
     """
     if LAYOUT_MARKER in html:
-        return html
+        if not force:
+            return html
+        html = html.replace(LAYOUT_MARKER, "")
+        html = re.sub(r'<button class="pn-burger"[^>]*>.*?</button>', '', html, flags=re.DOTALL)
+        html = re.sub(r'<div class="pn-overlay"[^>]*></div>', '', html)
+        html = re.sub(r'<aside class="pn-sidebar"[^>]*>.*?</aside>', '', html, flags=re.DOTALL)
 
     # 1. Drop every legacy navigation implementation.
-    html = _strip_tag_block(html, "<aside", "</aside>")
+    html = re.sub(r'<aside\b[^>]*>.*?</aside>', '', html, flags=re.DOTALL)
     html = _strip_tag_block(html, '<nav class="portal-nav-bar"', "</nav>")
     html = _strip_tag_block(html, '<nav class="hidden xl:flex', "</nav>")
     html = _strip_div_by_id(html, "quick-inspector")

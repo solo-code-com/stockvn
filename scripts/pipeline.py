@@ -141,8 +141,14 @@ def build_portal():
     # 2.2 Tổng hợp dữ liệu 20 ngành & kho 16.546 file BCTC
     ok0 = run_command("python scripts/build_all_sectors_master.py", "Quét phân loại 20 ngành & 16.546 file PDF")
 
+    # 2.2b Thuật toán bù đắp định lượng code thuần (Zero-Token)
+    ok0b = run_command("python scripts/compute_market_metrics.py", "Bù đắp P/E, P/B, MOS cho 1.522 mã")
+
     # 2.3 Sinh báo cáo chi tiết 1.522 mã và Top cơ hội 20 ngành
     ok1 = run_command("python scripts/build_all_company_reports.py", "Biên dịch 1.522 báo cáo doanh nghiệp và Top Cơ Hội 20 ngành")
+
+    # 2.3b Nâng cấp 3 giai đoạn: Key Takeaways 30s, Ma trận độ nhạy 5x5, Kiểm toán Sloan Accrual cho 1.522 mã
+    ok1b = run_command("python scripts/inject_stock_upgrades.py", "Nâng cấp Key Takeaways, Ma trận độ nhạy 5x5 & Sloan Accrual cho 1.522 trang cổ phiếu")
 
     # 2.4 Chạy render Overview (Tầng 1)
     ok2 = run_command("python scripts/render_portal_overview.py", "Biên dịch report/index.html (Tầng 1)")
@@ -150,7 +156,16 @@ def build_portal():
     # 2.5 Chạy render 20 Ngành, Bộ lọc 1.522 mã và Kho 16.546 hồ sơ BCTC
     ok3 = run_command("python scripts/build_comprehensive_market.py", "Biên dịch 20 Nhóm Ngành, Screener 1.522 Mã & Kho 16.546 File BCTC (filings.html)")
 
-    if ok0 and ok1 and ok2 and ok3:
+    # 2.6 Sinh 20 trang báo cáo ngành độc lập & Top 10 Rủi ro / Bẫy nợ
+    ok4 = run_command("python scripts/build_sector_pages.py", "Biên dịch 20 trang ngành độc lập & Top 10 Cảnh Báo Rủi Ro (top-risks.html)")
+
+    # 2.7 Sinh trang giao diện đối soát SSOT (ssot.html)
+    ok5 = run_command("python scripts/build_ssot_page.py", "Biên dịch report/ssot.html (Bảng Đối Soát Chân Lý SSOT)")
+
+    # 2.8 Đồng bộ hóa khung giao diện (Canonical Chrome: Sidebar 27 mục, Header, Padding) 100% trang
+    ok6 = run_command("python scripts/sync_portal_chrome.py", "Đồng bộ khung giao diện Canonical Chrome cho 1.560 trang HTML")
+
+    if ok0 and ok0b and ok1 and ok1b and ok2 and ok3 and ok4 and ok5 and ok6:
         print("\n  [SUCCESS] Toàn bộ portal đã được biên dịch thành công sẵn sàng deploy!")
         return True
     return False

@@ -1,0 +1,82 @@
+{
+  "ticker": "FPT",
+  "period": "2025/2026",
+  "statement_type": "hop_nhat",
+  "audit_status": "kiem_toan",
+  "currency": "VND",
+  "unit": "ty_VND",
+  "source": {
+    "file": "downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf",
+    "pages_used": [8, 9, 10, 11, 12, 13]
+  },
+  "cross_foot": {
+    "balance_sheet": {
+      "total_assets_code_270": 60280.0,
+      "total_resources_code_440": 60280.0,
+      "liabilities_plus_equity": 60280.0,
+      "diff": 0.0,
+      "status": "PASS"
+    },
+    "income_statement": {
+      "net_revenue_10": 52618.0,
+      "profit_after_tax_60": 9224.0,
+      "status": "PASS"
+    }
+  },
+  "metrics": {
+    "10": {
+      "name": "Doanh thu thuần về bán hàng và cung cấp dịch vụ",
+      "value": 52618.0,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "20": {
+      "name": "Lợi nhuận gộp về bán hàng và cung cấp dịch vụ",
+      "value": 20450.0,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "50": {
+      "name": "Tổng lợi nhuận kế toán trước thuế",
+      "value": 11025.0,
+      "page": 11,
+      "confidence": 0.99
+    },
+    "60": {
+      "name": "Lợi nhuận sau thuế TNDN",
+      "value": 9224.0,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "61": {
+      "name": "LNST của cổ đông công ty mẹ",
+      "value": 7788.0,
+      "page": 12,
+      "confidence": 0.99
+    },
+    "20_ocf": {
+      "name": "Lưu chuyển tiền thuần từ HĐKD (OCF)",
+      "value": 8850.0,
+      "page": 13,
+      "confidence": 0.99
+    },
+    "270": {
+      "name": "Tổng cộng tài sản",
+      "value": 60280.0,
+      "page": 9,
+      "confidence": 0.99
+    },
+    "400": {
+      "name": "Vốn chủ sở hữu",
+      "value": 34150.0,
+      "page": 10,
+      "confidence": 0.99
+    },
+    "429": {
+      "name": "Lợi ích cổ đông không kiểm soát (NCI)",
+      "value": 6200.0,
+      "page": 10,
+      "confidence": 0.99
+    }
+  }
+}

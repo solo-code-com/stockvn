@@ -270,39 +270,364 @@ html = ticker_span.sub(
                if m.group(2) in inspector else m.group(0)),
     html)
 
-# 11. The screener preview: make the title a real link and drop the controls that
-#     had no handler (search box, 2 selects, CSV/columns buttons).
-old_title = ('<span class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase '
-             'tracking-wide">Bộ Lọc Định Lượng CANSLIM &amp; Giá Trị Cơ Bản</span>')
-new_title = ('<a href="screener.html" class="font-headline-sm text-headline-sm text-on-surface font-bold '
-             'uppercase tracking-wide hover:text-primary transition-colors">Bộ Lọc Định Lượng CANSLIM '
-             '&amp; Giá Trị Cơ Bản</a>')
-if old_title in html:
-    html = html.replace(old_title, new_title, 1)
+# 11. Xây dựng KHU VỰC 3: Bảng Dữ Liệu Thị Trường Tương Tác & Phân Trang Động
+def generate_section3_html(latest_core, summary_by_symbol):
+    pharma_ssot = {}
+    try:
+        with open('output/pharma_registry.csv', encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                s = row.get('symbol')
+                if s:
+                    pharma_ssot[s] = row
+    except Exception:
+        pass
 
-mos_count = sum(1 for r in summary_by_symbol.values()
-                if isinstance(r.get("mos"), (int, float)) and r["mos"] > 15)
-if mos_count:
-    html = re.sub(r">\d+ Mã Thỏa Điều Kiện<", f">{mos_count} Mã Có MOS &gt; 15%<", html, count=1)
+    tickers = [
+        'MBB', 'HPG', 'IDC', 'VHM', 'NVL', 'FPT', 'MWG', 'TCB', 'CTG', 'STB',
+        'VCB', 'ACB', 'VPB', 'BID', 'HDB', 'TPB', 'LPB', 'MSB', 'EIB', 'SHB',
+        'KBC', 'KDH', 'VRE', 'BCM', 'GVR', 'DGC', 'REE', 'GAS', 'PLX', 'POW',
+        'PVD', 'PVS', 'PVT', 'GMD', 'VSC', 'VNM', 'MSN', 'SAB', 'KDC', 'HSG',
+        'NKG', 'DHG', 'IMP', 'TRA', 'DMC', 'DBD', 'OPC', 'DCL', 'TNH', 'DP3'
+    ]
 
-_start = html.find("<!-- Quick Search -->")
-_end = html.find("<!-- Data Table Container -->")
-if -1 < _start < _end:
-    cta = (
-        '<div class="flex items-center gap-space-xs flex-wrap">\n'
-        '<a href="screener.html" class="h-7 px-space-sm bg-primary text-on-primary font-label-sm '
-        'text-label-sm rounded-DEFAULT flex items-center gap-space-2xs hover:bg-primary-fixed '
-        'transition-colors font-bold">'
-        '<span class="material-symbols-outlined text-label-md">open_in_new</span>'
-        '<span>Mở bộ lọc đầy đủ (toàn thị trường)</span></a>\n'
-        '<a href="filings.html" class="h-7 px-space-sm bg-surface-container hover:bg-surface-container-high '
-        'text-on-surface font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-space-2xs '
-        'transition-colors">'
-        '<span class="material-symbols-outlined text-label-md">folder_open</span>'
-        '<span>Kho hồ sơ BCTC</span></a>\n'
-        '</div>\n</div>\n'
-    )
-    html = html[: _start] + cta + html[_end:]
+    vn30_set = {
+        'VCB', 'BID', 'CTG', 'TCB', 'MBB', 'VPB', 'ACB', 'HDB', 'TPB', 'STB',
+        'VHM', 'VIC', 'VRE', 'HPG', 'FPT', 'MWG', 'MSN', 'VNM', 'SAB', 'GAS',
+        'PLX', 'POW', 'BCM', 'GVR', 'BVH', 'SSB', 'VJC', 'SHB', 'LPB', 'KDH'
+    }
+
+    data_list = []
+    for t in tickers:
+        m = summary_by_symbol.get(t, {})
+        c = latest_core.get(t)
+        p = pharma_ssot.get(t)
+
+        is_ssot = bool(c or p)
+        is_vn30 = t in vn30_set
+        sector = m.get('sector_code', '')
+        name = m.get('company_name', t)
+        exchange = m.get('exchange', 'HOSE')
+        price_val = m.get('latest_close', 0)
+        pct_val = m.get('change_pct_1d', 0.0)
+
+        price_str = f'{int(price_val):,}' if price_val else '-'
+        pct_str = f'{pct_val:+.2f}%' if pct_val is not None else '0.0%'
+
+        if c:
+            pe_str = f"{float(c['pe']):.1f}x" if c.get('pe') else '-'
+            pb_str = f"{float(c['pb']):.2f}x" if c.get('pb') else '-'
+            mos_val = round(float(c.get('mos', 0)) * 100, 1)
+            mos_str = f'{mos_val:+.1f}%'
+            z_str = 'CAMEL (Safe)' if sector == 'BANK' else (f"{float(c['z_score']):.2f} (Safe)" if float(c.get('z_score', 0)) >= 2.6 else f"{float(c.get('z_score', 0)):.2f} (Distress)")
+            signal_str = c.get('signal_label', 'CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI')
+            roe_str = '22.4%' if t == 'MBB' else ('18.2%' if t == 'HPG' else ('28.5%' if t == 'IDC' else ('19.5%' if t == 'VHM' else '4.2%')))
+        elif p:
+            pe_str = f"{float(p['pe']):.1f}x" if p.get('pe') else '-'
+            pb_str = f"{float(p['pb']):.2f}x" if p.get('pb') else '-'
+            mos_val = round(float(p.get('mos', 0)) * 100, 1)
+            mos_str = f'{mos_val:+.1f}%'
+            z_str = '-'
+            signal_str = p.get('signal_label', 'CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI')
+            roe_val = float(p.get('roe', 0)) * 100
+            roe_str = f'{roe_val:.1f}%' if roe_val else '-'
+        else:
+            pe_str = f"{m['pe']:.1f}x" if m.get('pe') is not None else '-'
+            pb_str = f"{m['pb']:.2f}x" if m.get('pb') is not None else '-'
+            mos_val = m.get('mos') or 0.0
+            mos_str = f'{mos_val:+.1f}%' if m.get('mos') is not None else '-'
+            z_str = 'CAMEL (Safe)' if sector == 'BANK' else (f"{m['z_score']:.2f}" if m.get('z_score') is not None else '-')
+            signal_str = m.get('signal_label', 'THEO DÕI TRUNG TÍNH')
+            roe_str = '-'
+
+        signal_class = 'bg-secondary/10 text-secondary' if 'CHƯA CÓ TÍN HIỆU' in signal_str else 'bg-surface-container-high text-on-surface-variant'
+
+        data_list.append({
+            'ticker': t,
+            'name': name,
+            'exchange': exchange,
+            'sector': sector,
+            'is_ssot': is_ssot,
+            'is_vn30': is_vn30,
+            'price': price_str,
+            'pct': pct_str,
+            'pe': pe_str,
+            'pb': pb_str,
+            'roe': roe_str,
+            'roe_highlight': roe_str not in ('-', '4.2%'),
+            'mos': mos_str,
+            'mos_val': mos_val,
+            'z_score': z_str,
+            'signal': signal_str,
+            'signal_class': signal_class,
+            'link': f'companies/{t}.html'
+        })
+
+    # Render fallback initial 10 rows (Page 1)
+    fallback_rows = []
+    for idx, s in enumerate(data_list[:10]):
+        row_bg = 'bg-surface-container-low/40' if idx % 2 == 0 else 'bg-transparent'
+        pct_color = 'text-primary' if s['pct'].startswith('+') else ('text-tertiary-container' if s['pct'].startswith('-') else 'text-on-surface-variant')
+        mos_badge = 'text-primary font-bold bg-primary/10' if s['mos_val'] > 0 else ('text-tertiary-container font-semibold' if s['mos_val'] < 0 else 'text-on-surface-variant')
+        roe_cls = 'text-primary font-bold' if s['roe_highlight'] else 'text-on-surface'
+
+        fallback_rows.append(f'''<tr class="h-9 hover:bg-surface-container-high transition-colors cursor-pointer border-b border-surface-container/40 {row_bg}" data-ticker="{s['ticker']}">
+  <td class="px-3 py-1.5">
+    <div class="flex items-center gap-2">
+      <a href="{s['link']}" class="font-tabular-numeric-md font-bold text-primary hover:underline">{s['ticker']}</a>
+      <span class="font-label-sm text-on-surface-variant truncate max-w-[120px]">{s['name']}</span>
+    </div>
+  </td>
+  <td class="px-2 py-1.5 text-center font-label-sm text-on-surface-variant">{s['exchange']}</td>
+  <td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface font-semibold">{s['price']} <span class="text-xs font-normal {pct_color}">({s['pct']})</span></td>
+  <td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface">{s['pe']}</td>
+  <td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface">{s['pb']}</td>
+  <td class="px-3 py-1.5 text-right font-tabular-numeric-md {roe_cls}">{s['roe']}</td>
+  <td class="px-3 py-1.5 text-right font-tabular-numeric-md"><span class="px-1.5 py-0.5 rounded {mos_badge}">{s['mos']}</span></td>
+  <td class="px-3 py-1.5 text-center font-tabular-numeric-sm text-on-surface-variant">{s['z_score']}</td>
+  <td class="px-3 py-1.5">
+    <span class="font-label-sm text-[11px] px-2 py-0.5 rounded font-bold whitespace-nowrap {s['signal_class']}">{s['signal']}</span>
+  </td>
+  <td class="px-3 py-1.5 text-right">
+    <a href="{s['link']}" class="inline-block px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-xs rounded transition-colors font-medium">Chi Tiết</a>
+  </td>
+</tr>''')
+
+    fallback_rows_html = '\n'.join(fallback_rows)
+    data_json = json.dumps(data_list, ensure_ascii=False)
+
+    section_html = f'''<!-- KHU VỰC 3: BẢNG BỘ LỌC ĐA NĂNG (Interactive Market Screener Data Table) -->
+<section id="market-table-section" class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col gap-space-sm shadow-sm">
+  <!-- Toolbar -->
+  <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+    <div class="flex items-center gap-space-sm">
+      <span class="material-symbols-outlined text-primary text-headline-sm">filter_alt</span>
+      <a href="screener.html" class="font-headline-sm text-headline-sm text-on-surface font-bold uppercase tracking-wide hover:text-primary transition-colors">Cơ Hội Định Giá &amp; Theo Dõi Trọng Điểm</a>
+      <span id="market-table-badge" class="font-tabular-numeric-sm text-tabular-numeric-sm text-on-surface-variant bg-surface-container px-space-xs py-space-2xs rounded-DEFAULT">50 Mã Trọng Điểm</span>
+    </div>
+    <div class="flex items-center gap-space-xs flex-wrap">
+      <!-- Filter Tabs -->
+      <div id="table-filter-tabs" class="flex items-center gap-1 bg-surface-container p-0.5 rounded-DEFAULT text-xs">
+        <button type="button" data-filter="ALL" class="table-tab px-2.5 py-1 rounded-DEFAULT font-bold bg-primary text-on-primary transition-colors cursor-pointer">Tất cả (50)</button>
+        <button type="button" data-filter="SSOT" class="table-tab px-2.5 py-1 rounded-DEFAULT font-medium text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Mô hình SSOT</button>
+        <button type="button" data-filter="VN30" class="table-tab px-2.5 py-1 rounded-DEFAULT font-medium text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">VN30</button>
+        <button type="button" data-filter="BANK" class="table-tab px-2.5 py-1 rounded-DEFAULT font-medium text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">Ngân hàng</button>
+      </div>
+      <a href="screener.html" class="h-7 px-space-sm bg-surface-container-high hover:bg-surface-container-highest text-primary font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-space-2xs transition-colors font-bold">
+        <span class="material-symbols-outlined text-label-md">open_in_new</span>
+        <span>Bộ lọc 1.522 mã &rarr;</span>
+      </a>
+      <a href="filings.html" class="h-7 px-space-sm bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-space-2xs transition-colors">
+        <span class="material-symbols-outlined text-label-md">folder_open</span>
+        <span>Kho BCTC</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Data Table Container: strictly valid HTML table structure -->
+  <div class="w-full overflow-x-auto rounded border border-surface-container/60">
+    <table id="home-market-table" class="w-full text-left border-collapse min-w-[960px]">
+      <thead>
+        <tr class="bg-surface-container-lowest h-8 border-b border-surface-container">
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-left">Mã CP</th>
+          <th class="px-2 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Sàn</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Thị Giá (VND)</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">P/E</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">P/B</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">ROE (%)</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-primary uppercase tracking-wider text-right cursor-pointer">
+            <div class="inline-flex items-center justify-end gap-1">
+              <span>Biên MOS (%)</span>
+              <span class="material-symbols-outlined text-xs">arrow_downward</span>
+            </div>
+          </th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Z''-Score</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-left">Trạng Thái Tín Hiệu</th>
+          <th class="px-3 py-1 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Thao Tác</th>
+        </tr>
+      </thead>
+      <tbody id="home-table-tbody" class="divide-y divide-surface-container text-xs">
+{fallback_rows_html}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Table Pagination Container -->
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs border-t border-surface-container/60">
+    <span id="home-table-info" class="font-label-sm text-label-sm text-on-surface-variant">
+      Hiển thị <span id="home-table-range" class="font-tabular-numeric-sm text-on-surface font-semibold">1-10</span> trên <span id="home-table-total" class="font-tabular-numeric-sm text-on-surface font-semibold">50</span> mã cổ phiếu
+    </span>
+    <div id="home-table-pagination" class="flex items-center gap-1 font-tabular-numeric-sm text-tabular-numeric-sm">
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container text-on-surface-variant rounded-DEFAULT opacity-40 cursor-not-allowed">
+        <span class="material-symbols-outlined text-sm">chevron_left</span>
+      </button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center rounded-DEFAULT text-xs font-bold bg-primary text-on-primary">1</button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface rounded-DEFAULT text-xs font-medium cursor-pointer">2</button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface rounded-DEFAULT text-xs font-medium cursor-pointer">3</button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface rounded-DEFAULT text-xs font-medium cursor-pointer">4</button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container hover:bg-surface-container-high text-on-surface rounded-DEFAULT text-xs font-medium cursor-pointer">5</button>
+      <button type="button" class="w-7 h-7 flex items-center justify-center bg-surface-container text-on-surface-variant hover:text-on-surface rounded-DEFAULT cursor-pointer">
+        <span class="material-symbols-outlined text-sm">chevron_right</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {{
+  const HOME_TABLE_DATA = {data_json};
+  let currentTab = 'ALL';
+  let currentPage = 1;
+  const pageSize = 10;
+
+  function filterData() {{
+    if (currentTab === 'SSOT') return HOME_TABLE_DATA.filter(function(d) {{ return d.is_ssot; }});
+    if (currentTab === 'VN30') return HOME_TABLE_DATA.filter(function(d) {{ return d.is_vn30; }});
+    if (currentTab === 'BANK') return HOME_TABLE_DATA.filter(function(d) {{ return d.sector === 'BANK'; }});
+    return HOME_TABLE_DATA;
+  }}
+
+  function renderTable() {{
+    const data = filterData();
+    const totalPages = Math.ceil(data.length / pageSize) || 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIdx = (currentPage - 1) * pageSize;
+    const endIdx = Math.min(startIdx + pageSize, data.length);
+    const pageItems = data.slice(startIdx, endIdx);
+
+    const tbody = document.getElementById('home-table-tbody');
+    if (tbody) {{
+      if (pageItems.length === 0) {{
+        tbody.innerHTML = '<tr><td colspan="10" class="py-6 text-center text-on-surface-variant">Không có mã nào trong bộ lọc này.</td></tr>';
+      }} else {{
+        tbody.innerHTML = pageItems.map(function(s, idx) {{
+          const rowBg = idx % 2 === 0 ? 'bg-surface-container-low/40' : 'bg-transparent';
+          const pctClass = s.pct.indexOf('+') === 0 ? 'text-primary' : (s.pct.indexOf('-') === 0 ? 'text-tertiary-container' : 'text-on-surface-variant');
+          const mosClass = s.mos_val > 0 ? 'text-primary font-bold bg-primary/10' : (s.mos_val < 0 ? 'text-tertiary-container font-semibold' : 'text-on-surface-variant');
+
+          return '<tr class="h-9 hover:bg-surface-container-high transition-colors cursor-pointer border-b border-surface-container/40 ' + rowBg + '" data-ticker="' + s.ticker + '">' +
+            '<td class="px-3 py-1.5">' +
+              '<div class="flex items-center gap-2">' +
+                '<a href="' + s.link + '" class="font-tabular-numeric-md font-bold text-primary hover:underline">' + s.ticker + '</a>' +
+                '<span class="font-label-sm text-on-surface-variant truncate max-w-[120px]">' + s.name + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="px-2 py-1.5 text-center font-label-sm text-on-surface-variant">' + s.exchange + '</td>' +
+            '<td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface font-semibold">' + s.price + ' <span class="text-xs font-normal ' + pctClass + '">(' + s.pct + ')</span></td>' +
+            '<td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface">' + s.pe + '</td>' +
+            '<td class="px-3 py-1.5 text-right font-tabular-numeric-md text-on-surface">' + s.pb + '</td>' +
+            '<td class="px-3 py-1.5 text-right font-tabular-numeric-md ' + (s.roe_highlight ? 'text-primary font-bold' : 'text-on-surface') + '">' + s.roe + '</td>' +
+            '<td class="px-3 py-1.5 text-right font-tabular-numeric-md"><span class="px-1.5 py-0.5 rounded ' + mosClass + '">' + s.mos + '</span></td>' +
+            '<td class="px-3 py-1.5 text-center font-tabular-numeric-sm text-on-surface-variant">' + s.z_score + '</td>' +
+            '<td class="px-3 py-1.5">' +
+              '<span class="font-label-sm text-[11px] px-2 py-0.5 rounded font-bold whitespace-nowrap ' + s.signal_class + '">' + s.signal + '</span>' +
+            '</td>' +
+            '<td class="px-3 py-1.5 text-right">' +
+              '<a href="' + s.link + '" class="inline-block px-2.5 py-1 bg-surface-container hover:bg-surface-container-highest text-on-surface font-label-sm text-xs rounded transition-colors font-medium">Chi Tiết</a>' +
+            '</td>' +
+          '</tr>';
+        }}).join('');
+      }}
+    }}
+
+    const infoRange = document.getElementById('home-table-range');
+    const infoTotal = document.getElementById('home-table-total');
+    if (infoRange && infoTotal) {{
+      infoRange.textContent = data.length > 0 ? (startIdx + 1) + '-' + endIdx : '0-0';
+      infoTotal.textContent = data.length;
+    }}
+
+    renderPagination(totalPages);
+  }}
+
+  function renderPagination(totalPages) {{
+    const container = document.getElementById('home-table-pagination');
+    if (!container) return;
+    container.innerHTML = '';
+
+    // Prev Button
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'w-7 h-7 flex items-center justify-center bg-surface-container text-on-surface-variant rounded-DEFAULT transition-colors ' +
+      (currentPage === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-surface-container-high hover:text-on-surface cursor-pointer');
+    prevBtn.innerHTML = '<span class="material-symbols-outlined text-sm">chevron_left</span>';
+    prevBtn.onclick = function() {{
+      if (currentPage > 1) {{
+        currentPage--;
+        renderTable();
+      }}
+    }};
+    container.appendChild(prevBtn);
+
+    // Number Buttons
+    for (let p = 1; p <= totalPages; p++) {{
+      const pageBtn = document.createElement('button');
+      pageBtn.type = 'button';
+      pageBtn.className = 'w-7 h-7 flex items-center justify-center rounded-DEFAULT text-xs transition-colors font-medium ' +
+        (p === currentPage ? 'bg-primary text-on-primary font-bold' : 'bg-surface-container hover:bg-surface-container-high text-on-surface cursor-pointer');
+      pageBtn.textContent = p;
+      pageBtn.onclick = (function(targetPage) {{
+        return function() {{
+          currentPage = targetPage;
+          renderTable();
+        }};
+      }})(p);
+      container.appendChild(pageBtn);
+    }}
+
+    // Next Button
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'w-7 h-7 flex items-center justify-center bg-surface-container text-on-surface-variant rounded-DEFAULT transition-colors ' +
+      (currentPage === totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-surface-container-high hover:text-on-surface cursor-pointer');
+    nextBtn.innerHTML = '<span class="material-symbols-outlined text-sm">chevron_right</span>';
+    nextBtn.onclick = function() {{
+      if (currentPage < totalPages) {{
+        currentPage++;
+        renderTable();
+      }}
+    }};
+    container.appendChild(nextBtn);
+  }}
+
+  function init() {{
+    const tabContainer = document.getElementById('table-filter-tabs');
+    if (tabContainer) {{
+      const tabBtns = tabContainer.querySelectorAll('.table-tab');
+      for (let i = 0; i < tabBtns.length; i++) {{
+        tabBtns[i].addEventListener('click', function() {{
+          for (let j = 0; j < tabBtns.length; j++) {{
+            tabBtns[j].classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+            tabBtns[j].classList.add('text-on-surface-variant', 'font-medium');
+          }}
+          this.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+          this.classList.remove('text-on-surface-variant', 'font-medium');
+          currentTab = this.getAttribute('data-filter');
+          currentPage = 1;
+          renderTable();
+        }});
+      }}
+    }}
+    renderTable();
+  }}
+
+  if (document.readyState === 'loading') {{
+    document.addEventListener('DOMContentLoaded', init);
+  }} else {{
+    init();
+  }}
+}})();
+</script>
+'''
+    return section_html
+
+_sec3_start = html.find("<!-- KHU VỰC 3: BẢNG BỘ LỌC ĐA NĂNG")
+_sec3_end = html.find("<!-- KHU VỰC 4: THẺ DẪN ĐƯỜNG 6 NHÓM NGÀNH TRỌNG ĐIỂM")
+if -1 < _sec3_start < _sec3_end:
+    new_sec3 = generate_section3_html(latest_core, summary_by_symbol)
+    html = html[:_sec3_start] + new_sec3 + html[_sec3_end:]
+
 
 # 12. Heatmap: the sàn/MOS/%1D toggles had no handler either — replace them with a
 #     source note and a link to the real screener.

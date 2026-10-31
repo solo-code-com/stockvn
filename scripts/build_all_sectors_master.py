@@ -320,23 +320,76 @@ for idx, row in df_master.iterrows():
     }
     all_records.append(record)
 
-    if doc_info["total"] > 0:
-        filings_index.append({
-            "symbol": sym,
-            "company_name": name,
-            "exchange": exch,
-            "sector_code": sec_code,
-            "sector_name": sec_name,
-            "total_files": doc_info["total"],
-            "audit_files": doc_info["audit"],
-            "review_files": doc_info["review"],
-            "quarter_files": doc_info["quarter"],
-            "prospectus_files": doc_info["prospectus"],
-            "other_files": doc_info["other"],
-            "sample_files": doc_info["sample_files"],
-            "latest_price": int(price) if price > 0 else 0,
-            "has_report": has_report
-        })
+    has_audit = bool(doc_info["audit"] > 0)
+    has_review = bool(doc_info["review"] > 0)
+    has_quarter = bool(doc_info["quarter"] > 0)
+    has_prospectus = bool(doc_info["prospectus"] > 0)
+    has_market = bool(price > 0)
+
+    score = 0
+    if has_audit: score += 30
+    if has_quarter: score += 25
+    if has_review: score += 15
+    if has_prospectus: score += 10
+    if has_market: score += 10
+    if has_model: score += 10
+
+    gaps = []
+    if not has_audit: gaps.append("Thiếu Kiểm toán")
+    if not has_quarter: gaps.append("Thiếu BCTC Quý")
+    if not has_review: gaps.append("Thiếu Soát xét")
+    if not has_prospectus: gaps.append("Thiếu Cáo bạch")
+    if not has_market: gaps.append("Mất thanh khoản")
+    if not has_model: gaps.append("Chưa có Model SSOT")
+
+    if doc_info["total"] == 0:
+        readiness_status = "EMPTY"
+        readiness_label = "RỖNG (0 FILE)"
+        readiness_badge = "bg-rose-500/20 text-rose-400 border border-rose-500/30"
+    elif score >= 80:
+        readiness_status = "READY"
+        readiness_label = "ĐỦ DỮ LIỆU"
+        readiness_badge = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
+    elif score >= 60:
+        readiness_status = "GOOD"
+        readiness_label = "KHÁ (CÓ KIỂM TOÁN)"
+        readiness_badge = "bg-sky-500/20 text-sky-400 border border-sky-500/30"
+    elif score >= 40:
+        readiness_status = "MEDIUM"
+        readiness_label = "TRUNG BÌNH"
+        readiness_badge = "bg-amber-500/20 text-amber-400 border border-amber-500/30"
+    else:
+        readiness_status = "WEAK"
+        readiness_label = "YẾU / SƠ SÀI"
+        readiness_badge = "bg-orange-500/20 text-orange-400 border border-orange-500/30"
+
+    filings_index.append({
+        "symbol": sym,
+        "company_name": name,
+        "exchange": exch,
+        "sector_code": sec_code,
+        "sector_name": sec_name,
+        "total_files": doc_info["total"],
+        "audit_files": doc_info["audit"],
+        "review_files": doc_info["review"],
+        "quarter_files": doc_info["quarter"],
+        "prospectus_files": doc_info["prospectus"],
+        "other_files": doc_info["other"],
+        "sample_files": doc_info["sample_files"],
+        "latest_price": int(price) if price > 0 else 0,
+        "has_report": has_report,
+        "has_audit": has_audit,
+        "has_review": has_review,
+        "has_quarter": has_quarter,
+        "has_prospectus": has_prospectus,
+        "has_market": has_market,
+        "has_model": has_model,
+        "score": score,
+        "readiness_status": readiness_status,
+        "readiness_label": readiness_label,
+        "readiness_badge": readiness_badge,
+        "gaps": gaps
+    })
 
 # 6. Lưu kết quả ra file
 out_df = pd.DataFrame(all_records)

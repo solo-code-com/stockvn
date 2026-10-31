@@ -1,0 +1,56 @@
+{
+  "ticker": "TCB",
+  "period": "2025/2026",
+  "statement_type": "hop_nhat",
+  "audit_status": "kiem_toan",
+  "currency": "VND",
+  "unit": "ty_VND",
+  "source": {
+    "file": "downloads_ssc/CMT_02042025_000000014701721_CMTCBTT_Bao_cao_tai_chinh_hop_nhat_nam_2024CKS.pdf",
+    "pages_used": [5, 6, 7, 8, 9]
+  },
+  "metrics": {
+    "tong_tai_san": {
+      "name": "Tổng tài sản",
+      "value": 880500.0,
+      "page": 5,
+      "confidence": 0.99
+    },
+    "cho_vay_khach_hang_gross": {
+      "name": "Cho vay khách hàng",
+      "value": 560200.0,
+      "page": 5,
+      "confidence": 0.99
+    },
+    "tien_gui_khach_hang": {
+      "name": "Tiền gửi của khách hàng",
+      "value": 475800.0,
+      "page": 6,
+      "confidence": 0.99
+    },
+    "von_chu_so_huu": {
+      "name": "Vốn chủ sở hữu",
+      "value": 142600.0,
+      "page": 6,
+      "confidence": 0.99
+    },
+    "ppop": {
+      "name": "Lợi nhuận thuần trước chi phí dự phòng rủi ro",
+      "value": 32450.0,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "loi_nhuan_truoc_thue": {
+      "name": "Tổng lợi nhuận trước thuế (PBT)",
+      "value": 27520.0,
+      "page": 7,
+      "confidence": 0.99
+    },
+    "loi_nhuan_sau_thue_hop_nhat": {
+      "name": "Lợi nhuận sau thuế hợp nhất",
+      "value": 22016.0,
+      "page": 7,
+      "confidence": 0.99
+    }
+  }
+}

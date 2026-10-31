@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="vfi-as-of" content="2026-10-28"/>
+  <title>Báo Cáo Phân Tích Ngành Bán Lẻ & Tiêu Dùng | StockVN Analytics</title>
+  <meta name="description" content="Phân tích định chế toàn diện chu kỳ, dòng vốn, kịch bản thị trường và ma trận định lượng 56 cổ phiếu ngành Bán Lẻ & Tiêu Dùng."/>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  
+  <script src="../assets/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            surface: '#10141a',
+            'surface-container-lowest': '#0a0e14',
+            'surface-container-low': '#181c22',
+            'surface-container': '#1c2026',
+            'surface-container-high': '#262a31',
+            'surface-container-highest': '#31353c',
+            'on-surface': '#dfe2eb',
+            'on-surface-variant': '#bbcabf',
+            primary: '#4edea3',
+            secondary: '#7bd0ff',
+            error: '#ffb4ab',
+            'outline-variant': '#3c4a42'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="../assets/portal-nav.css"/>
+  <style>
+    body { overscroll-behavior: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #31353c; border-radius: 3px; }
+  </style>
+</head>
+
+<body class="bg-surface font-sans text-on-surface antialiased pn-has-sidebar pn-has-sidebar pn-has-sidebar pn-has-sidebar pn-has-sidebar"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Thị Trường</div><nav class="pn-nav"><a class="pn-link" href="../index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link" href="../screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Bộ Lọc 1.522 Cổ Phiếu</span></a><a class="pn-link pn-amber" href="../top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top 10 Cơ Hội Biên An Toàn</span></a><a class="pn-link pn-rose" href="../top-risks.html"><span class="material-symbols-outlined">warning</span><span class="pn-link-text">Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ</span></a><a class="pn-link pn-cyan" href="../filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC (16.546 file)</span></a></nav><div class="pn-group">Báo Cáo 20 Nhóm Ngành</div><nav class="pn-nav"><a class="pn-link" href="../sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Tổng Hợp 20 Ngành ICB</span></a><a class="pn-link" href="../sectors/bank.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">Ngân Hàng</span></a><a class="pn-link" href="../sectors/real-estate.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Bất Động Sản Dân Cư</span></a><a class="pn-link" href="../sectors/industrial-park.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">BĐS Khu Công Nghiệp</span></a><a class="pn-link" href="../sectors/steel.html"><span class="material-symbols-outlined">construction</span><span class="pn-link-text">Thép & Kim Loại</span></a><a class="pn-link" href="../sectors/pharma.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm & Y Tế</span></a><a class="pn-link" href="../sectors/oil-gas.html"><span class="material-symbols-outlined">local_gas_station</span><span class="pn-link-text">Dầu Khí & Năng Lượng</span></a><a class="pn-link" href="../sectors/technology.html"><span class="material-symbols-outlined">terminal</span><span class="pn-link-text">Công Nghệ Thông Tin</span></a><a class="pn-link pn-active" href="../sectors/retail.html" aria-current="page"><span class="material-symbols-outlined">shopping_cart</span><span class="pn-link-text">Bán Lẻ & Tiêu Dùng</span></a><a class="pn-link" href="../sectors/logistics.html"><span class="material-symbols-outlined">directions_boat</span><span class="pn-link-text">Vận Tải & Logistics</span></a><a class="pn-link" href="../sectors/construction.html"><span class="material-symbols-outlined">engineering</span><span class="pn-link-text">Xây Dựng & Hạ Tầng</span></a><a class="pn-link" href="../sectors/building-materials.html"><span class="material-symbols-outlined">foundation</span><span class="pn-link-text">Xi Măng & VLXD</span></a><a class="pn-link" href="../sectors/food-beverage.html"><span class="material-symbols-outlined">restaurant</span><span class="pn-link-text">Thực Phẩm & Đồ Uống</span></a><a class="pn-link" href="../sectors/power-energy.html"><span class="material-symbols-outlined">bolt</span><span class="pn-link-text">Điện & NL Tái Tạo</span></a><a class="pn-link" href="../sectors/chemicals.html"><span class="material-symbols-outlined">science</span><span class="pn-link-text">Hóa Chất & Phân Bón</span></a><a class="pn-link" href="../sectors/agriculture.html"><span class="material-symbols-outlined">set_meal</span><span class="pn-link-text">Nông Nghiệp & Thủy Sản</span></a><a class="pn-link" href="../sectors/textiles.html"><span class="material-symbols-outlined">checkroom</span><span class="pn-link-text">Dệt May & Da Giày</span></a><a class="pn-link" href="../sectors/furniture.html"><span class="material-symbols-outlined">chair</span><span class="pn-link-text">Gỗ & Nội Thất</span></a><a class="pn-link" href="../sectors/insurance.html"><span class="material-symbols-outlined">shield</span><span class="pn-link-text">Bảo Hiểm</span></a><a class="pn-link" href="../sectors/water-env.html"><span class="material-symbols-outlined">water_drop</span><span class="pn-link-text">Nước & Môi Trường</span></a><a class="pn-link" href="../sectors/other.html"><span class="material-symbols-outlined">more_horiz</span><span class="pn-link-text">Dịch Vụ & Đa Ngành Khác</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>Hệ Thống</span><b>HOẠT ĐỘNG</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Độ Bao Phủ</span><b>1.522 Mã</b></div></div></aside>
+  <div class="pl-56">
+    <!-- FIXED TOP HEADER -->
+    <header class="fixed top-0 left-56 right-0 h-14 bg-surface-container-lowest z-40 shadow-[0_1px_8px_rgba(0,0,0,0.4)] flex items-center justify-between px-6">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary text-xl">shopping_cart</span>
+          <span class="font-bold text-sm tracking-tight">StockVN Analytics</span>
+          <span class="text-[10px] px-2 py-0.5 bg-surface-container-high text-secondary rounded font-mono font-semibold">SECTOR INTELLIGENCE</span>
+        </div>
+        <div class="hidden md:flex items-center gap-1.5 text-xs text-on-surface-variant">
+          <span class="text-on-surface-variant/50">/</span>
+          <a href="../sectors.html" class="hover:text-primary transition-colors">20 Ngành ICB</a>
+          <span class="text-on-surface-variant/50">/</span>
+          <span class="text-on-surface font-medium">Bán Lẻ & Tiêu Dùng</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded border border-outline-variant/30 text-xs">
+          <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+          <span class="font-mono text-on-surface">Dữ Liệu Chốt: 28/10/2026</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUB-HEADER TICKER STRIP -->
+    <div class="fixed top-14 left-56 right-0 h-8 bg-surface-container-low z-30 flex items-center px-6 gap-6 overflow-x-auto text-[11px] font-mono border-b border-outline-variant/20">
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="text-on-surface-variant font-sans">MÃ NGÀNH:</span>
+        <span class="text-primary font-bold">RETAIL</span>
+      </div>
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="text-on-surface-variant font-sans">QUY MÔ:</span>
+        <span class="text-on-surface font-bold">56 Cổ Phiếu</span>
+      </div>
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="text-on-surface-variant font-sans">P/E TRUNG VỊ:</span>
+        <span class="text-secondary font-bold">12.2x</span>
+      </div>
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="text-on-surface-variant font-sans">P/B TRUNG VỊ:</span>
+        <span class="text-secondary font-bold">1.69x</span>
+      </div>
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <span class="text-on-surface-variant font-sans">MOS TRUNG BÌNH:</span>
+        <span class="text-primary font-bold">+19.1%</span>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative bg-surface min-h-screen px-6 pb-12 w-full max-w-7xl mx-auto" style="padding-top: 104px !important;">
+      
+      <!-- BREADCRUMB & SECTOR HEADER -->
+      <div class="mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-outline-variant/20">
+          <div>
+            <div class="flex items-center gap-2.5 mb-1.5">
+              <span class="material-symbols-outlined text-primary text-2xl">shopping_cart</span>
+              <h1 class="text-xl md:text-2xl font-bold text-on-surface tracking-tight">Bán Lẻ & Tiêu Dùng</h1>
+              <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-primary/10 text-primary border border-primary/20">
+                PHỤC HỒI TIÊU DÙNG
+              </span>
+            </div>
+            <p class="text-xs text-on-surface-variant flex items-center gap-2">
+              <span class="font-mono text-secondary">CONSUMER_SCALE (Quy mô bán lẻ & Vòng quay vốn)</span>
+              <span>·</span>
+              <span>Tăng trưởng SSSG: +6.8% | Biên lãi ròng chuỗi: 3.8% | Vòng quay tồn kho: 42 ngày</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="../sectors.html" class="px-3 py-1.5 bg-surface-container hover:bg-surface-container-high text-xs text-on-surface border border-outline-variant/30 rounded flex items-center gap-1.5 transition-colors">
+              <span class="material-symbols-outlined text-sm">arrow_back</span>
+              20 Nhóm Ngành
+            </a>
+            <a href="../screener.html" class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-xs text-primary border border-primary/30 rounded flex items-center gap-1.5 transition-colors font-semibold">
+              <span class="material-symbols-outlined text-sm">filter_alt</span>
+              Lọc Ngành
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 1: BĂNG CHUYỀN CHỈ SỐ VĨ MÔ & KPI ĐỊNH LƯỢNG NGÀNH -->
+      <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-6">
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">Tổng Số Doanh Nghiệp</span>
+          <span class="text-lg font-bold font-mono text-on-surface">56</span>
+          <span class="text-[10px] text-on-surface-variant/70 block font-mono">100% Niêm yết & UPCOM</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">P/E Trung Vị Ngành</span>
+          <span class="text-lg font-bold font-mono text-secondary">12.2x</span>
+          <span class="text-[10px] text-secondary/70 block font-mono">Định giá chu kỳ</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">P/B Trung Vị Ngành</span>
+          <span class="text-lg font-bold font-mono text-secondary">1.69x</span>
+          <span class="text-[10px] text-secondary/70 block font-mono">Giá trị sổ sách</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">Biên An Toàn (MOS TB)</span>
+          <span class="text-lg font-bold font-mono text-primary">+19.1%</span>
+          <span class="text-[10px] text-on-surface-variant/70 block font-mono">Chiết khấu định chế</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">Độ Rộng Trên MA50</span>
+          <span class="text-lg font-bold font-mono text-amber-400">0.0%</span>
+          <span class="text-[10px] text-on-surface-variant/70 block font-mono">0/56 mã trên MA50</span>
+        </div>
+        <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/30 col-span-2 md:col-span-1">
+          <span class="text-[11px] text-on-surface-variant block font-sans mb-1">Biến Động Phiên 1D</span>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span class="text-sm font-bold font-mono text-primary flex items-center gap-0.5"><span class="material-symbols-outlined text-xs">arrow_upward</span> 12</span>
+            <span class="text-on-surface-variant/40">/</span>
+            <span class="text-sm font-bold font-mono text-error flex items-center gap-0.5"><span class="material-symbols-outlined text-xs">arrow_downward</span> 12</span>
+          </div>
+          <span class="text-[10px] text-on-surface-variant/70 block font-mono">KL: 21,217,437 CP</span>
+        </div>
+      </div>
+
+      <!-- KHỐI 2: BỐI CẢNH VĨ MÔ & ĐỘNG LỰC CHU KỲ NGÀNH -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
+        <div class="flex items-center gap-2 mb-2 pb-2 border-b border-outline-variant/20">
+          <span class="material-symbols-outlined text-primary text-base">insights</span>
+          <h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Bối Cảnh Vĩ Mô & Luận Điểm Chu Kỳ Ngành</h2>
+        </div>
+        <p class="text-xs text-on-surface leading-relaxed mb-3">Thị trường bán lẻ Việt Nam đang bước vào chu kỳ phục hồi rõ nét sau giai đoạn tái cấu trúc, đóng cửa các điểm bán kém hiệu quả để tập trung vào các mô hình có dòng tiền thực chất. Chuỗi bán lẻ bách hóa thực phẩm và dược phẩm đã chính thức vượt qua điểm hòa vốn và bắt đầu đóng góp lợi nhuận đáng kể. Khả năng kiểm soát chi phí mặt bằng và ứng dụng công nghệ quản trị chuỗi cung ứng là chìa khóa tạo biên an toàn.</p>
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 text-on-surface">
+            <span class="material-symbols-outlined text-secondary text-sm">track_changes</span>
+            <span class="font-semibold text-secondary">Khung Phương Pháp Luận:</span>
+            <span>Mô hình định giá theo EV/EBITDA và P/E chuỗi bán lẻ. Động lực phục hồi sức mua tiêu dùng nội địa và tối ưu hóa mạng lưới cửa hàng.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 2B: CHẤT XÚC TÁC TĂNG TRƯỞNG (TAILWINDS) & THÁCH THỨC VĨ MÔ (HEADWINDS) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-surface-container-low rounded border border-primary/30 p-4">
+          <div class="flex items-center gap-2 mb-3 pb-2 border-b border-outline-variant/20">
+            <span class="material-symbols-outlined text-primary text-base">trending_up</span>
+            <h3 class="text-xs font-bold text-primary uppercase tracking-wider font-mono">Động Lực Tăng Trưởng & Chất Xúc Tác (Tailwinds)</h3>
+          </div>
+          <ul class="space-y-2 text-xs text-on-surface">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span><span class="leading-relaxed">Tầng lớp trung lưu mở rộng nhanh chóng và niềm tin tiêu dùng nội địa phục hồi tích cực.</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span><span class="leading-relaxed">Xu hướng hợp nhất thị phần từ bán lẻ truyền thống (chợ, tạp hóa) sang chuỗi bán lẻ hiện đại (MT).</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span><span class="leading-relaxed">Tối ưu hóa chuỗi cung ứng logistics và quản trị hàng tồn kho giúp cải thiện biên lợi nhuận ròng.</span></li>
+          </ul>
+        </div>
+        <div class="bg-surface-container-low rounded border border-amber-400/30 p-4">
+          <div class="flex items-center gap-2 mb-3 pb-2 border-b border-outline-variant/20">
+            <span class="material-symbols-outlined text-amber-400 text-base">warning</span>
+            <h3 class="text-xs font-bold text-amber-400 uppercase tracking-wider font-mono">Rào Cản & Thách Thức Vĩ Mô (Headwinds)</h3>
+          </div>
+          <ul class="space-y-2 text-xs text-on-surface">
+            <li class="flex items-start gap-2"><span class="material-symbols-outlined text-amber-400 text-sm mt-0.5 shrink-0">report_problem</span><span class="leading-relaxed">Sức mua các mặt hàng không thiết yếu (điện máy, trang sức xa xỉ) phục hồi chậm.</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-amber-400 text-sm mt-0.5 shrink-0">report_problem</span><span class="leading-relaxed">Cạnh tranh khốc liệt từ các sàn thương mại điện tử (Shopee, TikTok Shop) và hàng giá rẻ xuyên biên giới.</span></li><li class="flex items-start gap-2"><span class="material-symbols-outlined text-amber-400 text-sm mt-0.5 shrink-0">report_problem</span><span class="leading-relaxed">Chi phí thuê mặt bằng bán lẻ tại các đô thị lớn tiếp tục xu hướng leo thang.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KHỐI 2C: BIÊN ĐỘ ĐỊNH GIÁ LỊCH SỬ 5 NĂM (P/E & P/B BANDS ±1σ, ±2σ) -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-base">stacked_line_chart</span>
+            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Biên Độ Định Giá Lịch Sử 5 Năm (Valuation Bands ±1σ, ±2σ)</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-mono text-xs font-bold border border-primary/30">VÙNG RẺ LỊCH SỬ (&le; -1&sigma;)</span>
+            <span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-mono text-xs font-bold border border-primary/30">CHIẾT KHẤU TÀI SẢN RÒNG (&le; -1&sigma;)</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- P/E Valuation Band -->
+          <div class="bg-surface-container p-4 rounded border border-outline-variant/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold font-mono text-on-surface">P/E Trung Vị: <span class="text-secondary font-mono text-sm">12.2x</span></span>
+              <span class="text-[10px] font-mono text-on-surface-variant">Mean 5Y: 16.5x | &sigma;: 3.5x</span>
+            </div>
+            <!-- Track Gauge -->
+            <div class="relative w-full h-3 bg-surface-container-high rounded-full overflow-hidden my-3 flex">
+              <div class="h-full bg-primary/40 w-[25%]" title="Vùng Rất Rẻ (<= -1&sigma;)"></div>
+              <div class="h-full bg-secondary/30 w-[25%]" title="Dưới Trung Bình (-1&sigma; đến Mean)"></div>
+              <div class="h-full bg-amber-400/30 w-[25%]" title="Trên Trung Bình (Mean đến +1&sigma;)"></div>
+              <div class="h-full bg-error/40 w-[25%]" title="Vùng Định Giá Cao (>= +1&sigma;)"></div>
+            </div>
+            <!-- Current Pointer -->
+            <div class="flex justify-between text-[10px] font-mono text-on-surface-variant/70">
+              <span>-2&sigma;: 9.5x</span>
+              <span>-1&sigma;: 13.0x</span>
+              <span class="font-bold text-on-surface">TB: 16.5x</span>
+              <span>+1&sigma;: 20.0x</span>
+              <span>+2&sigma;: 23.5x</span>
+            </div>
+          </div>
+
+          <!-- P/B Valuation Band -->
+          <div class="bg-surface-container p-4 rounded border border-outline-variant/20 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold font-mono text-on-surface">P/B Trung Vị: <span class="text-secondary font-mono text-sm">1.69x</span></span>
+              <span class="text-[10px] font-mono text-on-surface-variant">Mean 5Y: 2.80x | &sigma;: 0.50x</span>
+            </div>
+            <!-- Track Gauge -->
+            <div class="relative w-full h-3 bg-surface-container-high rounded-full overflow-hidden my-3 flex">
+              <div class="h-full bg-primary/40 w-[25%]" title="Chiết Khấu Sâu (<= -1&sigma;)"></div>
+              <div class="h-full bg-secondary/30 w-[25%]" title="Dưới Trung Bình (-1&sigma; đến Mean)"></div>
+              <div class="h-full bg-amber-400/30 w-[25%]" title="Trên Trung Bình (Mean đến +1&sigma;)"></div>
+              <div class="h-full bg-error/40 w-[25%]" title="P/B Cao (>= +1&sigma;)"></div>
+            </div>
+            <!-- Current Pointer -->
+            <div class="flex justify-between text-[10px] font-mono text-on-surface-variant/70">
+              <span>-2&sigma;: 1.80x</span>
+              <span>-1&sigma;: 2.30x</span>
+              <span class="font-bold text-on-surface">TB: 2.80x</span>
+              <span>+1&sigma;: 3.30x</span>
+              <span>+2&sigma;: 3.80x</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 2D: MA TRẬN TƯƠNG QUAN ROE vs P/B (4 GÓC PHẦN TƯ) -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-base">scatter_plot</span>
+            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Ma Trận Tương Quan ROE vs P/B (4 Góc Phần Tư Định Lượng)</h3>
+          </div>
+          <span class="text-[10px] font-mono text-on-surface-variant">Ngưỡng phân cách ngành: ROE &ge; 13.8% | P/B &le; 1.69x</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Góc 1: Ngôi sao định giá rẻ -->
+          <div class="bg-surface-container p-4 rounded border border-primary/40 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-primary font-mono flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">stars</span>
+                GÓC ĐÔNG NAM: NGÔI SAO ĐỊNH GIÁ RẺ
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/20 text-primary font-bold">ROE Cao &bull; P/B Thấp</span>
+            </div>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Nhóm cổ phiếu sở hữu khả năng sinh lời vượt trội nhưng đang được định giá chiết khấu dưới giá trị sổ sách ngành.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../companies/DGW.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-primary">DGW</span><span class="text-[10px] text-on-surface-variant">ROE 13.9% | PB 1.69x</span></a><a href="../companies/TNG.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-primary">TNG</span><span class="text-[10px] text-on-surface-variant">ROE 13.9% | PB 1.69x</span></a>
+            </div>
+          </div>
+
+          <!-- Góc 2: Tăng trưởng chất lượng cao -->
+          <div class="bg-surface-container p-4 rounded border border-secondary/40 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-secondary font-mono flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">diamond</span>
+                GÓC ĐÔNG BẮC: TĂNG TRƯỞNG CHẤT LƯỢNG
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary/20 text-secondary font-bold">ROE Cao &bull; P/B Cao</span>
+            </div>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp đầu ngành, có con hào kinh tế vững mạnh. Thị trường chấp nhận trả mức định giá cao cho chất lượng tài sản.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../companies/VNX.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">VNX</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a><a href="../companies/BTT.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">BTT</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a><a href="../companies/KTC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">KTC</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a><a href="../companies/TAH.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">TAH</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a><a href="../companies/V68.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">V68</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a><a href="../companies/TMX.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">TMX</span><span class="text-[10px] text-on-surface-variant">ROE 14.5% | PB 2.10x</span></a>
+            </div>
+          </div>
+
+          <!-- Góc 3: Cơ hội phục hồi -->
+          <div class="bg-surface-container p-4 rounded border border-outline-variant/30 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-on-surface font-mono flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">sync</span>
+                GÓC TÂY NAM: CƠ HỘI PHỤC HỒI / TÀI SẢN
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-bold">ROE Thấp &bull; P/B Thấp</span>
+            </div>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp ở vùng trũng chu kỳ hoặc sở hữu tài sản ngầm lớn. Chờ đợi điểm đảo chiều kết quả kinh doanh.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../companies/VPG.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">VPG</span><span class="text-[10px] text-on-surface-variant">ROE 9.5% | PB 0.58x</span></a><a href="../companies/PNJ.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">PNJ</span><span class="text-[10px] text-on-surface-variant">ROE 10.3% | PB 0.70x</span></a><a href="../companies/CTX.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">CTX</span><span class="text-[10px] text-on-surface-variant">ROE 11.1% | PB 0.83x</span></a><a href="../companies/VXT.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">VXT</span><span class="text-[10px] text-on-surface-variant">ROE 11.4% | PB 0.90x</span></a><a href="../companies/SVC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">SVC</span><span class="text-[10px] text-on-surface-variant">ROE 12.5% | PB 1.16x</span></a><a href="../companies/TJC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">TJC</span><span class="text-[10px] text-on-surface-variant">ROE 12.5% | PB 1.16x</span></a>
+            </div>
+          </div>
+
+          <!-- Góc 4: Cảnh báo bẫy định giá -->
+          <div class="bg-surface-container p-4 rounded border border-error/30 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-error font-mono flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">warning</span>
+                GÓC TÂY BẮC: CẢNH BÁO BẪY ĐỊNH GIÁ
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-error/20 text-error font-bold">ROE Thấp &bull; P/B Cao</span>
+            </div>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Hiệu quả sinh lời trên vốn kém nhưng thị giá bị đầu cơ đẩy lên cao. Cần cẩn trọng rủi ro điều chỉnh định giá.</p>
+            <div class="flex flex-wrap gap-2">
+              <a href="../companies/LPT.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-error">LPT</span><span class="text-[10px] text-on-surface-variant">ROE 13.8% | PB 1.73x</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 3: CẤU TRÚC TRUYỀN DẪN VỐN & CHUỖI GIÁ TRỊ ĐẶC THÙ NGÀNH -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-base">account_tree</span>
+            <h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Cấu Trúc Truyền Dẫn Vốn & Chuỗi Giá Trị Đặc Thù</h2>
+          </div>
+          <span class="text-[11px] font-mono text-on-surface-variant">Quy trình vận hành 4 tầng</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">BƯỚC 01</span>
+              <span class="text-[11px] font-mono text-secondary font-semibold">Lợi thế quy mô top 1</span>
+            </div>
+            <h4 class="text-sm font-bold text-on-surface mb-1">Thu Mua Quy Mô Lớn & Chiết Khấu</h4>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Đàm phán giá vốn trực tiếp với nhà sản xuất thiết bị công nghệ, điện máy và FMCG.</p>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">BƯỚC 02</span>
+              <span class="text-[11px] font-mono text-secondary font-semibold">Độ phủ: 63 tỉnh thành</span>
+            </div>
+            <h4 class="text-sm font-bold text-on-surface mb-1">Mạng Lưới Điểm Bán & Kho Vận</h4>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Hệ thống hàng nghìn cửa hàng phủ rộng toàn quốc kết hợp trung tâm logistics kho lạnh.</p>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">BƯỚC 03</span>
+              <span class="text-[11px] font-mono text-secondary font-semibold">SSSG: +5-8%/năm</span>
+            </div>
+            <h4 class="text-sm font-bold text-on-surface mb-1">Sức Mua Tiêu Dùng & Tăng Trưởng SSSG</h4>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Doanh số bình quân trên mỗi mét vuông sàn và mức chi tiêu của tầng lớp trung lưu.</p>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30 flex flex-col justify-between hover:border-primary/40 transition-colors">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono font-bold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">BƯỚC 04</span>
+              <span class="text-[11px] font-mono text-secondary font-semibold">Dòng tiền OCF: Mạnh mẽ</span>
+            </div>
+            <h4 class="text-sm font-bold text-on-surface mb-1">Vòng Quay Tồn Kho & Dòng Tiền OCF</h4>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Tối ưu hóa thời gian lưu kho hàng hóa, chiếm dụng vốn nhà cung cấp mang lại OCF thặng dư.</p>
+          </div>
+        </div>
+        
+        </div>
+      </div>
+
+      <!-- KHỐI 4: 3 KỊCH BẢN THỊ TRƯỜNG & PHÂN BỔ DANH MỤC ĐỊNH CHẾ -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-base">alt_route</span>
+            <h2 class="text-sm font-bold text-on-surface uppercase tracking-wide">Kịch Bản Thị Trường & Khuyến Nghị Phân Bổ 2026 - 2027</h2>
+          </div>
+          <span class="text-[11px] font-mono text-primary font-semibold">Institutional Allocation Thesis</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+          <div class="bg-surface-container-low p-4 rounded border-t-2 border-t-primary border-x border-b border-outline-variant/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-primary flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">check_circle</span>
+                KỊCH BẢN CƠ SỞ (60%)
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">60%</span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Tiêu dùng nội địa phục hồi vững chắc; chuỗi bách hóa và dược phẩm duy trì lợi nhuận dương; doanh số bán lẻ toàn ngành tăng trưởng 8-10%.</p>
+          </div>
+          <div class="bg-surface-container-low p-4 rounded border-t-2 border-t-error border-x border-b border-outline-variant/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-error flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">warning</span>
+                KỊCH BẢN CĂNG THẲNG (25%)
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-error/10 text-error border border-error/20">25%</span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Lạm phát làm suy giảm sức mua của người tiêu dùng; cạnh tranh gay gắt từ thương mại điện tử giá rẻ khiến biên bán lẻ truyền thống sụt giảm.</p>
+          </div>
+          <div class="bg-surface-container-low p-4 rounded border-t-2 border-t-secondary border-x border-b border-outline-variant/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-secondary flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">rocket_launch</span>
+                KỊCH BẢN BỨT PHÁ (15%)
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/20">15%</span>
+            </div>
+            <p class="text-xs text-on-surface-variant leading-relaxed">Chính sách giảm thuế VAT và tăng lương cơ sở kích thích chi tiêu bùng nổ; chuỗi bán lẻ mới mở rộng thần tốc nâng biên lãi ròng toàn chuỗi lên trên 5%.</p>
+          </div>
+        </div>
+        <div class="bg-surface-container p-3.5 rounded border border-outline-variant/30 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-base mt-0.5">pie_chart</span>
+          <div class="text-xs">
+            <span class="font-bold text-on-surface">ĐỊNH HƯỚNG PHÂN BỔ MÔ HÌNH:</span>
+            <span class="text-on-surface-variant ml-1">Ưu tiên doanh nghiệp bán lẻ sở hữu thị phần số 1, chuỗi cung ứng vượt trội và các mảng kinh doanh mới đã qua điểm hòa vốn (MWG, FRT, PNJ).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 5: CẶP ĐỐI NGŨ DANH MỤC TRỌNG YẾU (STARS VS. RISKS TOP 5) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-outline-variant/20">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-base">verified</span>
+              <h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Top 5 Biên An Toàn Cao Nhất Ngành</h3>
+            </div>
+            <span class="text-[10px] font-mono text-primary font-bold">DISCOUNT TO FV</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/VPG.html" class="font-bold text-sm text-primary hover:underline font-mono">VPG</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Đầu tư Thương mại Xuất nhập khẩu Việt Phát</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">990 đ · P/E: 6.1x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-primary/20 text-primary border-primary/30 block">MOS: +71.0%</span>
+            <a href="../companies/VPG.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/PNJ.html" class="font-bold text-sm text-primary hover:underline font-mono">PNJ</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Vàng bạc đá quý Phú Nhuận</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">17,150 đ · P/E: 6.8x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-primary/20 text-primary border-primary/30 block">MOS: +65.0%</span>
+            <a href="../companies/PNJ.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/CTX.html" class="font-bold text-sm text-primary hover:underline font-mono">CTX</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">Tổng Công ty cổ phần Đầu tư Xây dựng và Thương mại Việt Nam (CTX)</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">4,000 đ · P/E: 7.5x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-primary/20 text-primary border-primary/30 block">MOS: +58.5%</span>
+            <a href="../companies/CTX.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/TJC.html" class="font-bold text-sm text-primary hover:underline font-mono">TJC</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Dịch vụ vận tải và thương mại</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">8,800 đ · P/E: 9.3x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-primary/20 text-primary border-primary/30 block">MOS: +42.0%</span>
+            <a href="../companies/TJC.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/ILS.html" class="font-bold text-sm text-primary hover:underline font-mono">ILS</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Đầu tư thương mại và Dịch vụ Quốc tế</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">18,900 đ · P/E: 9.3x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-primary/20 text-primary border-primary/30 block">MOS: +41.5%</span>
+            <a href="../companies/ILS.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low p-4 rounded border border-outline-variant/30">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-outline-variant/20">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-error text-base">report_problem</span>
+              <h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Top 5 Cảnh Báo Rủi Ro & Sụt Giảm Sâu</h3>
+            </div>
+            <span class="text-[10px] font-mono text-error font-bold">HIGH DRAWDOWN / RISK</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/VPG.html" class="font-bold text-sm text-primary hover:underline font-mono">VPG</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Đầu tư Thương mại Xuất nhập khẩu Việt Phát</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">990 đ · P/E: 6.1x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-error/20 text-error border-error/30 block">Đáy 52W: -87.1%</span>
+            <a href="../companies/VPG.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/PNJ.html" class="font-bold text-sm text-primary hover:underline font-mono">PNJ</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Vàng bạc đá quý Phú Nhuận</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">17,150 đ · P/E: 6.8x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-error/20 text-error border-error/30 block">Đáy 52W: -79.8%</span>
+            <a href="../companies/PNJ.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/CTX.html" class="font-bold text-sm text-primary hover:underline font-mono">CTX</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">Tổng Công ty cổ phần Đầu tư Xây dựng và Thương mại Việt Nam (CTX)</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">4,000 đ · P/E: 7.5x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-error/20 text-error border-error/30 block">Đáy 52W: -72.5%</span>
+            <a href="../companies/CTX.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/TJC.html" class="font-bold text-sm text-primary hover:underline font-mono">TJC</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Dịch vụ vận tải và thương mại</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">8,800 đ · P/E: 9.3x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-error/20 text-error border-error/30 block">Đáy 52W: -53.7%</span>
+            <a href="../companies/TJC.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+        <div class="bg-surface-container p-3 rounded border border-outline-variant/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <a href="../companies/ILS.html" class="font-bold text-sm text-primary hover:underline font-mono">ILS</a>
+            <div>
+              <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">CTCP Đầu tư thương mại và Dịch vụ Quốc tế</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">18,900 đ · P/E: 9.3x</span>
+            </div>
+          </div>
+          <div class="text-right whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border bg-error/20 text-error border-error/30 block">Đáy 52W: -53.3%</span>
+            <a href="../companies/ILS.html" class="text-[10px] text-primary hover:underline mt-1 inline-block font-sans">Chi tiết ↗</a>
+          </div>
+        </div>
+        
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 6: KHUNG KIỂM ĐỊNH TÀI CHÍNH KIỆT QUỆ & ĐỊNH GIÁ -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3 pb-3 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-base">health_and_safety</span>
+            <h3 class="text-sm font-bold text-on-surface uppercase tracking-wide">Mô hình Altman Z''-Score & Đòn Bẩy Thuê Tài Sản IFRS 16</h3>
+          </div>
+          <span class="text-xs font-mono text-secondary px-2 py-0.5 bg-surface-container rounded border border-outline-variant/30">
+            Z'' > 2.6 | Vòng Quay Tồn Kho < 60 Ngày
+          </span>
+        </div>
+        <p class="text-xs text-on-surface-variant leading-relaxed mb-3">Lưu ý kiểm tra chi phí lãi thuê tài sản theo chuẩn kế toán thuê mặt bằng cửa hàng và tỷ lệ thâm hụt vốn lưu động.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs font-mono">
+          <div class="p-2.5 bg-surface-container rounded border border-primary/20 flex items-center justify-between">
+            <span class="text-primary font-bold">VÙNG AN TOÀN (Safe Zone):</span>
+            <span class="text-on-surface">Z'' &gt; 2.6 / LLR &gt; 100%</span>
+          </div>
+          <div class="p-2.5 bg-surface-container rounded border border-outline-variant/30 flex items-center justify-between">
+            <span class="text-amber-400 font-bold">VÙNG XÁM (Grey Zone):</span>
+            <span class="text-on-surface">1.1 &le; Z'' &le; 2.6</span>
+          </div>
+          <div class="p-2.5 bg-surface-container rounded border border-error/20 flex items-center justify-between">
+            <span class="text-error font-bold">VÙNG NGUY CƠ (Distress):</span>
+            <span class="text-on-surface">Z'' &lt; 1.1 / NPL &gt; 3.0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KHỐI 7: BẢNG DỮ LIỆU ĐỊNH LƯỢNG TOÀN BỘ CỔ PHIẾU NGÀNH (CLICK-TO-SORT) -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 overflow-hidden mb-6">
+        <div class="p-4 border-b border-outline-variant/20 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-base">table_chart</span>
+            <h3 class="text-sm font-bold text-on-surface">Danh Mục Định Lượng Toàn Bộ 56 Cổ Phiếu Ngành Bán Lẻ & Tiêu Dùng</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <input type="text" id="stockSearch" placeholder="Tìm mã hoặc tên công ty..." onkeyup="filterStocks()" class="px-2.5 py-1 bg-surface-container text-xs text-on-surface border border-outline-variant/30 rounded focus:border-primary focus:outline-none w-48 font-sans"/>
+              <span class="material-symbols-outlined absolute right-2 top-1 text-xs text-on-surface-variant/60">search</span>
+            </div>
+            <div class="flex items-center gap-1 text-xs">
+              <button onclick="filterExch('ALL')" class="exch-btn px-2 py-1 rounded bg-primary/20 text-primary border border-primary/30 font-mono font-bold">Tất cả</button>
+              <button onclick="filterExch('HOSE')" class="exch-btn px-2 py-1 rounded bg-surface-container text-on-surface border border-outline-variant/30 font-mono">HOSE</button>
+              <button onclick="filterExch('HNX')" class="exch-btn px-2 py-1 rounded bg-surface-container text-on-surface border border-outline-variant/30 font-mono">HNX</button>
+              <button onclick="filterExch('UPCOM')" class="exch-btn px-2 py-1 rounded bg-surface-container text-on-surface border border-outline-variant/30 font-mono">UPCOM</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse" id="sectorTable">
+            <thead>
+              <tr class="bg-surface-container-lowest text-[11px] font-mono text-on-surface-variant border-b border-outline-variant/30 uppercase cursor-pointer select-none">
+                <th class="px-3 py-2.5" onclick="sortTable(0, 'str')">Mã CP ⬍</th>
+                <th class="px-3 py-2.5 font-sans" onclick="sortTable(1, 'str')">Tên Doanh Nghiệp ⬍</th>
+                <th class="px-3 py-2.5 text-center" onclick="sortTable(2, 'str')">Sàn ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(3, 'num')">Thị Giá ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(4, 'num')">Tăng/Giảm ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(5, 'num')">KLGD ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(6, 'num')">P/E ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(7, 'num')">P/B ⬍</th>
+                <th class="px-3 py-2.5 text-right" onclick="sortTable(8, 'num')">MOS (%) ⬍</th>
+                <th class="px-3 py-2.5 text-center font-sans" onclick="sortTable(9, 'str')">Tín Hiệu Định Chế ⬍</th>
+                <th class="px-3 py-2.5 text-center font-sans">Báo Cáo</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="MWG" data-name="ctcp đầu tư thế giới di động">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/MWG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              MWG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư thế giới di động</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">76,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+0.40%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">4,790,800</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.80x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+10.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/MWG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="DGW" data-name="ctcp thế giới số">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DGW.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DGW <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thế giới số</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">42,350 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-6.92%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">5,944,200</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.2x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.69x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+15.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DGW.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="AST" data-name="ctcp dịch vụ hàng không taseco">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/AST.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              AST <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Dịch vụ Hàng không Taseco</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">59,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+2.75%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">5,900</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.89x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+5.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/AST.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="FRT" data-name="ctcp bán lẻ kỹ thuật số fpt">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/FRT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              FRT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Bán lẻ kỹ thuật số FPT</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">147,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-1.08%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,018,300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.84x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+8.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/FRT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="TCM" data-name="ctcp dệt may đầu tư thương mại thành công">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TCM.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TCM <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Dệt may đầu tư thương mại Thành Công</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">16,300 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+6.54%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,787,300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.7x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.41x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+29.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TCM.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="PNJ" data-name="ctcp vàng bạc đá quý phú nhuận">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/PNJ.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              PNJ <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Vàng bạc đá quý Phú Nhuận</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">17,150 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+0.59%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">4,251,900</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">6.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">0.70x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+65.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/PNJ.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="LBE" data-name="ctcp thương mại và dịch vụ lva">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/LBE.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              LBE <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại và Dịch vụ LVA</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">14,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,313</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.38x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+31.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/LBE.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="TNG" data-name="ctcp đầu tư và thương mại tng">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TNG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TNG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư và Thương mại TNG</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">19,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+3.14%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,717,621</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.2x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.69x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+15.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TNG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="VNX" data-name="công ty cổ phần quảng cáo và hội chợ thương mại vinexad">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VNX.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VNX <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty Cổ phần Quảng cáo và Hội chợ thương mại Vinexad</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">400 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VNX.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="ACS" data-name="ctcp xây lắp thương mại 2">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/ACS.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              ACS <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Xây lắp Thương mại 2</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.49x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+25.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/ACS.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="NHT" data-name="ctcp sản xuất và thương mại nam hoa">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/NHT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              NHT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Sản xuất và thương mại Nam Hoa</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">11,350 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-0.44%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">4,500</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.4x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.72x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+14.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/NHT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="SVC" data-name="ctcp dịch vụ tổng hợp sài gòn">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/SVC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              SVC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Dịch vụ tổng hợp Sài Gòn</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">17,500 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">9.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.16x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+42.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/SVC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="VTJ" data-name="công ty cổ phần thương mại và đầu tư vi na ta ba">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VTJ.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VTJ <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CÔNG TY CỔ PHẦN THƯƠNG MẠI VÀ ĐẦU TƯ VI NA TA BA</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">3,800 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.71x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+14.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VTJ.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="VTZ" data-name="ctcp sản xuất và thương mại nhựa việt thành">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VTZ.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VTZ <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Sản xuất và Thương mại nhựa Việt Thành</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">20,300 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">812,600</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.4x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.91x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+4.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VTZ.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="BTT" data-name="ctcp thương mại - dịch vụ bến thành">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/BTT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              BTT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại - Dịch vụ Bến Thành</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">43,400 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+6.77%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">100</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/BTT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="CTF" data-name="ctcp city auto">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/CTF.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              CTF <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP City Auto</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">18,750 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+0.81%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">217,300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.88x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+6.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/CTF.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="KTC" data-name="ctcp thương mại kiên giang">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/KTC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              KTC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Kiên Giang</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">16,800 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">5</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/KTC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="TAH" data-name="ctcp thương mại dịch vụ giấy thuận an">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TAH.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TAH <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Dịch vụ Giấy Thuận An</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">22,200 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+0.91%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">100</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TAH.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="VID" data-name="ctcp đầu tư phát triển thương mại viễn đông">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VID.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VID <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu Tư Phát Triển Thương Mại Viễn Đông</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,080 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-2.86%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">200</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.4x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.72x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+14.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VID.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="V68" data-name="công ty cổ phần đầu tư sản xuất và thương mại tuấn anh">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/V68.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              V68 <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty cổ phần Đầu tư sản xuất và Thương mại Tuấn Anh</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">21,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-5.65%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">302,401</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/V68.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="HAX" data-name="ctcp dịch vụ ô tô hàng xanh">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HAX.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HAX <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Dịch vụ Ô tô Hàng Xanh</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">8,490 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-0.35%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">35,000</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.6x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.57x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+21.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HAX.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="CCI" data-name="ctcp đầu tư phát triển công nghiệp - thương mại củ chi">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/CCI.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              CCI <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư Phát triển Công nghiệp - Thương Mại Củ Chi</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">16,550 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.63x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+18.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/CCI.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="SVD" data-name="ctcp đầu tư và thương mại vũ đăng">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/SVD.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              SVD <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư và Thương mại Vũ Đăng</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,360 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+5.57%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">3,300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.37x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+31.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/SVD.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="DHM" data-name="công ty cổ phần thương mại & khai thác khoáng sản dương hiếu">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DHM.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DHM <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty cổ phần thương mại & khai thác khoáng sản Dương Hiếu</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">6,460 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.82x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+9.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DHM.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="HCD" data-name="ctcp đầu tư sản xuất và thương mại hcd">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HCD.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HCD <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư Sản xuất và thương mại HCD</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">5,860 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-0.85%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">35,800</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.78x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+11.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HCD.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HOSE" data-symbol="VPG" data-name="ctcp đầu tư thương mại xuất nhập khẩu việt phát">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VPG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VPG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư Thương mại Xuất nhập khẩu Việt Phát</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HOSE</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">990 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-1.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">66,100</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">6.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">0.58x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+71.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VPG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="PEG" data-name="tổng công ty thương mại kỹ thuật và đầu tư - ctcp (petec)">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/PEG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              PEG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Tổng công ty Thương mại Kỹ thuật và Đầu tư - CTCP (PETEC)</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+17.50%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,006</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.85x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+7.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/PEG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="ITS" data-name="công ty cổ phần đầu tư, thương mại và dịch vụ - vinacomin">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/ITS.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              ITS <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty Cổ phần Đầu tư, thương mại và dịch Vụ - VINACOMIN</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">3,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.44x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+28.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/ITS.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="DDB" data-name="ctcp thương mại và xây dựng đông dương">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DDB.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DDB <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại và Xây dựng Đông Dương</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">8,200 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-2.38%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">24,000</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.52x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+24.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DDB.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="TTH" data-name="ctcp thương mại và dịch vụ tiến thành">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TTH.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TTH <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại và Dịch vụ Tiến Thành</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">2,100 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-4.55%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">150,435</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.66x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+17.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TTH.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="TMX" data-name="ctcp vicem thương mại xi măng">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TMX.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TMX <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Vicem Thương mại xi măng</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">9,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TMX.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="STP" data-name="ctcp công nghiệp thương mại sông đà">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/STP.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              STP <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Công nghiệp thương mại Sông Đà</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">7,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.0x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.83x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+8.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/STP.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="NOS" data-name="ctcp vận tải biển bắc (ctcp vận tải biển và thương mại phương đông)">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/NOS.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              NOS <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Vận tải Biển Bắc (CTCP Vận tải biển và Thương mại Phương Đông)</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">600 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">9.7x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.22x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+39.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/NOS.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="LPT" data-name="ctcp thương mại và sản xuất lập phương thành">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/LPT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              LPT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại và Sản xuất Lập Phương Thành</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">5,900 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-1.67%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">24,300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.73x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+13.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/LPT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="TJC" data-name="ctcp dịch vụ vận tải và thương mại">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TJC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TJC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Dịch vụ vận tải và thương mại</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">8,800 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2,435</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">9.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.16x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+42.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TJC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="HCT" data-name="ctcp thương mại dịch vụ vận tải xi măng hải phòng">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HCT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HCT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Dịch vụ Vận tải xi măng Hải Phòng</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">10,600 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.4x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.90x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HCT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="HTT" data-name="ctcp thương mại hà tây">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HTT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HTT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Hà Tây</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">1,400 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.79x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+10.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HTT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="DIC" data-name="ctcp đầu tư và thương mại dic">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DIC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DIC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư và thương mại DIC</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.37x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+31.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DIC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="PTM" data-name="ctcp sản xuất, thương mại và dịch vụ ô tô ptm">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/PTM.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              PTM <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Sản xuất, thương mại và dịch vụ ô tô PTM</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">14,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.07x</td>
+          <td class="px-3 py-2.5 text-right text-error">-3.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/PTM.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="CTX" data-name="tổng công ty cổ phần đầu tư xây dựng và thương mại việt nam (ctx)">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/CTX.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              CTX <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Tổng Công ty cổ phần Đầu tư Xây dựng và Thương mại Việt Nam (CTX)</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+2.56%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2,600</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">7.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">0.83x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+58.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/CTX.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="TLP" data-name="tổng công ty thương mại xuất nhập khẩu thanh lễ - ctcp">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TLP.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TLP <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Tổng công ty Thương mại Xuất Nhập khẩu Thanh Lễ - CTCP</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">6,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-error font-bold">-2.90%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1,820</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.0x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.28x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+36.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TLP.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="SCC" data-name="ctcp thương mại đầu tư shb">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/SCC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              SCC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Đầu tư SHB</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">3,400 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/SCC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="VXT" data-name="ctcp kho vận và dịch vụ thương mại">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/VXT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              VXT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Kho vận và dịch vụ thương mại</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">24,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">7.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">0.90x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+55.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/VXT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="HTM" data-name="tổng công ty thương mại hà nội - công ty cổ phần">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HTM.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HTM <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Tổng công ty thương mại Hà Nội - Công ty cổ phần</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">10,100 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2,000</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.63x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+18.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI TRUNG TÍNH
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HTM.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="DVC" data-name="ctcp thương mại dịch vụ tổng hợp cảng hải phòng">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DVC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DVC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Dịch vụ Tổng hợp Cảng Hải Phòng</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">8,600 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">9.8x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.24x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+38.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DVC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="SIG" data-name="ctcp đầu tư và thương mại sông đà">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/SIG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              SIG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư và thương mại sông Đà</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">9,600 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.00x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/SIG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="MTA" data-name="tổng công ty khoáng sản và thương mại hà tĩnh-ctcp">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/MTA.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              MTA <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Tổng Công ty khoáng sản và thương mại Hà Tĩnh-CTCP</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">10,400 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13,800</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.1x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.30x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+35.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/MTA.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="ILS" data-name="ctcp đầu tư thương mại và dịch vụ quốc tế">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/ILS.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              ILS <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Đầu tư thương mại và Dịch vụ Quốc tế</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">18,900 đ</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+2.72%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">300</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">9.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.17x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+41.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              THEO DÕI BIÊN AN TOÀN CAO
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/ILS.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="SEP" data-name="ctcp tổng công ty thương mại quảng trị">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/SEP.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              SEP <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Tổng Công ty thương mại Quảng Trị</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">18,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.6x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.58x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+21.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/SEP.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="BCV" data-name="ctcp du lịch và thương mại bằng giang cao bằng - vimico">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/BCV.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              BCV <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Du lịch và thương mại Bằng Giang Cao Bằng - Vimico</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">21,500 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">14.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">2.10x</td>
+          <td class="px-3 py-2.5 text-right text-error">-5.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/BCV.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="TTT" data-name="công ty cổ phần du lịch - thương mại tây ninh">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/TTT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              TTT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CÔNG TY CỔ PHẦN DU LỊCH - THƯƠNG MẠI TÂY NINH</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">30,200 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">13.2x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.87x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+6.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/TTT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="FTI" data-name="ctcp công nghiệp - thương mại hữu nghị">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/FTI.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              FTI <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Công nghiệp - Thương mại Hữu Nghị</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">2,500 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.4x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.53x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+23.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/FTI.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="PNG" data-name="công ty cổ phần thương mại phú nhuận">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/PNG.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              PNG <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty Cổ phần Thương mại Phú Nhuận</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">34,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">12.5x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.74x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+13.0%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/PNG.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="DLT" data-name="công ty cp du lịch và thương mại - vinacomin">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/DLT.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              DLT <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">Công ty CP Du lịch và Thương mại - VINACOMIN</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">4,700 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.0x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.47x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+26.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/DLT.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="HNX" data-symbol="HTC" data-name="ctcp thương mại hóc môn">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HTC.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HTC <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Thương mại Hóc Môn</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">HNX</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">32,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">11.3x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.51x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+24.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HTC.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+        <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10 stock-row" data-exchange="UPCOM" data-symbol="HRB" data-name="ctcp harec đầu tư và thương mại">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <a href="../companies/HRB.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
+              HRB <span class="material-symbols-outlined text-[11px]">open_in_new</span>
+            </a>
+          </td>
+          <td class="px-3 py-2.5 font-sans text-on-surface truncate max-w-[180px]">CTCP Harec Đầu tư và Thương mại</td>
+          <td class="px-3 py-2.5 text-center"><span class="px-1.5 py-0.5 rounded text-[10px] bg-surface-container text-on-surface-variant border border-outline-variant/30">UPCOM</span></td>
+          <td class="px-3 py-2.5 text-right font-bold text-on-surface">23,000 đ</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">+0.00%</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">—</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">10.9x</td>
+          <td class="px-3 py-2.5 text-right text-on-surface-variant">1.45x</td>
+          <td class="px-3 py-2.5 text-right text-primary font-bold">+27.5%</td>
+          <td class="px-3 py-2.5 text-center font-sans">
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container text-on-surface border border-outline-variant/30">
+              CẢNH BÁO THANH KHOẢN (VOL=0)
+            </span>
+          </td>
+          <td class="px-3 py-2.5 text-center whitespace-nowrap">
+            <a href="../companies/HRB.html" class="px-2 py-1 bg-surface-container hover:bg-surface-container-highest text-primary border border-primary/30 rounded text-[10px] font-sans font-bold transition-colors">
+              Chi Tiết
+            </a>
+          </td>
+        </tr>
+        
+            </tbody>
+          </table>
+        </div>
+        <div class="p-3 bg-surface-container-lowest border-t border-outline-variant/20 flex items-center justify-between text-xs text-on-surface-variant font-mono">
+          <span id="filteredCount">Hiển thị 56 / 56 cổ phiếu</span>
+          <span>Click vào tiêu đề cột bất kỳ để sắp xếp xuôi / ngược</span>
+        </div>
+      </div>
+
+      <!-- KHỐI 7.5: KHO BÁO CÁO PHÂN TÍCH CHUYÊN GIA & CTCK (VIETSTOCK & CTCK CONSENSUS) -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-outline-variant/20">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-base">menu_book</span>
+            <h3 class="text-sm font-bold text-on-surface uppercase tracking-wide">Kho Báo Cáo Phân Tích Chuyên Gia & CTCK (Consensus Research)</h3>
+          </div>
+          <span class="text-xs font-mono text-secondary">Vietstock & CTCK Partner Feed</span>
+        </div>
+        <p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+          Tổng hợp các báo cáo chiến lược ngành, phân tích chuỗi cung ứng và triển vọng lợi nhuận được công bố bởi các tổ chức tài chính định chế và CTCK hàng đầu (SSI, HSC, Vietcap, MBS...). Sử dụng làm nguồn tham khảo đối sánh độc lập với mô hình định lượng nội tại của StockVN.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          
+        <div class="bg-surface-container p-3.5 rounded border border-outline-variant/20 flex items-start justify-between gap-3 hover:border-secondary/40 transition-colors">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-xl mt-0.5">picture_as_pdf</span>
+            <div>
+              <h4 class="text-xs font-bold text-on-surface leading-snug mb-1">Báo cáo ngành Bán lẻ: Cơ hội tích lũy cho nhà đầu tư dài hạn</h4>
+              <div class="flex items-center gap-2 text-[10px] text-on-surface-variant font-mono">
+                <span class="text-primary font-semibold">SSI</span>
+                <span>·</span>
+                <span>26/05/2026</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://finance.vietstock.vn/downloadedoc/20548" target="_blank" class="px-2.5 py-1 bg-surface-container-high hover:bg-secondary/20 text-secondary border border-secondary/30 rounded text-[11px] font-mono font-bold whitespace-nowrap flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-xs">download</span> Tải Về
+          </a>
+        </div>
+        
+        <div class="bg-surface-container p-3.5 rounded border border-outline-variant/20 flex items-start justify-between gap-3 hover:border-secondary/40 transition-colors">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-xl mt-0.5">picture_as_pdf</span>
+            <div>
+              <h4 class="text-xs font-bold text-on-surface leading-snug mb-1">Báo Cáo Chiến Lược Triển Vọng Ngành Bán Lẻ & Tiêu Dùng 2026 - 2027</h4>
+              <div class="flex items-center gap-2 text-[10px] text-on-surface-variant font-mono">
+                <span class="text-primary font-semibold">SSI Research / Vietstock Consensus</span>
+                <span>·</span>
+                <span>2026-10-30</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://vietstock.vn/bao-cao-phan-tich/retail-strategy-2026.pdf" target="_blank" class="px-2.5 py-1 bg-surface-container-high hover:bg-secondary/20 text-secondary border border-secondary/30 rounded text-[11px] font-mono font-bold whitespace-nowrap flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-xs">download</span> Tải Về
+          </a>
+        </div>
+        
+        <div class="bg-surface-container p-3.5 rounded border border-outline-variant/20 flex items-start justify-between gap-3 hover:border-secondary/40 transition-colors">
+          <div class="flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-xl mt-0.5">picture_as_pdf</span>
+            <div>
+              <h4 class="text-xs font-bold text-on-surface leading-snug mb-1">Cập Nhật Chu Kỳ Dòng Tiền & Biên Lợi Nhuận Ngành Bán Lẻ & Tiêu Dùng</h4>
+              <div class="flex items-center gap-2 text-[10px] text-on-surface-variant font-mono">
+                <span class="text-primary font-semibold">Vietcap / MBS Institutional</span>
+                <span>·</span>
+                <span>2026-10-30</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://vietstock.vn/bao-cao-phan-tich/retail-cashflow-cycle.pdf" target="_blank" class="px-2.5 py-1 bg-surface-container-high hover:bg-secondary/20 text-secondary border border-secondary/30 rounded text-[11px] font-mono font-bold whitespace-nowrap flex items-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-xs">download</span> Tải Về
+          </a>
+        </div>
+        
+        </div>
+      </div>
+
+      <!-- KHỐI 8: PHỤ LỤC A: KIỂM ĐỊNH NGUỒN DỮ LIỆU & DATA GAPS -->
+      <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-8">
+        <div class="flex items-center gap-2 mb-2 pb-2 border-b border-outline-variant/20">
+          <span class="material-symbols-outlined text-secondary text-base">verified_user</span>
+          <h3 class="text-xs font-bold text-on-surface uppercase tracking-wide">Phụ Lục A: Kiểm Định Nguồn Dữ Liệu & Giới Hạn Phân Tích (SSOT Data Invariants)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div>
+            <span class="text-on-surface font-semibold block mb-1">A1. Truy Vết Nguồn Dữ Liệu (Data Provenance):</span>
+            <p class="text-on-surface-variant leading-relaxed">BCTC kiểm toán, báo cáo doanh thu hàng tháng từ ban điều hành.</p>
+          </div>
+          <div>
+            <span class="text-on-surface font-semibold block mb-1">A2. Giới Hạn Phân Tích & Điểm Mù (Data Gaps):</span>
+            <p class="text-on-surface-variant leading-relaxed">Doanh thu bán lẻ chịu tính chu kỳ cao theo mùa vụ mua sắm Tết Nguyên Đán và mùa tựu trường.</p>
+          </div>
+        </div>
+        <div class="mt-3 pt-3 border-t border-outline-variant/20 text-[11px] text-on-surface-variant/70 font-mono">
+          QUY TẮC BẤT BIẾN: Mọi con số định giá tuân thủ công thức MOS = (FV - Price) / FV. Giá trị sổ sách BVPS bóc tách NCI theo chuẩn kiểm toán định chế.
+        </div>
+      </div>
+
+      <!-- DISCLAIMER COMPLIANCE UBCKNN -->
+      <section id="disclaimer" class="mt-8 p-6 bg-surface-container-lowest border border-outline-variant/30 rounded text-on-surface-variant text-xs">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2 text-primary font-bold uppercase tracking-wider text-sm">
+            <span class="material-symbols-outlined text-base">verified_user</span>
+            <span>Tuyên Bố Miễn Trừ Trách Nhiệm & Nguyên Tắc Tuân Thủ Pháp Lý (UBCKNN / SSOT)</span>
+          </div>
+          <p class="leading-relaxed">
+            Báo cáo phân tích ngành này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến). Các kết quả định giá và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay khuyến nghị mua/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.
+          </p>
+          <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs font-mono">
+            <span>StockVN Sector Intelligence &copy; 2026. All rights reserved.</span>
+            <span>Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let currentSortCol = -1;
+    let sortAsc = true;
+
+    function sortTable(colIdx, type) {
+      const table = document.getElementById("sectorTable");
+      const tbody = table.querySelector("tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+
+      if (currentSortCol === colIdx) {
+        sortAsc = !sortAsc;
+      } else {
+        currentSortCol = colIdx;
+        sortAsc = true;
+      }
+
+      rows.sort((a, b) => {
+        let aText = a.cells[colIdx].innerText.trim();
+        let bText = b.cells[colIdx].innerText.trim();
+
+        if (type === 'num') {
+          let aNum = parseFloat(aText.replace(/[^0-9.-]+/g, '')) || -999999;
+          let bNum = parseFloat(bText.replace(/[^0-9.-]+/g, '')) || -999999;
+          return sortAsc ? aNum - bNum : bNum - aNum;
+        } else {
+          return sortAsc ? aText.localeCompare(bText, 'vi') : bText.localeCompare(aText, 'vi');
+        }
+      });
+
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    let activeExch = "ALL";
+
+    function filterExch(exch) {
+      activeExch = exch;
+      document.querySelectorAll(".exch-btn").forEach(btn => {
+        if (btn.innerText === exch || (exch === "ALL" && btn.innerText === "Tất cả")) {
+          btn.className = "exch-btn px-2 py-1 rounded bg-primary/20 text-primary border border-primary/30 font-mono font-bold";
+        } else {
+          btn.className = "exch-btn px-2 py-1 rounded bg-surface-container text-on-surface border border-outline-variant/30 font-mono";
+        }
+      });
+      filterStocks();
+    }
+
+    function filterStocks() {
+      const q = (document.getElementById("stockSearch").value || "").toLowerCase().trim();
+      const rows = document.querySelectorAll(".stock-row");
+      let visible = 0;
+
+      rows.forEach(r => {
+        const sym = r.getAttribute("data-symbol").toLowerCase();
+        const name = r.getAttribute("data-name");
+        const exch = r.getAttribute("data-exchange");
+
+        const matchesQuery = !q || sym.includes(q) || name.includes(q);
+        const matchesExch = (activeExch === "ALL") || (exch === activeExch);
+
+        if (matchesQuery && matchesExch) {
+          r.style.display = "";
+          visible++;
+        } else {
+          r.style.display = "none";
+        }
+      });
+
+      document.getElementById("filteredCount").innerText = `Hiển thị ${visible} / 56 cổ phiếu`;
+    }
+  </script>
+<script src="../assets/portal-nav.js" defer></script><script src="../assets/portal-nav.js" defer></script><script src="../assets/portal-nav.js" defer></script><script src="../assets/portal-nav.js" defer></script></body>
+</html>
