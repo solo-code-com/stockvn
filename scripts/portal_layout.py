@@ -226,8 +226,12 @@ def _add_body_class(html, cls):
     if not m:
         return html
     attrs = m.group(1)
-    if re.search(r'\bclass="', attrs):
-        attrs = re.sub(r'class="([^"]*)"', lambda mm: f'class="{mm.group(1)} {cls}"', attrs, count=1)
+    mcls = re.search(r'class="([^"]*)"', attrs)
+    if mcls:
+        classes = [c for c in mcls.group(1).split() if c != cls]
+        classes.append(cls)
+        joined = " ".join(classes)
+        attrs = attrs.replace(mcls.group(0), f'class="{joined}"', 1)
     else:
         attrs = f'{attrs} class="{cls}"'
     return html[:m.start()] + f"<body{attrs}>" + html[m.end():]
@@ -283,7 +287,10 @@ def inject(html, active=None, prefix="", terminal=False, status_rows=None, force
         html = html[:m.end()] + chrome + html[m.end():]
 
     # 4. Behaviour script (after the page's own inline data scripts).
+    # Drop copies left by earlier runs first: a re-run must not append a second
+    # tag, and earlier insert-only runs already left up to ten per page.
     js = f'<script src="{prefix}assets/portal-nav.js" defer></script>'
+    html = html.replace(js, "")
     if "</body>" in html:
         html = html.replace("</body>", js + "</body>", 1)
     return html

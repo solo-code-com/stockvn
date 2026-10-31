@@ -82,6 +82,7 @@
 }
 .pn-link.pn-amber .material-symbols-outlined { color: var(--pn-amber); }
 .pn-link.pn-cyan .material-symbols-outlined { color: var(--pn-secondary); }
+.pn-link.pn-rose .material-symbols-outlined { color: #f87171; }
 .pn-link-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .pn-status {
