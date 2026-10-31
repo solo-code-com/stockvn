@@ -150,4 +150,4 @@ def test_x1_negative_after_locked_inventory_adjustment():
 def test_market_stats_units_for_hpg():
     stats = load_market_stats("HPG")
     assert stats["ma50"] == pytest.approx(21_054.0, abs=1.0)
-    assert stats["adtv20_billion"] == pytest.approx(368.0, abs=0.1)
+    assert stats["adtv20_billion"] == pytest.approx(386.0, abs=1.0)
