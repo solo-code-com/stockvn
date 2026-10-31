@@ -32,6 +32,41 @@ COMPANIES_DIR = os.path.join(WORKSPACE_DIR, "report", "companies")
 MARKET_CSV = os.path.join(WORKSPACE_DIR, "market_data", "market_all_sectors_1522.csv")
 SSOT_CSV = os.path.join(WORKSPACE_DIR, "output", "valuation_registry.csv")
 
+# ==== Chuẩn Sloan Accrual — NGUỒN DUY NHẤT (đồng bộ guide.md TẦNG 3.3) ====
+# Mẫu số là tổng tài sản CUỐI KỲ. Sloan (1996) dùng TA bình quân và trừ ICF;
+# data_extracted/ chưa có TA kỳ trước nên hệ thống dùng cuối kỳ và công bố rõ.
+SLOAN_TA_BASIS = "period_end"
+SLOAN_SAFE_BAND_PCT = (-10.0, 10.0)
+CASH_REAL_EXCELLENT_PCT = 100.0
+
+
+def compute_sloan_metrics(ni, ocf, ta):
+    """Trả (sloan_pct, cash_real_pct); (None, None) nếu thiếu dữ liệu."""
+    if ni is None or ocf is None or ta is None or ta <= 0:
+        return None, None
+    sloan_pct = ((ni - ocf) / ta) * 100.0
+    cash_real_pct = (ocf / ni) * 100.0 if ni != 0 else None
+    return sloan_pct, cash_real_pct
+
+
+def classify_earnings_quality(ni, ocf, ta):
+    """Phân loại chất lượng lợi nhuận. Thứ tự nhánh là một phần của hợp đồng."""
+    sloan_pct, cash_real_pct = compute_sloan_metrics(ni, ocf, ta)
+    if sloan_pct is None:
+        return "UNKNOWN", sloan_pct, cash_real_pct
+    if ni <= 0:
+        return "UNKNOWN_LOSS", sloan_pct, cash_real_pct
+    if ocf < 0:
+        return "WARNING_NEGATIVE_OCF", sloan_pct, cash_real_pct
+    if sloan_pct > SLOAN_SAFE_BAND_PCT[1]:
+        return "WARNING_HIGH_ACCRUAL", sloan_pct, cash_real_pct
+    if sloan_pct <= SLOAN_SAFE_BAND_PCT[0] or (
+        cash_real_pct is not None and cash_real_pct >= CASH_REAL_EXCELLENT_PCT
+    ):
+        return "EXCELLENT", sloan_pct, cash_real_pct
+    return "HEALTHY", sloan_pct, cash_real_pct
+
+
 # Dữ liệu BCTC kiểm toán bóc tách chi tiết (Audited Forensics SSOT)
 EXTRACTED_DATA = {
     "HPG": {
@@ -186,13 +221,23 @@ def render_sensitivity_matrix(price, fv_base, ke=0.125, g=0.035):
     
     ke_steps = [ke - 0.010, ke - 0.005, ke, ke + 0.005, ke + 0.010]
     g_steps = [g - 0.010, g - 0.005, g, g + 0.005, g + 0.010]
-    base_spread = max(0.01, ke - g)
+    base_spread = ke - g
+    if base_spread <= 0.005:
+        return ""
     
     matrix_rows = []
     for k_val in ke_steps:
         row_cells = []
         for g_val in g_steps:
-            spread = max(0.005, k_val - g_val)
+            spread = k_val - g_val
+            if spread <= 0.005:
+                row_cells.append(
+                    '<td class="p-2 text-center text-xs font-mono bg-surface-container-high '
+                    'text-on-surface-variant/60 rounded" title="Ke <= g: Gordon không xác định">'
+                    '<div class="font-bold">N/A</div>'
+                    '<div class="text-[10px] opacity-80">Ke &le; g</div></td>'
+                )
+                continue
             fv_val = fv_base * (base_spread / spread)
             mos_val = ((fv_val - price) / fv_val) * 100
             
@@ -235,6 +280,7 @@ def render_sensitivity_matrix(price, fv_base, ke=0.125, g=0.035):
     <div class="flex items-center gap-3 text-[10px] font-mono">
       <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-primary/30 border border-primary"></span> MOS &ge; +25%</span>
       <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-secondary/30 border border-secondary"></span> MOS 0% - 25%</span>
+      <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400/20 border border-amber-400"></span> MOS &minus;15% &rarr; 0%</span>
       <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-error/30 border border-error"></span> MOS &lt; -15%</span>
     </div>
   </div>
@@ -321,27 +367,51 @@ def render_sloan_accrual_module(sym, name, sec_name, sec_code, is_bank=False, to
         ocf = info["ocf"]
         ta = info["ta"]
         notes = info["notes"]
-        sloan_val = ((ni - ocf) / ta) * 100
-        cash_real = (ocf / ni) * 100 if ni != 0 else 0
+        status, sloan_val, cash_real = classify_earnings_quality(ni, ocf, ta)
 
-        if cash_real >= 100.0 or sloan_val <= -5.0:
-            status_badge = '<span class="px-2.5 py-1 rounded bg-primary/20 text-primary border border-primary/40 text-[11px] font-bold font-mono">CHẤT LƯỢNG LỢI NHUẬN XUẤT SẮC (DÒNG TIỀN THỰC VƯỢT TRỘI)</span>'
-            sloan_color = "text-primary"
-            cash_color = "text-primary"
-            ocf_color = "text-primary"
-            icon_color = "text-primary"
-        elif ocf < 0 or sloan_val > 10.0:
-            status_badge = '<span class="px-2.5 py-1 rounded bg-error/20 text-error border border-error/40 text-[11px] font-bold font-mono">CẢNH BÁO DỒN TÍCH: DÒNG TIỀN ÂM (LỢI NHUẬN TRÊN GIẤY)</span>'
-            sloan_color = "text-amber-400"
-            cash_color = "text-error"
-            ocf_color = "text-error"
-            icon_color = "text-error"
-        else:
-            status_badge = '<span class="px-2.5 py-1 rounded bg-secondary/20 text-secondary border border-secondary/40 text-[11px] font-bold font-mono">DỒN TÍCH TIÊU CHUẨN - CHẤT LƯỢNG LÀNH MẠNH</span>'
-            sloan_color = "text-secondary"
-            cash_color = "text-secondary"
-            ocf_color = "text-secondary"
-            icon_color = "text-secondary"
+        badges = {
+            "EXCELLENT": (
+                "bg-primary/20 text-primary border-primary/40",
+                "CHẤT LƯỢNG LỢI NHUẬN XUẤT SẮC (DÒNG TIỀN THỰC VƯỢT TRỘI)",
+                "text-primary",
+            ),
+            "WARNING_NEGATIVE_OCF": (
+                "bg-error/20 text-error border-error/40",
+                "CẢNH BÁO DỒN TÍCH: DÒNG TIỀN ÂM (LỢI NHUẬN TRÊN GIẤY)",
+                "text-error",
+            ),
+            "WARNING_HIGH_ACCRUAL": (
+                "bg-error/20 text-error border-error/40",
+                "CẢNH BÁO DỒN TÍCH CAO (> +10% TỔNG TÀI SẢN)",
+                "text-amber-400",
+            ),
+            "HEALTHY": (
+                "bg-secondary/20 text-secondary border-secondary/40",
+                "DỒN TÍCH TIÊU CHUẨN - CHẤT LƯỢNG LÀNH MẠNH",
+                "text-secondary",
+            ),
+            "UNKNOWN_LOSS": (
+                "bg-surface-container-high text-on-surface-variant border-outline-variant/40",
+                "KHÔNG XÁC ĐỊNH: LỢI NHUẬN ÂM (SLOAN KHÔNG CÓ Ý NGHĨA)",
+                "text-on-surface-variant",
+            ),
+            "UNKNOWN": (
+                "bg-surface-container-high text-on-surface-variant border-outline-variant/40",
+                "KHÔNG XÁC ĐỊNH: THIẾU TỔNG TÀI SẢN",
+                "text-on-surface-variant",
+            ),
+        }
+        badge_cls, badge_text, accent = badges[status]
+        status_badge = (
+            f'<span class="px-2.5 py-1 rounded border text-[11px] font-bold font-mono {badge_cls}">'
+            f"{badge_text}</span>"
+        )
+        sloan_color = accent
+        cash_color = accent
+        ocf_color = "text-error" if status == "WARNING_NEGATIVE_OCF" else accent
+        icon_color = accent
+        sloan_display = f"{sloan_val:+.2f}%"
+        cash_real_display = f"{cash_real:+.1f}%" if cash_real is not None else "N/A"
 
         return f'''
 <!-- ==================== KIỂM TOÁN CHẤT LƯỢNG LỢI NHUẬN & DÒNG TIỀN DỒN TÍCH (SLOAN ACCRUAL) ==================== -->
@@ -357,13 +427,13 @@ def render_sloan_accrual_module(sym, name, sec_name, sec_code, is_bank=False, to
   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
     <div class="bg-surface-container p-3 rounded border border-outline-variant/20">
       <span class="text-[10px] font-mono text-on-surface-variant block uppercase">Sloan Accrual Ratio</span>
-      <span class="text-sm font-bold font-mono {sloan_color} mt-1 block">{sloan_val:+.2f}%</span>
-      <span class="text-[9px] text-on-surface-variant/70 italic">Ngưỡng an toàn: [-10%, +10%]</span>
+      <span class="text-sm font-bold font-mono {sloan_color} mt-1 block">{sloan_display}</span>
+      <span class="text-[9px] text-on-surface-variant/70 italic">Dải chuẩn: [-10%, +10%] · mẫu số: tổng TS cuối kỳ</span>
     </div>
     <div class="bg-surface-container p-3 rounded border border-outline-variant/20">
       <span class="text-[10px] font-mono text-on-surface-variant block uppercase">Tỷ Lệ Chuyển Hóa Tiền (Cash Realization)</span>
-      <span class="text-sm font-bold font-mono {cash_color} mt-1 block">{cash_real:+.1f}%</span>
-      <span class="text-[9px] text-on-surface-variant/70 italic">Mục tiêu lành mạnh: &ge; 80%</span>
+      <span class="text-sm font-bold font-mono {cash_color} mt-1 block">{cash_real_display}</span>
+      <span class="text-[9px] text-on-surface-variant/70 italic">Ngưỡng xuất sắc: &ge; 100% (OCF &ge; LNST)</span>
     </div>
     <div class="bg-surface-container p-3 rounded border border-outline-variant/20">
       <span class="text-[10px] font-mono text-on-surface-variant block uppercase">Dòng Tiền Thuần HĐKD (OCF)</span>
@@ -517,12 +587,41 @@ def render_sloan_accrual_module(sym, name, sec_name, sec_code, is_bank=False, to
 </div>
 '''
 
+def find_block_span(content, marker):
+    """Trả (start, end) của khối bắt đầu bằng `marker` và div bao ngoài kế tiếp.
+
+    Dùng đếm cân bằng <div>/</div> thay vì khớp chuỗi kết thúc, vì nội dung
+    khối thay đổi theo dữ liệu. Trả None nếu không tìm thấy hoặc HTML không cân.
+    """
+    start = content.find(marker)
+    if start == -1:
+        return None
+    div_start = content.find("<div", start)
+    if div_start == -1:
+        return None
+    depth = 0
+    cursor = div_start
+    while True:
+        open_at = content.find("<div", cursor)
+        close_at = content.find("</div>", cursor)
+        if close_at == -1:
+            return None
+        if open_at != -1 and open_at < close_at:
+            depth += 1
+            cursor = open_at + 4
+        else:
+            depth -= 1
+            cursor = close_at + 6
+            if depth == 0:
+                return start, cursor
+
 def upgrade_all_stock_pages():
     market_data, ssot_data = load_stock_data()
     company_files = glob.glob(os.path.join(COMPANIES_DIR, "*.html"))
     print(f"[UPGRADE] Bắt đầu nâng cấp toàn diện 3 giai đoạn cho {len(company_files)} trang cổ phiếu...")
 
     updated_count = 0
+    skipped_count = 0
 
     for fpath in company_files:
         sym = os.path.basename(fpath).replace(".html", "").upper()
@@ -550,6 +649,7 @@ def upgrade_all_stock_pages():
         with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
             content = f.read()
 
+        original_len = len(content)
         changed = False
 
         # 1. Bổ sung Key Takeaways 30 giây nếu chưa có (GIAI ĐOẠN 1)
@@ -570,7 +670,15 @@ def upgrade_all_stock_pages():
                     changed = True
 
         # 2. Bổ sung Ma trận Độ nhạy 5x5 nếu chưa có (GIAI ĐOẠN 1)
-        if "Sensitivity Matrix: Ke vs g" not in content and "Ma Trận Độ Nhạy Định Giá 5x5" not in content:
+        matrix_marker = "<!-- ==================== MA TRẬN ĐỘ NHẠY ĐỊNH GIÁ 5x5 ==================== -->"
+        span = find_block_span(content, matrix_marker)
+        if span is not None:
+            if fv_base > 0 and price > 0:
+                new_matrix_html = render_sensitivity_matrix(price, fv_base, ke, g)
+                if new_matrix_html:
+                    content = content[: span[0]] + new_matrix_html.strip() + content[span[1]:]
+                    changed = True
+        elif "Sensitivity Matrix: Ke vs g" not in content and "Ma Trận Độ Nhạy Định Giá 5x5" not in content:
             if fv_base > 0 and price > 0:
                 matrix_html = render_sensitivity_matrix(price, fv_base, ke, g)
                 
@@ -589,7 +697,14 @@ def upgrade_all_stock_pages():
 
         # 3. Bổ sung hoặc cập nhật Kiểm toán Dòng tiền Dồn tích Sloan Accrual (GIAI ĐOẠN 3)
         sloan_marker = "<!-- ==================== KIỂM TOÁN CHẤT LƯỢNG LỢI NHUẬN & DÒNG TIỀN DỒN TÍCH (SLOAN ACCRUAL) ==================== -->"
-        if sloan_marker in content and sym in EXTRACTED_DATA and ("CHỜ BÓC TÁCH" in content or "Mô Hình CAMEL</span>" in content):
+        sloan_span = find_block_span(content, sloan_marker)
+        if sloan_span is not None:
+            new_sloan_html = render_sloan_accrual_module(
+                sym, name, sec_name, sec_code, is_bank, total_filings, audit_filings
+            )
+            content = content[: sloan_span[0]] + new_sloan_html.strip() + content[sloan_span[1]:]
+            changed = True
+        elif sloan_marker in content and sym in EXTRACTED_DATA and ("CHỜ BÓC TÁCH" in content or "Mô Hình CAMEL</span>" in content):
             p_start = content.find(sloan_marker)
             p_end_marker = "Giải Trình Phương Pháp" if "Giải Trình Phương Pháp" in content[p_start:p_start+4000] else "Giải Trình Quy Chuẩn"
             p_sub = content.find(p_end_marker, p_start)
@@ -636,11 +751,14 @@ def upgrade_all_stock_pages():
                             changed = True
 
         if changed:
+            if content.count("</html>") != 1 or not (0.5 * original_len <= len(content) <= 2.0 * original_len):
+                skipped_count += 1
+                continue
             with open(fpath, "w", encoding="utf-8") as f:
                 f.write(content)
             updated_count += 1
 
-    print(f"[HOÀN TẤT NÂNG CẤP] Đã nâng cấp trọn vẹn Key Takeaways, Ma trận độ nhạy 5x5 và Sloan Accrual Forensics cho {updated_count}/{len(company_files)} trang cổ phiếu.")
+    print(f"[HOÀN TẤT NÂNG CẤP] Đã nâng cấp trọn vẹn Key Takeaways, Ma trận độ nhạy 5x5 và Sloan Accrual Forensics cho {updated_count}/{len(company_files)} trang cổ phiếu (bỏ qua {skipped_count} trang không đạt kiểm tra an toàn).")
 
 if __name__ == "__main__":
     upgrade_all_stock_pages()

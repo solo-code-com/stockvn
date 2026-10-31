@@ -143,7 +143,7 @@ Sai lệch → log `[CẢNH BÁO LỖI OCR]`, không tự sửa số.
    `t_i` là thuế suất thực tế; quét Doanh thu thuần, Doanh thu tài chính, Thu nhập khác; liệt kê từng khoản + trang PDF.
    **EPS chỉ hợp lệ khi `eps_basis ∈ {core_ttm, core_fy_forecast}`.** `annualized_6m` không phải core.
 2. **Adjusted Shareholder NI** = Core NI − Trích Quỹ KTPL − Chi phí pha loãng ESOP (ghi rõ).
-3. **Forensics phi tài chính:** Sloan Accrual = (NI − OCF − ICF)/TS bình quân (TTM/annualize; CAPEX > 1,5× khấu hao → `[CHU KỲ ĐẦU TƯ]`); Altman Z''; Beneish M; Piotroski F.
+3. **Forensics phi tài chính:** Sloan Accrual = (NI − OCF)/Tổng tài sản **cuối kỳ** (TTM/annualized), dải chuẩn `[−10%, +10%]`; Cash Realization = OCF/NI, ngưỡng xuất sắc ≥ 100%; NI ≤ 0 → `KHÔNG XÁC ĐỊNH` (không phân loại). Chuẩn Sloan (1996) dùng TA bình quân và trừ ICF — hệ thống chưa có TA kỳ trước, ghi `[DATA GAP: TA BÌNH QUÂN]`. CAPEX > 1,5× khấu hao → `[CHU KỲ ĐẦU TƯ]`; Altman Z''; Beneish M; Piotroski F.
 4. **Altman Z'':**
    $$Z'' = 6,56X_1 + 3,26X_2 + 6,72X_3 + 1,05X_4$$
    X4 = VCSH / Tổng nợ phải trả. Tính bằng script từ X1–X4; `|Z''_reported − Z''_recomputed| < 0,01`, nếu không → error. `Z''` ngưỡng 1,10; `Z''-EM` ngưỡng 4,35; không trộn.

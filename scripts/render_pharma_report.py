@@ -229,11 +229,19 @@ def main():
         r_row = next((r for r in reg_rows if r["symbol"] == sym), {})
         if not s_row:
             continue
-        gm = float(s_row.get("gross_margin") or 30)
-        nm = float(s_row.get("net_margin") or 15)
-        roe_val = float(r_row.get("roe") or 0.15) * 100
-        div_val = float(r_row.get("dividend_yield") or 5)
-        de_val = float(r_row.get("de_ratio") or 0.3)
+        gm = s_row.get("gross_margin")
+        nm = s_row.get("net_margin")
+        roe_val = r_row.get("roe")
+        div_val = r_row.get("dividend_yield")
+        de_val = r_row.get("de_ratio")
+        if any(v is None for v in (gm, nm, roe_val, div_val, de_val)):
+            # Không suy diễn số thay thế: mã thiếu dữ liệu bị loại khỏi radar
+            continue
+        gm = float(gm)
+        nm = float(nm)
+        roe_val = float(roe_val) * 100
+        div_val = float(div_val)
+        de_val = float(de_val)
         low_lev = max(0, min(100, 100 - de_val * 50))
         radar_names.append(sym)
         radar_data.append([round(gm, 1), round(nm, 1), round(roe_val, 1), round(div_val, 1), round(low_lev, 1)])
@@ -289,17 +297,27 @@ def main():
     cash_values = [round(float(r["cash_balance"]), 1) for r in cash_candidates]
 
     # Sens
-    sens_sym = top5[0]["symbol"] if top5 else "DCL"
-    sens_row = top5[0] if top5 else reg_rows[0]
-    sens_bvps = (sens_row["price"] / sens_row["pb"]) if (sens_row.get("price") and sens_row.get("pb")) else 30000
-    sens_roe = sens_row.get("roe") or 0.15
+    sens_sym = top5[0]["symbol"] if top5 else "-"
+    sens_row = top5[0] if top5 else (reg_rows[0] if reg_rows else {})
+    sens_bvps = None
+    if sens_row.get("price") and sens_row.get("pb") and float(sens_row["pb"]) > 0:
+        sens_bvps = float(sens_row["price"]) / float(sens_row["pb"])
+    sens_roe = sens_row.get("roe")
+    sens_roe = float(sens_roe) if sens_roe is not None else None
+    sens_ok = bool(sens_bvps and sens_bvps > 0 and sens_roe is not None and sens_roe > 0)
+    sens_note = (
+        ""
+        if sens_ok
+        else ' <span style="color:#f59e0b">(N/A — thiếu BVPS/ROE đối soát; không suy diễn số thay thế)</span>'
+    )
     kes = [0.115, 0.12, 0.125, 0.13, 0.135, 0.14, 0.145, 0.15]
     gs = [0.02, 0.025, 0.03, 0.035, 0.04]
     sens_data = []
-    for i, k in enumerate(kes):
-        for j, g in enumerate(gs):
-            if k > g:
-                sens_data.append([i, j, round(sens_bvps * (sens_roe - g) / (k - g), 0)])
+    if sens_ok:
+        for i, k in enumerate(kes):
+            for j, g in enumerate(gs):
+                if k > g:
+                    sens_data.append([i, j, round(sens_bvps * (sens_roe - g) / (k - g), 0)])
 
     chart_html = f"""
 <h2>Biểu đồ</h2>
@@ -332,7 +350,7 @@ def main():
   </div>
 </div>
 <div class="card" style="margin-top:.7rem"><div class="k">Dividend yield (%)</div><div id="chartPharmaDiv" style="height:340px"></div></div>
-<div class="card" style="margin-top:.7rem"><div class="k">Sensitivity Ke–g — {sens_sym}</div><div id="chartPharmaSens" style="height:360px"></div></div>
+<div class="card" style="margin-top:.7rem"><div class="k">Sensitivity Ke–g — {sens_sym}{sens_note}</div><div id="chartPharmaSens" style="height:360px"></div></div>
 <div class="box"><b>Cảnh báo dữ liệu:</b> P/E, P/B, ROE, margins, cash, dividend lấy từ <code>pharma_ecosystem_comparison.csv</code> (nhập tay, chưa đối chiếu PDF); không có số CP/market cap; risk-return dùng 252 phiên gần nhất.</div>
 """
 
