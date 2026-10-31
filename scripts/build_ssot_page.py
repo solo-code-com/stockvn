@@ -168,7 +168,7 @@ def build_ssot_page():
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Sổ Đăng Ký Chân Lý Duy Nhất (SSOT Valuation Registry) | StockVN Analytics</title>
   <meta name="description" content="Sổ đăng ký chân lý duy nhất (Single Source of Truth) lưu trữ toàn bộ tham số mô hình định giá DCF, Justified Multiples, Z''-Score, BVPS và Gate trạng thái của hệ thống."/>
   
@@ -238,7 +238,7 @@ def build_ssot_page():
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded font-mono font-bold">SINGLE SOURCE OF TRUTH (SSOT)</span>
-              <span class="text-xs text-on-surface-variant font-mono">Phiên bản: v2.2-institutional · Chốt kiểm toán: 28/10/2026</span>
+              <span class="text-xs text-on-surface-variant font-mono">Phiên bản: v2.2-institutional · Chốt kiểm toán: 30/10/2026</span>
             </div>
             <h1 class="text-2xl font-bold tracking-tight text-on-surface">Sổ Đăng Ký Chân Lý Duy Nhất & Kiểm Định Mô Hình Định Giá</h1>
             <p class="text-xs text-on-surface-variant mt-2 max-w-3xl leading-relaxed">
@@ -364,7 +364,7 @@ def build_ssot_page():
           </p>
           <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs font-mono">
             <span>StockVN SSOT Registry &copy; 2026. All rights reserved.</span>
-            <span>Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+            <span>Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
           </div>
         </div>
       </section>

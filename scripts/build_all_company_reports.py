@@ -35,7 +35,7 @@ def get_disclaimer():
     <p class="leading-relaxed font-sans">Báo cáo này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến bất thường). Các kết quả định giá (DCF 4 kịch bản, Justified P/B, CAMEL, Z''-Score) và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay khuyến nghị mua/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.</p>
     <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs">
       <span>StockVN Institutional Financial Intelligence Portal &copy; 2026. All rights reserved.</span>
-      <span class="font-mono">Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+      <span class="font-mono">Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
     </div>
   </div>
 </section>
@@ -238,9 +238,9 @@ for item in market_1522:
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>{sym} - {name} ({exch}) | Báo Cáo Hồ Sơ Doanh Nghiệp & BCTC | StockVN Analytics</title>
-  <meta name="description" content="Hồ sơ tài chính và kho tài liệu PDF BCTC kiểm toán, cáo bạch của {name} ({sym} - {exch}). Dữ liệu giao dịch chốt phiên 28/10/2026."/>
+  <meta name="description" content="Hồ sơ tài chính và kho tài liệu PDF BCTC kiểm toán, cáo bạch của {name} ({sym} - {exch}). Dữ liệu giao dịch chốt phiên 30/10/2026."/>
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
@@ -341,7 +341,7 @@ for item in market_1522:
       </div>
       
       <div class="flex items-center gap-3 text-xs font-mono">
-        <span class="text-on-surface-variant">Chốt phiên: <strong>28/10/2026</strong></span>
+        <span class="text-on-surface-variant">Chốt phiên: <strong>30/10/2026</strong></span>
         <code class="px-2 py-1 bg-surface-container rounded text-primary text-[10px] cursor-pointer" onclick="navigator.clipboard.writeText('python scripts/query_stock.py --ticker {sym}'); alert('Đã sao chép lệnh CLI!');">
           query --ticker {sym}
         </code>
@@ -738,7 +738,7 @@ top_opp_full_html = f"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Top 10 Cơ Hội Định Lượng & Top 5 Cho 20 Nhóm Ngành | StockVN Analytics</title>
   <meta name="description" content="Danh mục Top 10 cơ hội toàn thị trường và Top 5 tiềm năng cho toàn bộ 20 nhóm ngành ICB dựa trên 1.522 mã cổ phiếu và 16.546 file BCTC kiểm toán."/>
   
@@ -840,7 +840,7 @@ top_opp_full_html = f"""<!DOCTYPE html>
       </div>
       
       <div class="flex items-center gap-4 text-xs font-mono">
-        <span class="text-on-surface-variant">Dữ liệu chốt phiên: <strong class="text-primary">28/10/2026</strong></span>
+        <span class="text-on-surface-variant">Dữ liệu chốt phiên: <strong class="text-primary">30/10/2026</strong></span>
         <span class="px-2.5 py-1 bg-surface-container text-secondary rounded">1.522 Mã & 20 Ngành</span>
       </div>
     </header>
@@ -895,7 +895,7 @@ top_opp_full_html = f"""<!DOCTYPE html>
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="material-symbols-outlined text-primary text-xl">format_list_numbered</span>
-              <h2 class="text-sm font-bold uppercase tracking-wider">Bảng Xếp Hạng Top 10 Toàn Thị Trường (Phiên 28/10/2026)</h2>
+              <h2 class="text-sm font-bold uppercase tracking-wider">Bảng Xếp Hạng Top 10 Toàn Thị Trường (Phiên 30/10/2026)</h2>
             </div>
             <span class="text-xs text-on-surface-variant font-mono">Xếp hạng theo Điểm Định Lượng &amp; Biên An Toàn</span>
           </div>

@@ -42,7 +42,7 @@ def get_disclaimer(relative_path=""):
     <p class="leading-relaxed font-sans">Báo cáo này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến bất thường). Các kết quả định giá (DCF 4 kịch bản, Justified P/B, CAMEL, Z''-Score) và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay khuyến nghị mua/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.</p>
     <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs">
       <span>StockVN Institutional Financial Intelligence Portal &copy; 2026. All rights reserved.</span>
-      <span class="font-mono">Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+      <span class="font-mono">Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
     </div>
   </div>
 </section>
@@ -84,7 +84,7 @@ with open('templates/boloccaocap/code.html', 'r', encoding='utf-8') as f:
 screener_html = clean_compliance_terms(screener_html)
 screener_html = re.sub(r'<title>.*?</title>', '<title>Bộ Lọc Định Lượng Nâng Cao (CANSLIM & MOS) | StockVN Analytics</title>', screener_html)
 if '<meta name="vfi-as-of"' not in screener_html:
-    screener_html = screener_html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-28"/>\n')
+    screener_html = screener_html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-30"/>\n')
 
 # Cập nhật điều hướng
 screener_html = screener_html.replace('data-path="toan-canh-thi-truong" href="#"', 'href="index.html"')
@@ -113,7 +113,7 @@ with open('templates/Baocaonganh/code.html', 'r', encoding='utf-8') as f:
 sectors_html = clean_compliance_terms(sectors_html)
 sectors_html = re.sub(r'<title>.*?</title>', '<title>Báo Cáo Nghiên Cứu Chu Kỳ 6 Nhóm Ngành Trọng Điểm 2026 | StockVN Analytics</title>', sectors_html)
 if '<meta name="vfi-as-of"' not in sectors_html:
-    sectors_html = sectors_html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-28"/>\n')
+    sectors_html = sectors_html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-30"/>\n')
 
 # Cập nhật điều hướng
 sectors_html = sectors_html.replace('data-path="toan-canh-thi-truong" href="#"', 'href="index.html"')
@@ -264,7 +264,7 @@ for ticker, meta in stocks_meta.items():
     page = stock_template
     page = re.sub(r'<title>.*?</title>', f'<title>{ticker} - Báo Cáo Phân Tích Định Lượng 5 Tầng | StockVN Analytics</title>', page)
     if '<meta name="vfi-as-of"' not in page:
-        page = page.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-28"/>\n')
+        page = page.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-30"/>\n')
 
     # Thay thế thông tin chung
     page = page.replace('MBB', ticker)

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html class="dark" lang="vi"><head><meta charset="UTF-8">
+<html lang="vi"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="vfi-as-of" content="2026-10-28">
+<meta name="vfi-as-of" content="2026-10-30">
 <title>IDC — Phân tích định lượng v2.1-rc3.1 [CONSOLE 8-BIT]</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #10141a;
-  --card: #181c22;
-  --card-hover: #1c2026;
-  --text: #dfe2eb;
-  --muted: #bbcabf;
-  --line: #3c4a42;
+  --bg: #090a0d;
+  --card: #0f1015;
+  --card-hover: #14161f;
+  --text: #e6e8ed;
+  --muted: #757b8a;
+  --line: #222530;
   --line-dashed: #2e3240;
   --num-cyan: #00e5ff;
   --num-green: #00e676;
@@ -21,12 +21,12 @@
   --num-red: #ff3b5c;
   --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; border-radius: 0 !important; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-mono);
   line-height: 1.6;
   font-size: 13.5px;
 }
@@ -236,48 +236,7 @@ ul { margin: 0.4rem 0; padding-left: 1.2rem; }
 }
 html, body { max-width: 100%; overflow-x: hidden; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-</style><link rel="stylesheet" href="assets/portal-nav.css"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="assets/tailwind.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            surface: '#10141a',
-            'surface-container-lowest': '#0a0e14',
-            'surface-container-low': '#181c22',
-            'surface-container': '#1c2026',
-            'surface-container-high': '#262a31',
-            'surface-container-highest': '#31353c',
-            'on-surface': '#dfe2eb',
-            'on-surface-variant': '#bbcabf',
-            primary: '#4edea3',
-            secondary: '#7bd0ff',
-            error: '#ffb4ab',
-            'outline-variant': '#3c4a42'
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-</head><body class="pn-terminal"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Thị Trường</div><nav class="pn-nav"><a class="pn-link" href="index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link" href="screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Bộ Lọc 1.522 Cổ Phiếu</span></a><a class="pn-link pn-amber" href="top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top 10 Cơ Hội Biên An Toàn</span></a><a class="pn-link pn-rose" href="top-risks.html"><span class="material-symbols-outlined">warning</span><span class="pn-link-text">Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ</span></a><a class="pn-link pn-cyan" href="filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC (16.546 file)</span></a></nav><div class="pn-group">Báo Cáo 20 Nhóm Ngành</div><nav class="pn-nav"><a class="pn-link" href="sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Tổng Hợp 20 Ngành ICB</span></a><a class="pn-link" href="sectors/bank.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">Ngân Hàng</span></a><a class="pn-link" href="sectors/real-estate.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Bất Động Sản Dân Cư</span></a><a class="pn-link pn-active" href="sectors/industrial-park.html" aria-current="page"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">BĐS Khu Công Nghiệp</span></a><a class="pn-link" href="sectors/steel.html"><span class="material-symbols-outlined">construction</span><span class="pn-link-text">Thép & Kim Loại</span></a><a class="pn-link" href="sectors/pharma.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm & Y Tế</span></a><a class="pn-link" href="sectors/oil-gas.html"><span class="material-symbols-outlined">local_gas_station</span><span class="pn-link-text">Dầu Khí & Năng Lượng</span></a><a class="pn-link" href="sectors/technology.html"><span class="material-symbols-outlined">terminal</span><span class="pn-link-text">Công Nghệ Thông Tin</span></a><a class="pn-link" href="sectors/retail.html"><span class="material-symbols-outlined">shopping_cart</span><span class="pn-link-text">Bán Lẻ & Tiêu Dùng</span></a><a class="pn-link" href="sectors/logistics.html"><span class="material-symbols-outlined">directions_boat</span><span class="pn-link-text">Vận Tải & Logistics</span></a><a class="pn-link" href="sectors/construction.html"><span class="material-symbols-outlined">engineering</span><span class="pn-link-text">Xây Dựng & Hạ Tầng</span></a><a class="pn-link" href="sectors/building-materials.html"><span class="material-symbols-outlined">foundation</span><span class="pn-link-text">Xi Măng & VLXD</span></a><a class="pn-link" href="sectors/food-beverage.html"><span class="material-symbols-outlined">restaurant</span><span class="pn-link-text">Thực Phẩm & Đồ Uống</span></a><a class="pn-link" href="sectors/power-energy.html"><span class="material-symbols-outlined">bolt</span><span class="pn-link-text">Điện & NL Tái Tạo</span></a><a class="pn-link" href="sectors/chemicals.html"><span class="material-symbols-outlined">science</span><span class="pn-link-text">Hóa Chất & Phân Bón</span></a><a class="pn-link" href="sectors/agriculture.html"><span class="material-symbols-outlined">set_meal</span><span class="pn-link-text">Nông Nghiệp & Thủy Sản</span></a><a class="pn-link" href="sectors/textiles.html"><span class="material-symbols-outlined">checkroom</span><span class="pn-link-text">Dệt May & Da Giày</span></a><a class="pn-link" href="sectors/furniture.html"><span class="material-symbols-outlined">chair</span><span class="pn-link-text">Gỗ & Nội Thất</span></a><a class="pn-link" href="sectors/insurance.html"><span class="material-symbols-outlined">shield</span><span class="pn-link-text">Bảo Hiểm</span></a><a class="pn-link" href="sectors/water-env.html"><span class="material-symbols-outlined">water_drop</span><span class="pn-link-text">Nước & Môi Trường</span></a><a class="pn-link" href="sectors/other.html"><span class="material-symbols-outlined">more_horiz</span><span class="pn-link-text">Dịch Vụ & Đa Ngành Khác</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>Hệ Thống</span><b>HOẠT ĐỘNG</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Độ Bao Phủ</span><b>1.522 Mã</b></div></div></aside><div class="wrap">
-<!-- CANONICAL_BANNER -->
-<div style="background: #181c22; border: 1px solid #3c4a42; border-left: 4px solid #4edea3; padding: 12px 16px; margin: 16px 0; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-  <div style="display: flex; align-items: center; gap: 10px;">
-    <span class="material-symbols-outlined" style="color: #4edea3; font-size: 20px;">verified</span>
-    <span style="font-size: 13px; color: #dfe2eb;"><strong>Báo Cáo Doanh Nghiệp Chuẩn 5 Tầng</strong> — Dữ liệu SSOT, biểu đồ phân tích và Cổng tra cứu BCTC trực tuyến đã được tích hợp đầy đủ.</span>
-  </div>
-  <a href="companies/IDC.html" style="background: #4edea3; color: #0a0e14; padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
-    <span>Xem Báo Cáo IDC Chuẩn</span>
-    <span class="material-symbols-outlined" style="font-size: 14px;">arrow_forward</span>
-  </a>
-</div>
-
+</style><link rel="stylesheet" href="assets/portal-nav.css"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/></head><body class="pn-terminal"><!-- pn-layout:v1 --><button class="pn-burger" id="pn-burger" type="button" aria-label="Mở menu điều hướng" aria-controls="pn-sidebar" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button><div class="pn-overlay" id="pn-overlay"></div><aside class="pn-sidebar" id="pn-sidebar" aria-label="Điều hướng chính"><div class="pn-sidebar-inner"><div class="pn-brand"><span class="material-symbols-outlined">analytics</span><span class="pn-brand-text">Workspace Terminal</span></div><div class="pn-group">Phân Hệ Thị Trường</div><nav class="pn-nav"><a class="pn-link" href="index.html"><span class="material-symbols-outlined">monitoring</span><span class="pn-link-text">Tổng Quan VN-Index</span></a><a class="pn-link" href="screener.html"><span class="material-symbols-outlined">filter_alt</span><span class="pn-link-text">Bộ Lọc 1.522 Cổ Phiếu</span></a><a class="pn-link pn-amber" href="top-opportunities.html"><span class="material-symbols-outlined">military_tech</span><span class="pn-link-text">Top 10 Cơ Hội Biên An Toàn</span></a><a class="pn-link pn-rose" href="top-risks.html"><span class="material-symbols-outlined">warning</span><span class="pn-link-text">Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ</span></a><a class="pn-link pn-cyan" href="filings.html"><span class="material-symbols-outlined">folder_open</span><span class="pn-link-text">Kho Cáo Bạch & BCTC (16.546 file)</span></a></nav><div class="pn-group">Báo Cáo 20 Nhóm Ngành</div><nav class="pn-nav"><a class="pn-link" href="sectors.html"><span class="material-symbols-outlined">query_stats</span><span class="pn-link-text">Tổng Hợp 20 Ngành ICB</span></a><a class="pn-link" href="sectors/bank.html"><span class="material-symbols-outlined">account_balance</span><span class="pn-link-text">Ngân Hàng</span></a><a class="pn-link" href="sectors/real-estate.html"><span class="material-symbols-outlined">apartment</span><span class="pn-link-text">Bất Động Sản Dân Cư</span></a><a class="pn-link" href="sectors/industrial-park.html"><span class="material-symbols-outlined">factory</span><span class="pn-link-text">BĐS Khu Công Nghiệp</span></a><a class="pn-link" href="sectors/steel.html"><span class="material-symbols-outlined">construction</span><span class="pn-link-text">Thép & Kim Loại</span></a><a class="pn-link" href="sectors/pharma.html"><span class="material-symbols-outlined">medication</span><span class="pn-link-text">Dược Phẩm & Y Tế</span></a><a class="pn-link" href="sectors/oil-gas.html"><span class="material-symbols-outlined">local_gas_station</span><span class="pn-link-text">Dầu Khí & Năng Lượng</span></a><a class="pn-link" href="sectors/technology.html"><span class="material-symbols-outlined">terminal</span><span class="pn-link-text">Công Nghệ Thông Tin</span></a><a class="pn-link" href="sectors/retail.html"><span class="material-symbols-outlined">shopping_cart</span><span class="pn-link-text">Bán Lẻ & Tiêu Dùng</span></a><a class="pn-link" href="sectors/logistics.html"><span class="material-symbols-outlined">directions_boat</span><span class="pn-link-text">Vận Tải & Logistics</span></a><a class="pn-link" href="sectors/construction.html"><span class="material-symbols-outlined">engineering</span><span class="pn-link-text">Xây Dựng & Hạ Tầng</span></a><a class="pn-link" href="sectors/building-materials.html"><span class="material-symbols-outlined">foundation</span><span class="pn-link-text">Xi Măng & VLXD</span></a><a class="pn-link" href="sectors/food-beverage.html"><span class="material-symbols-outlined">restaurant</span><span class="pn-link-text">Thực Phẩm & Đồ Uống</span></a><a class="pn-link" href="sectors/power-energy.html"><span class="material-symbols-outlined">bolt</span><span class="pn-link-text">Điện & NL Tái Tạo</span></a><a class="pn-link" href="sectors/chemicals.html"><span class="material-symbols-outlined">science</span><span class="pn-link-text">Hóa Chất & Phân Bón</span></a><a class="pn-link" href="sectors/agriculture.html"><span class="material-symbols-outlined">set_meal</span><span class="pn-link-text">Nông Nghiệp & Thủy Sản</span></a><a class="pn-link" href="sectors/textiles.html"><span class="material-symbols-outlined">checkroom</span><span class="pn-link-text">Dệt May & Da Giày</span></a><a class="pn-link" href="sectors/furniture.html"><span class="material-symbols-outlined">chair</span><span class="pn-link-text">Gỗ & Nội Thất</span></a><a class="pn-link" href="sectors/insurance.html"><span class="material-symbols-outlined">shield</span><span class="pn-link-text">Bảo Hiểm</span></a><a class="pn-link" href="sectors/water-env.html"><span class="material-symbols-outlined">water_drop</span><span class="pn-link-text">Nước & Môi Trường</span></a><a class="pn-link" href="sectors/other.html"><span class="material-symbols-outlined">more_horiz</span><span class="pn-link-text">Dịch Vụ & Đa Ngành Khác</span></a></nav></div><div class="pn-status"><div class="pn-status-row"><span>Hệ Thống</span><b>HOẠT ĐỘNG</b></div><div class="pn-status-bar"><span></span></div><div class="pn-status-row"><span>Độ Bao Phủ</span><b>1.522 Mã</b></div></div></aside><div class="wrap">
 
 <!-- Terminal Window Top Bar -->
 <div class="terminal-top-strip">
@@ -292,7 +251,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <span class="t-sep">│</span>
     <span>SSOT_IDC</span>
     <span class="t-sep">│</span>
-    <span>2026-10-28</span>
+    <span>2026-10-30</span>
   </div>
 </div>
 
@@ -302,10 +261,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
 <header>
   <div class="cli-badge">[SƠ BỘ · PRELIMINARY] · 2.2.0</div>
   <h1>IDC — TỔNG CÔNG TY IDICO - CTCP</h1>
-  <div class="muted">Ngành: BẤT ĐỘNG SẢN KHU CÔNG NGHIỆP · Kỳ BCTC: 2025 Kiểm toán · Ngày giá: 2026-10-28</div>
+  <div class="muted">Ngành: BẤT ĐỘNG SẢN KHU CÔNG NGHIỆP · Kỳ BCTC: 2025 Kiểm toán · Ngày giá: 2026-10-30</div>
   <div class="sig" style="margin-top: 0.5rem;">[TÍN HIỆU]: CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI</div>
   <div class="muted" style="margin-top: 0.35rem;">Signal Gate: <b>FAIL</b> · REPORT_NOT_VERIFIED;BLOCKING_FLAG</div>
- <div class="muted" style="margin-top:0.35rem;">Theo dõi định lượng: <b>THEO DÕI ĐỊNH LƯỢNG — BIÊN AN TOÀN CAO</b> · MoS 25.8%; ADTV20 43.5 tỷ; giá trên MA50; blocking flag · Mô hình: <b>SƠ BỘ</b></div>
+ <div class="muted" style="margin-top:0.35rem;">Theo dõi định lượng: <b>THEO DÕI ĐỊNH LƯỢNG — BIÊN AN TOÀN CAO</b> · MoS 29.5%; ADTV20 43.2 tỷ; giá trên MA50; blocking flag · Mô hình: <b>SƠ BỘ</b></div>
 </header>
 
 <h2>A1. Data Provenance &amp; Audit</h2>
@@ -319,14 +278,14 @@ html, body { max-width: 100%; overflow-x: hidden; }
 </tbody></table></div>
 
 <div class="grid">
-  <div class="card"><div class="k">Thị giá (Close)</div><div class="v"><span data-vfi="IDC|price_close">36.000</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
+  <div class="card"><div class="k">Thị giá (Close)</div><div class="v"><span data-vfi="IDC|price_close">34.200</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
   <div class="card"><div class="k">BVPS mẹ (Trừ NCI)</div><div class="v"><span data-vfi="IDC|bvps">17.020,80</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
-  <div class="card"><div class="k">P/B Định giá</div><div class="v"><span data-vfi="IDC|pb">2,12x</span></div></div>
-  <div class="card"><div class="k">P/E Định giá</div><div class="v"><span data-vfi="IDC|pe">7,07x</span></div></div>
+  <div class="card"><div class="k">P/B Định giá</div><div class="v"><span data-vfi="IDC|pb">2,01x</span></div></div>
+  <div class="card"><div class="k">P/E Định giá</div><div class="v"><span data-vfi="IDC|pe">6,72x</span></div></div>
   <div class="card"><div class="k">EPS (reported_fy)</div><div class="v"><span data-vfi="IDC|eps_core">5.090</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
   <div class="card"><div class="k">FV Base (Hợp lý)</div><div class="v"><span data-vfi="IDC|fv_base">48.500</span> <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
-  <div class="card"><div class="k">Margin of Safety</div><div class="v"><span data-vfi="IDC|mos">25,8%</span></div></div>
-  <div class="card"><div class="k">Upside Tiềm năng</div><div class="v"><span data-vfi="IDC|upside">34,7%</span></div></div>
+  <div class="card"><div class="k">Margin of Safety</div><div class="v"><span data-vfi="IDC|mos">29,5%</span></div></div>
+  <div class="card"><div class="k">Upside Tiềm năng</div><div class="v"><span data-vfi="IDC|upside">41,8%</span></div></div>
 </div>
 
 <div class="cli-divider">-- ------------------------------------------------------------------------------------------------------ --</div>
@@ -358,14 +317,14 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 <h2>I. Thanh khoản &amp; Rủi ro thị trường</h2>
 <div class="grid">
-  <div class="card"><div class="k">ADTV₂₀</div><div class="v" style="color:var(--num-cyan);">43,5 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
-  <div class="card"><div class="k">ADTV₅₀</div><div class="v" style="color:var(--num-cyan);">41,4 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
-  <div class="card"><div class="k">Beta 1Y / 3Y</div><div class="v" style="color:var(--num-amber);">0,77 / 1,12</div></div>
-  <div class="card"><div class="k">Vol 1Y (Biến động)</div><div class="v" style="color:var(--num-red);">36,1%</div></div>
+  <div class="card"><div class="k">ADTV₂₀</div><div class="v" style="color:var(--num-cyan);">43,2 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
+  <div class="card"><div class="k">ADTV₅₀</div><div class="v" style="color:var(--num-cyan);">41,8 <span style="font-size:0.75rem;color:var(--muted)">tỷ</span></div></div>
+  <div class="card"><div class="k">Beta 1Y / 3Y</div><div class="v" style="color:var(--num-amber);">0,78 / 1,12</div></div>
+  <div class="card"><div class="k">Vol 1Y (Biến động)</div><div class="v" style="color:var(--num-red);">36,3%</div></div>
   <div class="card"><div class="k">Max DD Lịch sử</div><div class="v" style="color:var(--num-red);">-68,3%</div></div>
-  <div class="card"><div class="k">DD từ Đỉnh 52W</div><div class="v" style="color:var(--num-red);">-21,2%</div></div>
+  <div class="card"><div class="k">DD từ Đỉnh 52W</div><div class="v" style="color:var(--num-red);">-25,1%</div></div>
   <div class="card"><div class="k">Đỉnh 52W</div><div class="v" style="color:var(--num-cyan);">45.677 <span style="font-size:0.75rem;color:var(--muted)">VNĐ</span></div></div>
-  <div class="card"><div class="k">Ngày chốt số</div><div class="v" style="color:#fff;font-size:1rem;">28/10/2026</div></div>
+  <div class="card"><div class="k">Ngày chốt số</div><div class="v" style="color:#fff;font-size:1rem;">30/10/2026</div></div>
 </div>
 
 <h2>II. BCTC Kiểm Toán &amp; Cơ cấu Tài chính</h2>
@@ -413,7 +372,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <tr><td>Bull (Xác suất 25%)</td><td style="text-align:right;color:var(--num-green);font-weight:700;"><span data-vfi="IDC|fv_bull">56.000</span></td><td>Giá thuê 155 USD/m2, mở rộng KCN Tân Phước 1 sớm</td></tr>
     <tr><td>Severe Stress-Test</td><td style="text-align:right;color:var(--num-red);font-weight:700;">30.000</td><td>FDI toàn cầu giảm 20%, tỷ lệ lấp đầy KCN mới chỉ 30%</td></tr>
     <tr><td>FV Weighted (Bình quân)</td><td style="text-align:right;color:var(--num-cyan);font-weight:700;">47.750</td><td>Trọng số 0,25 Bear / 0,50 Base / 0,25 Bull</td></tr>
-    <tr><td>MoS / Upside</td><td style="text-align:right;color:var(--num-green);font-weight:800;"><span data-vfi="IDC|mos">25,8%</span> / <span data-vfi="IDC|upside">34,7%</span></td><td>Tuân thủ chuẩn CR-04</td></tr>
+    <tr><td>MoS / Upside</td><td style="text-align:right;color:var(--num-green);font-weight:800;"><span data-vfi="IDC|mos">29,5%</span> / <span data-vfi="IDC|upside">41,8%</span></td><td>Tuân thủ chuẩn CR-04</td></tr>
   </tbody>
 </table></div>
 <div class="muted" style="margin-top:0.5rem">Ke hiện hành 11,1% · g dài hạn 3,0%. Phương pháp: SOTP_FCFF_Industrial_Park_carryforward.</div>
@@ -435,7 +394,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
 <section id="disclaimer" style="margin-top:2rem;padding:1rem 1.2rem;border:1px dashed var(--line-dashed);background:var(--card);">
   <b style="color:#fff;">[!] TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM PHÁP LÝ</b>
-  <p class="muted" style="margin-top:0.4rem;line-height:1.6;">Nội dung là phân tích định lượng dựa trên dữ liệu công khai, chỉ mang tính tham khảo, không phải tư vấn hoặc khuyến nghị đầu tư chứng khoán. Kết quả phụ thuộc giả định mô hình; giá trị nội tại có thể sai lệch đáng kể. Người đọc tự chịu trách nhiệm về quyết định của mình và nên tham khảo tổ chức được cấp phép. Ngày dữ liệu: 2026-10-28 · Phiên bản: 2.2.0 · Run ID: 20261029T102456-8ecd9f.</p>
+  <p class="muted" style="margin-top:0.4rem;line-height:1.6;">Nội dung là phân tích định lượng dựa trên dữ liệu công khai, chỉ mang tính tham khảo, không phải tư vấn hoặc khuyến nghị đầu tư chứng khoán. Kết quả phụ thuộc giả định mô hình; giá trị nội tại có thể sai lệch đáng kể. Người đọc tự chịu trách nhiệm về quyết định của mình và nên tham khảo tổ chức được cấp phép. Ngày dữ liệu: 2026-10-30 · Phiên bản: 2.2.0 · Run ID: 20261101T001049-702d64.</p>
 </section>
 
 <div class="box" style="display:flex;justify-content:space-between;align-items:center;background:#06070a;border:1px solid #222634;font-size:0.72rem;color:#7b8396;padding:0.4rem 0.8rem;margin-top:1.5rem;flex-wrap:wrap;gap:0.5rem;">
@@ -445,7 +404,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <span style="margin-left:0.5rem;">MODEL: SOTP/FCFF CARRY-FORWARD</span>
   </div>
   <div>
-    <span>AS-OF: 2026-10-28</span>
+    <span>AS-OF: 2026-10-30</span>
     <span style="margin-left:0.5rem;color:var(--num-green);">● READY</span>
   </div>
 </div>
@@ -458,7 +417,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     axisLine: { lineStyle: { color: '#2e3342' } },
     splitLine: { lineStyle: { color: '#181b24', type: 'dashed' } }
   };
-  var dates = ["2025-10-23", "2025-10-24", "2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-27", "2025-11-28", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-25", "2025-12-26", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-28", "2026-04-29", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28"], closes = [29188.0, 29356.0, 30279.0, 30950.0, 31789.0, 31872.0, 31956.0, 32040.0, 31956.0, 32376.0, 32124.0, 31872.0, 31537.0, 32879.0, 32963.0, 34976.0, 35815.0, 35563.0, 34473.0, 34808.0, 34556.0, 34556.0, 33550.0, 33382.0, 34305.0, 33382.0, 33802.0, 33466.0, 33298.0, 33560.0, 34171.0, 33648.0, 32863.0, 32514.0, 32340.0, 32253.0, 31033.0, 31468.0, 32253.0, 32166.0, 31730.0, 32427.0, 32427.0, 32253.0, 32427.0, 32079.0, 31730.0, 31817.0, 32166.0, 31730.0, 31381.0, 31817.0, 33909.0, 33037.0, 33996.0, 33996.0, 34432.0, 34868.0, 34432.0, 34258.0, 37657.0, 38791.0, 40796.0, 41319.0, 39662.0, 38355.0, 39575.0, 40185.0, 40360.0, 41754.0, 42277.0, 45154.0, 43759.0, 41842.0, 42103.0, 40098.0, 39488.0, 40534.0, 40447.0, 40970.0, 42277.0, 41406.0, 43149.0, 42365.0, 42190.0, 43236.0, 42190.0, 40185.0, 39052.0, 37745.0, 33996.0, 36176.0, 38268.0, 39139.0, 38529.0, 38093.0, 38093.0, 38355.0, 38355.0, 37919.0, 36960.0, 38965.0, 40796.0, 40796.0, 42277.0, 42539.0, 42975.0, 42975.0, 41842.0, 40796.0, 39837.0, 40970.0, 42365.0, 42452.0, 42190.0, 42016.0, 41580.0, 41754.0, 42539.0, 42800.0, 42103.0, 40360.0, 40534.0, 40098.0, 39750.0, 39837.0, 39401.0, 39401.0, 39052.0, 39227.0, 40185.0, 40011.0, 39052.0, 38878.0, 38006.0, 38355.0, 38268.0, 37309.0, 36699.0, 38180.0, 38529.0, 38006.0, 37570.0, 38355.0, 37745.0, 37832.0, 37832.0, 38006.0, 37396.0, 37919.0, 37919.0, 37832.0, 37047.0, 37047.0, 37222.0, 37919.0, 37919.0, 38006.0, 37919.0, 38268.0, 37745.0, 36699.0, 36437.0, 35827.0, 35565.0, 35827.0, 35391.0, 35914.0, 36176.0, 36263.0, 36263.0, 35478.0, 34868.0, 35478.0, 34868.0, 34258.0, 34258.0, 32776.0, 33386.0, 32863.0, 33299.0, 32602.0, 32166.0, 32950.0, 32602.0, 32500.0, 33300.0, 31500.0, 32200.0, 32100.0, 32500.0, 32600.0, 33300.0, 33300.0, 33000.0, 32700.0, 33600.0, 34300.0, 34100.0, 34300.0, 34200.0, 33600.0, 33300.0, 32900.0, 32400.0, 31800.0, 33000.0, 32700.0, 32500.0, 32600.0, 32500.0, 32500.0, 32000.0, 31900.0, 31600.0, 31300.0, 31000.0, 30800.0, 30000.0, 30700.0, 31000.0, 31000.0, 32000.0, 32200.0, 33200.0, 33600.0, 33600.0, 33600.0, 33400.0, 33400.0, 33500.0, 33600.0, 33600.0, 33700.0, 33800.0, 33900.0, 35600.0, 34900.0, 35500.0, 35300.0, 34300.0, 33700.0, 33700.0, 33900.0, 33900.0, 35200.0, 34900.0, 35800.0, 36000.0, 36500.0, 36000.0, 36000.0];
+  var dates = ["2025-10-27", "2025-10-28", "2025-10-29", "2025-10-30", "2025-10-31", "2025-11-03", "2025-11-04", "2025-11-05", "2025-11-06", "2025-11-07", "2025-11-10", "2025-11-11", "2025-11-12", "2025-11-13", "2025-11-14", "2025-11-17", "2025-11-18", "2025-11-19", "2025-11-20", "2025-11-21", "2025-11-24", "2025-11-25", "2025-11-26", "2025-11-27", "2025-11-28", "2025-12-01", "2025-12-02", "2025-12-03", "2025-12-04", "2025-12-05", "2025-12-08", "2025-12-09", "2025-12-10", "2025-12-11", "2025-12-12", "2025-12-15", "2025-12-16", "2025-12-17", "2025-12-18", "2025-12-19", "2025-12-22", "2025-12-23", "2025-12-24", "2025-12-25", "2025-12-26", "2025-12-29", "2025-12-30", "2025-12-31", "2026-01-05", "2026-01-06", "2026-01-07", "2026-01-08", "2026-01-09", "2026-01-12", "2026-01-13", "2026-01-14", "2026-01-15", "2026-01-16", "2026-01-19", "2026-01-20", "2026-01-21", "2026-01-22", "2026-01-23", "2026-01-26", "2026-01-27", "2026-01-28", "2026-01-29", "2026-01-30", "2026-02-02", "2026-02-03", "2026-02-04", "2026-02-05", "2026-02-06", "2026-02-09", "2026-02-10", "2026-02-11", "2026-02-12", "2026-02-13", "2026-02-23", "2026-02-24", "2026-02-25", "2026-02-26", "2026-02-27", "2026-03-02", "2026-03-03", "2026-03-04", "2026-03-05", "2026-03-06", "2026-03-09", "2026-03-10", "2026-03-11", "2026-03-12", "2026-03-13", "2026-03-16", "2026-03-17", "2026-03-18", "2026-03-19", "2026-03-20", "2026-03-23", "2026-03-24", "2026-03-25", "2026-03-26", "2026-03-27", "2026-03-30", "2026-03-31", "2026-04-01", "2026-04-02", "2026-04-03", "2026-04-06", "2026-04-07", "2026-04-08", "2026-04-09", "2026-04-10", "2026-04-13", "2026-04-14", "2026-04-15", "2026-04-16", "2026-04-17", "2026-04-20", "2026-04-21", "2026-04-22", "2026-04-23", "2026-04-24", "2026-04-28", "2026-04-29", "2026-05-04", "2026-05-05", "2026-05-06", "2026-05-07", "2026-05-08", "2026-05-11", "2026-05-12", "2026-05-13", "2026-05-14", "2026-05-15", "2026-05-18", "2026-05-19", "2026-05-20", "2026-05-21", "2026-05-22", "2026-05-25", "2026-05-26", "2026-05-27", "2026-05-28", "2026-05-29", "2026-06-01", "2026-06-02", "2026-06-03", "2026-06-04", "2026-06-05", "2026-06-08", "2026-06-09", "2026-06-10", "2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-26", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30"], closes = [30279.0, 30950.0, 31789.0, 31872.0, 31956.0, 32040.0, 31956.0, 32376.0, 32124.0, 31872.0, 31537.0, 32879.0, 32963.0, 34976.0, 35815.0, 35563.0, 34473.0, 34808.0, 34556.0, 34556.0, 33550.0, 33382.0, 34305.0, 33382.0, 33802.0, 33466.0, 33298.0, 33560.0, 34171.0, 33648.0, 32863.0, 32514.0, 32340.0, 32253.0, 31033.0, 31468.0, 32253.0, 32166.0, 31730.0, 32427.0, 32427.0, 32253.0, 32427.0, 32079.0, 31730.0, 31817.0, 32166.0, 31730.0, 31381.0, 31817.0, 33909.0, 33037.0, 33996.0, 33996.0, 34432.0, 34868.0, 34432.0, 34258.0, 37657.0, 38791.0, 40796.0, 41319.0, 39662.0, 38355.0, 39575.0, 40185.0, 40360.0, 41754.0, 42277.0, 45154.0, 43759.0, 41842.0, 42103.0, 40098.0, 39488.0, 40534.0, 40447.0, 40970.0, 42277.0, 41406.0, 43149.0, 42365.0, 42190.0, 43236.0, 42190.0, 40185.0, 39052.0, 37745.0, 33996.0, 36176.0, 38268.0, 39139.0, 38529.0, 38093.0, 38093.0, 38355.0, 38355.0, 37919.0, 36960.0, 38965.0, 40796.0, 40796.0, 42277.0, 42539.0, 42975.0, 42975.0, 41842.0, 40796.0, 39837.0, 40970.0, 42365.0, 42452.0, 42190.0, 42016.0, 41580.0, 41754.0, 42539.0, 42800.0, 42103.0, 40360.0, 40534.0, 40098.0, 39750.0, 39837.0, 39401.0, 39401.0, 39052.0, 39227.0, 40185.0, 40011.0, 39052.0, 38878.0, 38006.0, 38355.0, 38268.0, 37309.0, 36699.0, 38180.0, 38529.0, 38006.0, 37570.0, 38355.0, 37745.0, 37832.0, 37832.0, 38006.0, 37396.0, 37919.0, 37919.0, 37832.0, 37047.0, 37047.0, 37222.0, 37919.0, 37919.0, 38006.0, 37919.0, 38268.0, 37745.0, 36699.0, 36437.0, 35827.0, 35565.0, 35827.0, 35391.0, 35914.0, 36176.0, 36263.0, 36263.0, 35478.0, 34868.0, 35478.0, 34868.0, 34258.0, 34258.0, 32776.0, 33386.0, 32863.0, 33299.0, 32602.0, 32166.0, 32950.0, 32602.0, 32500.0, 33300.0, 31500.0, 32200.0, 32100.0, 32500.0, 32600.0, 33300.0, 33300.0, 33000.0, 32700.0, 33600.0, 34300.0, 34100.0, 34300.0, 34200.0, 33600.0, 33300.0, 32900.0, 32400.0, 31800.0, 33000.0, 32700.0, 32500.0, 32600.0, 32500.0, 32500.0, 32000.0, 31900.0, 31600.0, 31300.0, 31000.0, 30800.0, 30000.0, 30700.0, 31000.0, 31000.0, 32000.0, 32200.0, 33200.0, 33600.0, 33600.0, 33600.0, 33400.0, 33400.0, 33500.0, 33600.0, 33600.0, 33700.0, 33800.0, 33900.0, 35600.0, 34900.0, 35500.0, 35300.0, 34300.0, 33700.0, 33700.0, 33900.0, 33900.0, 35200.0, 34900.0, 35800.0, 36000.0, 36500.0, 36000.0, 36000.0, 35600.0, 34200.0];
   var c1 = echarts.init(document.getElementById('chartIdcPrice'));
   c1.setOption({
     tooltip: { trigger: 'axis', backgroundColor: '#090a0e', borderColor: '#333848', textStyle: { color: '#00e5ff', fontFamily: 'JetBrains Mono' } },
@@ -470,7 +429,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
       areaStyle: { opacity: 0.15, color: '#00e5ff' },
       markLine: { silent: true, symbol: 'none', data: [
         { yAxis: 45677.0, label: { formatter: 'Đỉnh 52W: {c}', color: '#ff3b5c' }, lineStyle: { color: '#ff3b5c', type: 'dashed' } },
-        { yAxis: 36000.0, label: { formatter: 'Hiện tại: {c}', color: '#00e5ff' }, lineStyle: { color: '#00e5ff', type: 'dotted' } }
+        { yAxis: 34200.0, label: { formatter: 'Hiện tại: {c}', color: '#00e5ff' }, lineStyle: { color: '#00e5ff', type: 'dotted' } }
       ]}
     }]
   });
@@ -480,7 +439,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     grid: { left: 56, right: 20, top: 30, bottom: 36 },
     xAxis: { type: 'category', data: ["Severe", "Bear", "Base", "Bull", "Hiện tại"], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 10 } },
     yAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { color: '#888' } },
-    series: [{ type: 'bar', data: [30000.0, 38000.0, 48500.0, 56000.0, 36000.0].map(function(v, i){
+    series: [{ type: 'bar', data: [30000.0, 38000.0, 48500.0, 56000.0, 34200.0].map(function(v, i){
         return { value: v, itemStyle: { color: ['#ff3b5c', '#ffb000', '#00e676', '#00e5ff', '#757b8a'][i] } };
       }),
       label: { show: true, position: 'top', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 10, formatter: function(p){ return p.value.toLocaleString('vi-VN'); } }
@@ -557,7 +516,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
     grid: { left: 80, right: 25, top: 25, bottom: 40 },
     xAxis: { type: 'value', axisLine: darkTheme.axisLine, splitLine: darkTheme.splitLine, axisLabel: { formatter: function(v){return (v/1000).toFixed(0)+'k'}, color: '#888' } },
     yAxis: { type: 'category', data: ["Severe", "52W Low", "Hiện tại", "Bear", "52W High", "Base", "Bull"], axisLine: darkTheme.axisLine, axisLabel: { color: '#a0a6b5', fontSize: 9 } },
-    series: [{ type: 'bar', data: [30000.0, 28766.0, 36000.0, 38000.0, 45677.0, 48500.0, 56000.0].map(function(v, i){
+    series: [{ type: 'bar', data: [30000.0, 28766.0, 34200.0, 38000.0, 45677.0, 48500.0, 56000.0].map(function(v, i){
         return { value: v, itemStyle: { color: ["#be123c", "#64748b", "#0f172a", "#b45309", "#64748b", "#047857", "#1d4ed8"][i] } };
       }),
       label: { show: true, position: 'right', color: '#fff', fontFamily: 'JetBrains Mono', fontSize: 9, formatter: function(p){ return p.value.toLocaleString('vi-VN') + ' đ'; } }

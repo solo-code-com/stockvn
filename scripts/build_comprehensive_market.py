@@ -57,7 +57,7 @@ def get_disclaimer():
     <p class="leading-relaxed font-sans">Báo cáo này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến bất thường). Các kết quả định giá (DCF 4 kịch bản, Justified P/B, CAMEL, Z''-Score) và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay khuyến nghị mua/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.</p>
     <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs">
       <span>StockVN Institutional Financial Intelligence Portal &copy; 2026. All rights reserved.</span>
-      <span class="font-mono">Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+      <span class="font-mono">Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
     </div>
   </div>
 </section>
@@ -538,9 +538,9 @@ sectors_page_html = f"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Báo Cáo Nghiên Cứu Chu Kỳ 20 Nhóm Ngành Toàn Thị Trường (1.522 Mã) | StockVN Analytics</title>
-  <meta name="description" content="Phân tích toàn diện 20 nhóm ngành ICB toàn thị trường chứng khoán Việt Nam: 1.522 mã cổ phiếu và kho 16.546 hồ sơ BCTC UBCKNN. Phiên chốt 28/10/2026."/>
+  <meta name="description" content="Phân tích toàn diện 20 nhóm ngành ICB toàn thị trường chứng khoán Việt Nam: 1.522 mã cổ phiếu và kho 16.546 hồ sơ BCTC UBCKNN. Phiên chốt 30/10/2026."/>
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
@@ -650,7 +650,7 @@ sectors_page_html = f"""<!DOCTYPE html>
           <span>1.522 Mã CP | 16.546 Hồ Sơ PDF UBCKNN</span>
         </div>
         <div class="flex items-center gap-1 px-2.5 py-1 bg-primary/10 text-primary rounded font-mono font-bold">
-          <span>Phiên 28/10/2026</span>
+          <span>Phiên 30/10/2026</span>
         </div>
       </div>
     </header>
@@ -669,7 +669,7 @@ sectors_page_html = f"""<!DOCTYPE html>
         <div>
           <div class="flex items-center gap-2 mb-2">
             <span class="text-xs px-2 py-0.5 bg-primary/10 text-primary rounded font-mono font-bold">BÁO CÁO TOÀN DIỆN THỊ TRƯỜNG</span>
-            <span class="text-xs text-on-surface-variant">Cập nhật phiên chốt 28/10/2026</span>
+            <span class="text-xs text-on-surface-variant">Cập nhật phiên chốt 30/10/2026</span>
           </div>
           <h1 class="text-2xl font-bold tracking-tight text-on-surface">Nghiên Cứu Chu Kỳ & Định Giá 20 Nhóm Ngành ICB</h1>
           <p class="text-xs text-on-surface-variant mt-2 max-w-3xl leading-relaxed">
@@ -729,7 +729,7 @@ screener_html = f"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Bộ Lọc Định Lượng 1.522 Mã Cổ Phiếu Toàn Thị Trường | StockVN Analytics</title>
   <meta name="description" content="Bộ lọc định lượng 1.522 mã cổ phiếu và 20 nhóm ngành ICB thị trường chứng khoán Việt Nam. Hỗ trợ lọc theo P/E, P/B, MOS, 52W Drawdown, MA50 và hồ sơ BCTC UBCKNN."/>
   
@@ -836,7 +836,7 @@ screener_html = f"""<!DOCTYPE html>
       </div>
       <div class="flex items-center gap-3 text-xs">
         <span class="text-on-surface-variant">Bộ dữ liệu: <strong class="text-primary font-mono">1.522 Mã Cổ Phiếu</strong></span>
-        <span class="px-2.5 py-1 bg-surface-container-high text-secondary rounded font-mono">Phiên 28/10/2026</span>
+        <span class="px-2.5 py-1 bg-surface-container-high text-secondary rounded font-mono">Phiên 30/10/2026</span>
       </div>
     </header>
 
@@ -1359,7 +1359,7 @@ filings_page_html = f"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Kho BCTC & Cáo Bạch (16.546 File) — Ma Trận Kiểm Định 1.522 Mã | StockVN Analytics</title>
   <meta name="description" content="Trung tâm lưu trữ, kiểm định và đối soát mức độ sẵn sàng dữ liệu tài chính của 1.522 doanh nghiệp niêm yết: Ma trận check nhanh BCTC Kiểm toán, BCTC Quý, Soát xét bán niên, Cáo bạch phát hành và Model SSOT."/>
   

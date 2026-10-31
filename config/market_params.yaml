@@ -1,4 +1,4 @@
-as_of: "2026-10-28"
+as_of: "2026-10-30"
 
 rf:  {value: 0.030, source: "ĐIỀN: lợi suất TPCP VN 10 năm — cần nguồn + ngày"}
 erp: {value: 0.070, source: "ĐIỀN: ERP Việt Nam — cần nguồn + ngày"}

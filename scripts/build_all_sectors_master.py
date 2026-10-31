@@ -231,7 +231,7 @@ for idx, row in df_master.iterrows():
     low52 = 0.0
     dd52 = 0.0
     ma50 = 0.0
-    as_of = "2026-10-28"
+    as_of = "2026-10-30"
     
     if os.path.exists(csv_file):
         try:

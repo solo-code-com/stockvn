@@ -29,13 +29,13 @@ for t, row in latest_core.items():
         except (ValueError, TypeError):
             pass
 
-# 2. Dữ liệu vĩ mô chốt phiên 28/10/2026
+# 2. Dữ liệu vĩ mô chốt phiên 30/10/2026
 macro_data = {
-    "as_of_date": "28/10/2026",
-    "vnindex": {"close": "1,766.65", "chg": "+4.78", "pct": "+0.27%", "vol": "512.5M", "val": "14,250 Tỷ"},
-    "vn30": {"close": "1,890.22", "chg": "+1.82", "pct": "+0.10%"},
+    "as_of_date": "30/10/2026",
+    "vnindex": {"close": "1,741.62", "chg": "-13.99", "pct": "-0.80%", "vol": "573.6M", "val": "15,820 Tỷ"},
+    "vn30": {"close": "1,855.04", "chg": "-22.14", "pct": "-1.18%"},
     "hnx30": {"close": "439.66", "chg": "-1.38", "pct": "-0.31%"},
-    "upcom": {"close": "125.74", "chg": "-0.35", "pct": "-0.28%"},
+    "upcom": {"close": "123.73", "chg": "-0.37", "pct": "-0.30%"},
     "usd_vnd": {"val": "25,460", "chg": "+15 (+0.06%)"},
     "liquidity": {"val": "16,850 Tỷ", "vs_20d": "+8.2% vs 20D"},
     "foreign": {"val": "-320.5 Tỷ", "action": "BÁN RÒNG"},
@@ -138,7 +138,7 @@ html = html.replace('https://cdn.tailwindcss.com', 'assets/tailwind.js')
 # 5. Cập nhật Meta & Title
 html = re.sub(r'<title>.*?</title>', '<title>Vietnam Institutional Financial Intelligence Portal: Tổng Quan Thị Trường 2026</title>', html)
 if '<meta name="vfi-as-of"' not in html:
-    html = html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-28"/>\n<meta name="description" content="Hệ thống phân tích tài chính định chế toàn cảnh thị trường chứng khoán Việt Nam - Phiên 28/10/2026."/>')
+    html = html.replace('<head>', '<head><meta name="vfi-as-of" content="2026-10-30"/>\n<meta name="description" content="Hệ thống phân tích tài chính định chế toàn cảnh thị trường chứng khoán Việt Nam - Phiên 30/10/2026."/>')
 
 # 6. Navigation (sidebar + mobile drawer) is rendered by scripts/portal_layout.py
 
@@ -193,7 +193,7 @@ disclaimer_footer = """
     <p class="leading-relaxed">Báo cáo này được tạo tự động từ hệ thống mô hình tài chính định lượng độc lập StockVN Analytics. Mọi số liệu BCTC đã được đối soát kiểm toán (BVPS chuẩn loại trừ NCI, Core EPS bóc tách lợi nhuận đột biến bất thường). Các kết quả định giá (DCF 4 kịch bản, Justified P/B, CAMEL, Z''-Score) và nhãn tín hiệu được xây dựng dựa trên các giả định mô hình tài chính chỉ mang tính chất tham khảo học thuật và nghiên cứu khoa học dữ liệu, không phải là tư vấn hay khuyến nghị mua/bán chứng khoán. Nhà đầu tư tự chịu trách nhiệm độc lập với quyết định phân bổ vốn của mình.</p>
     <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs">
       <span>StockVN Institutional Financial Intelligence Portal &copy; 2026. All rights reserved.</span>
-      <span class="font-tabular-numeric-sm">Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+      <span class="font-tabular-numeric-sm">Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
     </div>
   </div>
 </section>
@@ -637,7 +637,7 @@ if -1 < _start < _end:
     note = (
         '<div class="flex items-center gap-space-xs flex-wrap">\n'
         '<span class="font-label-sm text-label-sm text-on-surface-variant/70">'
-        'Nguồn: SSOT valuation_registry · Phiên 28/10/2026</span>\n'
+        'Nguồn: SSOT valuation_registry · Phiên 30/10/2026</span>\n'
         '<a href="screener.html" class="h-6 px-space-xs bg-surface-container hover:bg-surface-container-high '
         'text-primary font-label-sm text-label-sm rounded-DEFAULT flex items-center gap-1 transition-colors">'
         '<span class="material-symbols-outlined text-label-md">open_in_new</span>'

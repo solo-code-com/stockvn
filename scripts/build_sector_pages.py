@@ -61,7 +61,7 @@ SECTORS_DEF = [
             "details": "Nghiêm cấm áp dụng mô hình Altman Z''-Score đối với Ngân hàng do bản chất tài sản nợ là tiền gửi trung gian. Hệ thống giám sát qua 5 trụ cột CAMEL: Vốn tự có (Capital Adequacy), Chất lượng tài sản (Asset Quality), Hiệu quả quản trị (Management), Lợi nhuận cốt lõi (Earnings) và Thanh khoản dự trữ (Liquidity)."
         },
         "audit": {
-            "provenance": "BCTC hợp nhất kiểm toán soát xét 2024-2026, Thông tư 02/2023/TT-NHNN, Dữ liệu giá giao dịch ngày 28/10/2026.",
+            "provenance": "BCTC hợp nhất kiểm toán soát xét 2024-2026, Thông tư 02/2023/TT-NHNN, Dữ liệu giá giao dịch ngày 30/10/2026.",
             "limitations": "Chưa phản ánh toàn bộ các khoản nợ được cơ cấu giữ nguyên nhóm nợ theo Thông tư 02 nếu chưa phân loại lại về bản chất kinh tế."
         }
     },
@@ -1116,13 +1116,13 @@ def render_sector_page(s_def, market_data, prefix="../"):
             {
                 "title": f"Báo Cáo Chiến Lược Triển Vọng Ngành {s_def['title']} 2026 - 2027",
                 "source": "SSI Research / Vietstock Consensus",
-                "publish_date": "2026-10-28",
+                "publish_date": "2026-10-30",
                 "download_url": f"https://vietstock.vn/bao-cao-phan-tich/{s_def['slug']}-strategy.pdf"
             },
             {
                 "title": f"Cập Nhật Chu Kỳ Dòng Tiền & Biên Lợi Nhuận Ngành {s_def['title']}",
                 "source": "Vietcap / MBS Institutional",
-                "publish_date": "2026-10-28",
+                "publish_date": "2026-10-30",
                 "download_url": f"https://vietstock.vn/bao-cao-phan-tich/{s_def['slug']}-cashflow.pdf"
             }
         ]
@@ -1138,7 +1138,7 @@ def render_sector_page(s_def, market_data, prefix="../"):
               <div class="flex items-center gap-2 text-[10px] text-on-surface-variant font-mono">
                 <span class="text-primary font-semibold">{rep['source']}</span>
                 <span>·</span>
-                <span>{rep.get('publish_date', '2026-10-28')}</span>
+                <span>{rep.get('publish_date', '2026-10-30')}</span>
               </div>
             </div>
           </div>
@@ -1207,7 +1207,7 @@ def render_sector_page(s_def, market_data, prefix="../"):
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Báo Cáo Phân Tích Ngành {s_def['title']} | StockVN Analytics</title>
   <meta name="description" content="Phân tích định chế toàn diện chu kỳ, dòng vốn, kịch bản thị trường và ma trận định lượng {n_stocks} cổ phiếu ngành {s_def['title']}."/>
   
@@ -1270,7 +1270,7 @@ def render_sector_page(s_def, market_data, prefix="../"):
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded border border-outline-variant/30 text-xs">
           <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-          <span class="font-mono text-on-surface">Dữ Liệu Chốt: 28/10/2026</span>
+          <span class="font-mono text-on-surface">Dữ Liệu Chốt: 30/10/2026</span>
         </div>
       </div>
     </header>
@@ -1763,7 +1763,7 @@ def render_sector_page(s_def, market_data, prefix="../"):
           </p>
           <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs font-mono">
             <span>StockVN Sector Intelligence &copy; 2026. All rights reserved.</span>
-            <span>Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+            <span>Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
           </div>
         </div>
       </section>
@@ -1966,7 +1966,7 @@ def generate_top_risks_page(market_data):
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta name="vfi-as-of" content="2026-10-28"/>
+  <meta name="vfi-as-of" content="2026-10-30"/>
   <title>Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ | StockVN Analytics</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
@@ -2004,7 +2004,7 @@ def generate_top_risks_page(market_data):
         <span class="font-bold text-sm">Top 10 Cảnh Báo Rủi Ro & Bẫy Nợ</span>
         <span class="text-[10px] px-2 py-0.5 bg-error/10 text-error rounded font-mono font-semibold">RISK-OFF WARNING</span>
       </div>
-      <div class="text-xs text-on-surface-variant font-mono">Dữ Liệu Chốt: 28/10/2026</div>
+      <div class="text-xs text-on-surface-variant font-mono">Dữ Liệu Chốt: 30/10/2026</div>
     </header>
 
     <main class="relative bg-surface min-h-screen px-6 pb-12 w-full max-w-7xl mx-auto flex flex-col gap-6" style="padding-top: 104px !important;">
@@ -2108,7 +2108,7 @@ def generate_top_risks_page(market_data):
           </p>
           <div class="flex flex-wrap justify-between items-center text-on-surface-variant/70 pt-3 border-t border-outline-variant/30 text-xs font-mono">
             <span>StockVN Risk Analytics &copy; 2026. All rights reserved.</span>
-            <span>Dữ liệu thị trường: Phiên 28/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
+            <span>Dữ liệu thị trường: Phiên 30/10/2026 | BCTC: Quý 2/2026 | SSOT Engine v2.2</span>
           </div>
         </div>
       </section>

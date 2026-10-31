@@ -448,7 +448,7 @@ portal_nav_bds = """
             <span class="t-sep">│</span>
             <span>SSOT_BDS</span>
             <span class="t-sep">│</span>
-            <span>2026-10-28</span>
+            <span>2026-10-30</span>
         </div>
     </div>
     <!-- Global Portal Navigation Bar -->

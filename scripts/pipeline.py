@@ -68,7 +68,7 @@ def update_market_cache():
     total = 0
     up, down, unchanged = 0, 0, 0
     above_ma50, below_ma50 = 0, 0
-    latest_date = "2026-10-28"
+    latest_date = "2026-10-30"
 
     for f in daily_files:
         sym = os.path.basename(f).replace('.csv', '').replace('_history', '')

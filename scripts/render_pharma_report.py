@@ -135,7 +135,7 @@ def main():
     src_by_sym = {r["symbol"]: r for r in src_rows}
 
     n = len(reg_rows)
-    as_of = reg_rows[0].get("as_of_date", "2026-10-28") if reg_rows else "2026-10-28"
+    as_of = reg_rows[0].get("as_of_date", "2026-10-30") if reg_rows else "2026-10-30"
     ke_val = reg_rows[0].get("ke", 0.102) if reg_rows else 0.102
     g_val = reg_rows[0].get("g", 0.03) if reg_rows else 0.03
     ver_val = reg_rows[0].get("version", "2.2.0") if reg_rows else "2.2.0"
