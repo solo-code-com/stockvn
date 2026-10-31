@@ -25,6 +25,7 @@ import statistics
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import portal_layout
+import quadrant
 
 WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPORT_DIR = os.path.join(WORKSPACE_DIR, "report")
@@ -994,22 +995,45 @@ def render_sector_page(s_def, market_data, prefix="../"):
                 "volume": s.get("volume", 0)
             })
 
-    roe_list = [s["roe"] for s in valid_stocks]
-    median_roe = statistics.median(roe_list) if roe_list else 15.0
+    sector_med = (
+        {
+            "roe": statistics.median([s["roe"] for s in valid_stocks]),
+            "pb": statistics.median([s["pb"] for s in valid_stocks]),
+            "n": len(valid_stocks),
+        }
+        if len(valid_stocks) >= quadrant.MIN_SECTOR_SAMPLE
+        else None
+    )
 
-    q1_stocks = sorted([s for s in valid_stocks if s["roe"] >= median_roe and s["pb"] <= median_pb], key=lambda x: x["roe"], reverse=True)[:6]
-    q2_stocks = sorted([s for s in valid_stocks if s["roe"] >= median_roe and s["pb"] > median_pb], key=lambda x: x["roe"], reverse=True)[:6]
-    q3_stocks = sorted([s for s in valid_stocks if s["roe"] < median_roe and s["pb"] <= median_pb], key=lambda x: x["pb"])[:6]
-    q4_stocks = sorted([s for s in valid_stocks if s["roe"] < median_roe and s["pb"] > median_pb], key=lambda x: x["pb"], reverse=True)[:6]
+    grouped = {"STAR": [], "GROWTH": [], "TURNAROUND": [], "TRAP": []}
+    for s in valid_stocks:
+        label = quadrant.classify_quadrant(s["roe"], s["pb"], sector_med)
+        if label:
+            grouped[label].append(s)
+    q1_stocks = sorted(grouped["STAR"], key=lambda x: x["roe"], reverse=True)[:6]
+    q2_stocks = sorted(grouped["GROWTH"], key=lambda x: x["roe"], reverse=True)[:6]
+    q3_stocks = sorted(grouped["TURNAROUND"], key=lambda x: x["pb"])[:6]
+    q4_stocks = sorted(grouped["TRAP"], key=lambda x: x["pb"], reverse=True)[:6]
 
     def render_quadrant_chip(s, badge_cls):
         sym = s["symbol"]
         return f'<a href="{prefix}companies/{sym}.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold {badge_cls}">{sym}</span><span class="text-[10px] text-on-surface-variant">ROE {s["roe"]:.1f}% | PB {s["pb"]:.2f}x</span></a>'
 
-    q1_chips = "".join([render_quadrant_chip(s, "text-primary") for s in q1_stocks]) or '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa có mã trong phân khúc này</span>'
-    q2_chips = "".join([render_quadrant_chip(s, "text-secondary") for s in q2_stocks]) or '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa có mã trong phân khúc này</span>'
-    q3_chips = "".join([render_quadrant_chip(s, "text-on-surface") for s in q3_stocks]) or '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa có mã trong phân khúc này</span>'
-    q4_chips = "".join([render_quadrant_chip(s, "text-error") for s in q4_stocks]) or '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa có mã trong phân khúc này</span>'
+    empty_note = (
+        '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa có mã trong phân khúc này</span>'
+        if sector_med
+        else '<span class="text-[11px] text-on-surface-variant/70 italic">Chưa đủ mẫu (cần >= 4 mã có P/E và P/B) để tính trung vị ngành</span>'
+    )
+    threshold_note = (
+        f'Ngưỡng phân cách ngành: ROE &ge; {sector_med["roe"]:.1f}% | P/B &le; {sector_med["pb"]:.2f}x'
+        if sector_med
+        else "Chưa đủ mẫu (cần >= 4 mã có P/E và P/B) để tính trung vị ngành"
+    )
+
+    q1_chips = "".join([render_quadrant_chip(s, "text-primary") for s in q1_stocks]) or empty_note
+    q2_chips = "".join([render_quadrant_chip(s, "text-secondary") for s in q2_stocks]) or empty_note
+    q3_chips = "".join([render_quadrant_chip(s, "text-on-surface") for s in q3_stocks]) or empty_note
+    q4_chips = "".join([render_quadrant_chip(s, "text-error") for s in q4_stocks]) or empty_note
 
     # Top 5 Cơ Hội (MOS cao nhất) & Top 5 Rủi Ro (Drawdown sâu nhất hoặc MOS âm)
     active_stocks = [s for s in sec_stocks if (s.get("latest_close") or 0) > 0 and (s.get("volume") or 0) > 50]
@@ -1451,9 +1475,9 @@ def render_sector_page(s_def, market_data, prefix="../"):
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant/20">
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-primary text-base">scatter_plot</span>
-            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Ma Trận Tương Quan ROE vs P/B (4 Góc Phần Tư Định Lượng)</h3>
+            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Ma Trận Tương Quan ROE vs P/B (4 Góc Phần Tư Định Lượng) (ngưỡng = trung vị nội ngành)</h3>
           </div>
-          <span class="text-[10px] font-mono text-on-surface-variant">Ngưỡng phân cách ngành: ROE &ge; {median_roe:.1f}% | P/B &le; {median_pb:.2f}x</span>
+          <span class="text-[10px] font-mono text-on-surface-variant">{threshold_note}</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

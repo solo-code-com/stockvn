@@ -13,10 +13,30 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json
 import sys
+import sys as _sys
 
 import pandas as pd
 import portal_layout
+import quadrant
 import yaml
+
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in _sys.path:
+    _sys.path.insert(0, _SCRIPTS_DIR)
+
+from inject_stock_upgrades import (  # noqa: E402
+    EXTRACTED_DATA,
+    classify_earnings_quality,
+)
+
+SLOAN_STATUS = {
+    sym: classify_earnings_quality(info["ni"], info["ocf"], info["ta"])[0]
+    for sym, info in EXTRACTED_DATA.items()
+    if not info.get("is_bank")
+}
+SLOAN_STATUS.update(
+    {sym: "BANK_CREDIT" for sym, info in EXTRACTED_DATA.items() if info.get("is_bank")}
+)
 
 WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPORT_DIR = os.path.join(WORKSPACE_DIR, "report")
@@ -83,6 +103,9 @@ if not os.path.exists(master_csv):
 df_all = pd.read_csv(master_csv)
 with open(os.path.join(DATA_DIR, "market_1522_summary.json"), encoding="utf-8") as f:
     market_1522 = json.load(f)
+
+# Ngưỡng 4 góc ROE vs P/B: trung vị nội ngành (định nghĩa duy nhất tại quadrant.py)
+SECTOR_MEDIAN = quadrant.compute_median_map(market_1522)
 
 filings_json_path = os.path.join(DATA_DIR, "filings_summary.json")
 if os.path.exists(filings_json_path):
@@ -697,6 +720,10 @@ print("[OK] Đã biên dịch xong report/sectors.html bao phủ toàn bộ 20 n
 # ==============================================================================
 print("Đang biên dịch report/screener.html (Bộ Lọc Động 1.522 Mã)...")
 
+coverage_n = sum(1 for s in market_1522 if s.get("pe") and s.get("pb"))
+coverage_pct = (coverage_n / len(market_1522) * 100.0) if market_1522 else 0.0
+sloan_n = len(SLOAN_STATUS)
+
 screener_html = f"""<!DOCTYPE html>
 <html class="dark" lang="vi">
 <head>
@@ -920,10 +947,10 @@ screener_html = f"""<!DOCTYPE html>
             <label class="text-[10px] uppercase font-mono text-on-surface-variant">Ma Trận ROE vs P/B</label>
             <select id="filter-quadrant" class="bg-surface-container border border-outline-variant/40 rounded px-2 py-1.5 text-xs text-on-surface focus:outline-none focus:border-primary cursor-pointer">
               <option value="ALL">Tất cả 4 góc phần tư</option>
-              <option value="STAR">⭐ Ngôi Sao Rẻ (ROE &ge; 15%, P/B &le; 1.6x)</option>
-              <option value="GROWTH">🚀 Tăng Trưởng (ROE &ge; 15%, P/B &gt; 1.6x)</option>
-              <option value="TURNAROUND">🔄 Phục Hồi (ROE &lt; 15%, P/B &le; 1.1x)</option>
-              <option value="TRAP">⚠️ Thận Trọng (ROE &lt; 10%, P/B &gt; 1.8x)</option>
+              <option value="STAR">⭐ Ngôi Sao Rẻ (ROE >= trung vị ngành, P/B <= trung vị ngành)</option>
+              <option value="GROWTH">🚀 Tăng Trưởng (ROE >= trung vị ngành, P/B > trung vị ngành)</option>
+              <option value="TURNAROUND">🔄 Phục Hồi (ROE < trung vị ngành, P/B <= trung vị ngành)</option>
+              <option value="TRAP">⚠️ Thận Trọng (ROE < trung vị ngành, P/B > trung vị ngành)</option>
             </select>
           </div>
 
@@ -944,6 +971,12 @@ screener_html = f"""<!DOCTYPE html>
         <div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 text-xs">
           <div class="text-on-surface-variant">
             Đang hiển thị: <span id="filtered-count" class="font-bold font-mono text-primary">1.522</span> / 1.522 mã cổ phiếu
+        <span class="ml-2 pl-2 border-l border-outline-variant/40 text-on-surface-variant">
+          Định giá &amp; ROE hàm ý (P/E, P/B): <span class="font-bold font-mono text-secondary">{coverage_n}</span>/1.522 mã
+          (<span class="font-bold font-mono text-secondary">{coverage_pct:.1f}%</span>) ·
+          Chất lượng lợi nhuận (Sloan/OCF): <span class="font-bold font-mono text-secondary">{sloan_n}</span>/1.522 mã
+          — mỗi bộ lọc chỉ trả kết quả trong phạm vi dữ liệu của chính nó
+        </span>
           </div>
           <div class="flex items-center gap-3">
             <span class="text-[11px] text-on-surface-variant/70">Hiển thị 50 mã / trang</span>
@@ -1007,6 +1040,8 @@ screener_html = f"""<!DOCTYPE html>
 
   <!-- EMBEDDED DATASET & CLIENT-SIDE ENGINE -->
   <script>
+    const SLOAN_STATUS = {json.dumps(SLOAN_STATUS, ensure_ascii=False)};
+    const SECTOR_MEDIAN = {json.dumps(SECTOR_MEDIAN, ensure_ascii=False)};
     const ALL_STOCKS = {json.dumps(market_1522, ensure_ascii=False)};
     
     let filteredData = [...ALL_STOCKS];
@@ -1046,11 +1081,11 @@ screener_html = f"""<!DOCTYPE html>
         item.roe_calc = roeVal;
 
         let quad = 'NEUTRAL';
-        if (roeVal !== null && pbNum !== null) {{
-          if (roeVal >= 15 && pbNum <= 1.6) quad = 'STAR';
-          else if (roeVal >= 15 && pbNum > 1.6) quad = 'GROWTH';
-          else if (roeVal < 15 && pbNum <= 1.1) quad = 'TURNAROUND';
-          else if (roeVal < 10 && pbNum > 1.8) quad = 'TRAP';
+        const med = SECTOR_MEDIAN[item.sector_code] || SECTOR_MEDIAN.__ALL__;
+        if (roeVal !== null && pbNum !== null && med) {{
+          const highRoe = roeVal >= med.roe;
+          const highPb = pbNum > med.pb;
+          quad = highRoe ? (highPb ? 'GROWTH' : 'STAR') : (highPb ? 'TRAP' : 'TURNAROUND');
         }}
         item.quadrant_calc = quad;
 
@@ -1085,15 +1120,15 @@ screener_html = f"""<!DOCTYPE html>
 
         // Chất lượng dòng tiền / Sloan Accrual
         if (sloan !== 'ALL') {{
-          const isBank = (item.sector_code === 'BANK' || (item.company_name && item.company_name.includes('Ngân hàng')));
+          const st = SLOAN_STATUS[item.symbol] || null;
           if (sloan === 'BANK_CREDIT') {{
-            if (!isBank) return false;
+            if (st !== 'BANK_CREDIT') return false;
           }} else if (sloan === 'CASH_RICH') {{
-            if (!['IDC', 'MWG', 'VNM'].includes(item.symbol)) return false;
+            if (st !== 'EXCELLENT') return false;
           }} else if (sloan === 'HEALTHY') {{
-            if (!['HPG', 'VHM', 'FPT'].includes(item.symbol)) return false;
+            if (st !== 'HEALTHY') return false;
           }} else if (sloan === 'PAPER_PROFIT') {{
-            if (!['NVL'].includes(item.symbol) && !(item.drawdown_52w <= -35 && item.mos < -20)) return false;
+            if (st !== 'WARNING_NEGATIVE_OCF' && st !== 'WARNING_HIGH_ACCRUAL') return false;
           }}
         }}
 
@@ -1177,7 +1212,7 @@ screener_html = f"""<!DOCTYPE html>
 
         let quadBadge = '<span class="text-on-surface-variant/40 text-[10px] font-mono">-</span>';
         if (s.quadrant_calc === 'STAR') {{
-          quadBadge = '<span class="px-1.5 py-0.5 bg-primary/20 text-primary border border-primary/30 rounded text-[9px] font-mono font-bold" title="ROE cao >=15%, P/B rẻ <=1.6x">⭐ Ngôi Sao</span>';
+          quadBadge = '<span class="px-1.5 py-0.5 bg-primary/20 text-primary border border-primary/30 rounded text-[9px] font-mono font-bold" title="ROE >= trung vị ngành, P/B <= trung vị ngành">⭐ Ngôi Sao</span>';
         }} else if (s.quadrant_calc === 'GROWTH') {{
           quadBadge = '<span class="px-1.5 py-0.5 bg-secondary/20 text-secondary border border-secondary/30 rounded text-[9px] font-mono font-bold" title="Tăng trưởng chất lượng">🚀 Tăng Trưởng</span>';
         }} else if (s.quadrant_calc === 'TURNAROUND') {{
