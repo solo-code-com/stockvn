@@ -656,16 +656,14 @@ def upgrade_all_stock_pages():
         if "Executive Key Takeaways" not in content and "Bản Tóm Tắt Định Chế 30 Giây" not in content:
             takeaways_html = render_key_takeaways(sym, name, sec_name, mos, pe, pb, z_score, is_bank)
             
-            if "<!-- HERO TILE -->" in content:
+            if "<!-- ==================== MAIN 2-COLUMN INSTITUTIONAL LAYOUT ==================== -->" in content:
+                p_main = content.find("<!-- ==================== MAIN 2-COLUMN INSTITUTIONAL LAYOUT ==================== -->")
+                content = content[:p_main] + takeaways_html + "\n\n" + content[p_main:]
+                changed = True
+            elif "<!-- HERO TILE -->" in content:
                 hero_end = content.find("</div>\n      </div>", content.find("<!-- HERO TILE -->"))
                 if hero_end != -1:
                     insert_pos = hero_end + len("</div>\n      </div>")
-                    content = content[:insert_pos] + "\n\n" + takeaways_html + content[insert_pos:]
-                    changed = True
-            elif "<!-- ==================== TOP BAR: TICKER HEADER & INSTITUTIONAL CONTROL ==================== -->" in content:
-                top_end = content.find("</div>\n</div>", content.find("<!-- ==================== TOP BAR"))
-                if top_end != -1:
-                    insert_pos = top_end + len("</div>\n</div>")
                     content = content[:insert_pos] + "\n\n" + takeaways_html + content[insert_pos:]
                     changed = True
 
@@ -682,12 +680,10 @@ def upgrade_all_stock_pages():
             if fv_base > 0 and price > 0:
                 matrix_html = render_sensitivity_matrix(price, fv_base, ke, g)
                 
-                if "<!-- Margin of Safety Bar Gauge -->" in content:
-                    gauge_end = content.find("</div>\n</div>", content.find("<!-- Margin of Safety Bar Gauge -->"))
-                    if gauge_end != -1:
-                        insert_pos = gauge_end + len("</div>\n</div>")
-                        content = content[:insert_pos] + "\n\n" + matrix_html + content[insert_pos:]
-                        changed = True
+                if "<!-- MODULE 4:" in content:
+                    p_mod4 = content.find("<!-- MODULE 4:")
+                    content = content[:p_mod4] + matrix_html + "\n\n" + content[p_mod4:]
+                    changed = True
                 elif "<!-- QUANTITATIVE OVERVIEW MODULE -->" in content:
                     quant_end = content.find("</div>\n      </div>", content.find("<!-- QUANTITATIVE OVERVIEW MODULE -->"))
                     if quant_end != -1:
@@ -704,51 +700,22 @@ def upgrade_all_stock_pages():
             )
             content = content[: sloan_span[0]] + new_sloan_html.strip() + content[sloan_span[1]:]
             changed = True
-        elif sloan_marker in content and sym in EXTRACTED_DATA and ("CHỜ BÓC TÁCH" in content or "Mô Hình CAMEL</span>" in content):
-            p_start = content.find(sloan_marker)
-            p_end_marker = "Giải Trình Phương Pháp" if "Giải Trình Phương Pháp" in content[p_start:p_start+4000] else "Giải Trình Quy Chuẩn"
-            p_sub = content.find(p_end_marker, p_start)
-            if p_sub != -1:
-                p_close = content.find("</div>\n</div>", p_sub)
-                if p_close != -1:
-                    p_end = p_close + len("</div>\n</div>")
-                    new_sloan_html = render_sloan_accrual_module(sym, name, sec_name, sec_code, is_bank, total_filings, audit_filings)
-                    content = content[:p_start] + new_sloan_html.strip() + content[p_end:]
-                    changed = True
         elif "Sloan Accrual" not in content:
             sloan_html = render_sloan_accrual_module(sym, name, sec_name, sec_code, is_bank, total_filings, audit_filings)
             
-            # Cho 5 mã cốt lõi SSOT (HPG, IDC, MBB, NVL, VHM): chèn vào Module 2 bên Cột Trái
-            if sym in ["HPG", "IDC", "MBB", "NVL", "VHM"]:
-                marker = "Xuất BCTC Chi Tiết 12 Quý"
-                pos = content.find(marker)
-                if pos != -1:
-                    p3 = content.find("</div>", pos)
-                    p4 = content.find("</div>", p3 + 1)
-                    p5 = content.find("</div>", p4 + 1)
-                    insert_pos = p5 + len("</div>")
-                    content = content[:insert_pos] + "\n\n" + sloan_html + content[insert_pos:]
+            # Cho 26 mã cấu trúc định chế 2 cột: chèn vào bên trong Cột Trái (trước khi Cột Trái đóng thẻ </div>)
+            rc_marker = "<!-- ==================== RIGHT COLUMN (35% -> 4 of 12 COLS) ==================== -->"
+            if rc_marker in content:
+                last_div = content.rfind("</div>", 0, content.find(rc_marker))
+                if last_div != -1:
+                    content = content[:last_div] + sloan_html + "\n\n" + content[last_div:]
                     changed = True
-                else:
-                    rc_pos = content.find("<!-- ==================== RIGHT COLUMN")
-                    if rc_pos != -1:
-                        content = content[:rc_pos] + sloan_html + "\n\n" + content[rc_pos:]
-                        changed = True
             else:
-                # Cho 1.517 mã chuẩn: chèn ngay trước Cổng Tra Cứu Công Bố Thông Tin (OFFICIAL DISCLOSURE)
+                # Cho 1.496 mã chuẩn: chèn ngay trước Cổng Tra Cứu Công Bố Thông Tin (OFFICIAL DISCLOSURE)
                 disc_pos = content.find("<!-- OFFICIAL DISCLOSURE & LIVE FILINGS MODULE -->")
                 if disc_pos != -1:
                     content = content[:disc_pos] + sloan_html + "\n\n      " + content[disc_pos:]
                     changed = True
-                else:
-                    mat_pos = content.find("<!-- ==================== MA TRẬN ĐỘ NHẠY ĐỊNH GIÁ 5x5 ==================== -->")
-                    if mat_pos != -1:
-                        p2 = content.find("* Ô trung tâm có viền kép", mat_pos)
-                        if p2 != -1:
-                            p3 = content.find("</div>", p2)
-                            insert_pos = p3 + len("</div>")
-                            content = content[:insert_pos] + "\n\n" + sloan_html + content[insert_pos:]
-                            changed = True
 
         if changed:
             if content.count("</html>") != 1 or not (0.5 * original_len <= len(content) <= 2.0 * original_len):
