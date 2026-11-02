@@ -241,12 +241,65 @@ def _ensure_head_assets(html, prefix):
     css = f'<link rel="stylesheet" href="{prefix}assets/portal-nav.css"/>'
     if "portal-nav.css" in html:
         css = ""
+    symbols_js = f'<script src="{prefix}assets/portal-symbols.js" defer></script>'
+    if "portal-symbols.js" in html:
+        symbols_js = ""
     font = ""
     if "Material+Symbols+Outlined" not in html:
         font = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
                 'family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>')
-    if css or font:
-        html = html.replace("</head>", css + font + "</head>", 1)
+    if css or symbols_js or font:
+        html = html.replace("</head>", css + symbols_js + font + "</head>", 1)
+    return html
+
+
+def _ensure_header_search(html):
+    """Ensure every page with a header has an active #pn-search input."""
+    if 'id="pn-search"' in html:
+        return html
+
+    # Case 1: Header already has the search input (e.g. 26 core company pages), but lacks id="pn-search"
+    if 'placeholder="Gõ mã CP' in html:
+        return re.sub(
+            r'<input\s+([^>]*?)placeholder="Gõ mã CP',
+            r'<input id="pn-search" \1placeholder="Gõ mã CP',
+            html,
+            count=1,
+        )
+
+    # Case 2: Header has justify-between and 2 top-level divs (sectors, screener, top-10, filings, lightweight companies)
+    m = re.search(r'(<header[^>]*class="[^"]*justify-between[^"]*"[^>]*>)(.*?)(</header>)', html, re.DOTALL)
+    if not m:
+        return html
+
+    h_open, h_body, h_close = m.group(1), m.group(2), m.group(3)
+    divs = []
+    depth = 0
+    start = -1
+    for tm in re.finditer(r'</?div\b[^>]*>', h_body):
+        tag = tm.group(0)
+        if not tag.startswith('</'):
+            if depth == 0:
+                start = tm.start()
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0 and start != -1:
+                divs.append((start, tm.end()))
+                start = -1
+
+    if len(divs) >= 2:
+        widget = (
+            '<div class="relative hidden sm:flex items-center mx-4">'
+            '<span class="material-symbols-outlined absolute left-2 text-on-surface-variant text-base pointer-events-none">search</span>'
+            '<input id="pn-search" class="w-48 sm:w-64 xl:w-80 h-7 pl-8 pr-16 bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/60 font-body-sm text-xs rounded border border-outline-variant/30 focus:outline-none focus:border-primary transition-colors" placeholder="Gõ mã CP (VD: HPG, MBB) hoặc Ngành..." type="text"/>'
+            '<span class="pn-search-kbd">Ctrl+K</span>'
+            '</div>'
+        )
+        insert_pos = divs[1][0]
+        new_h_body = h_body[:insert_pos] + widget + '\n      ' + h_body[insert_pos:]
+        return html[:m.start()] + h_open + new_h_body + h_close + html[m.end():]
+
     return html
 
 
@@ -277,6 +330,9 @@ def inject(html, active=None, prefix="", terminal=False, status_rows=None, force
 
     # 2. Head assets.
     html = _ensure_head_assets(html, prefix)
+
+    # 2b. Header search widget.
+    html = _ensure_header_search(html)
 
     # 3. Body class + canonical chrome.
     body_class = "pn-terminal" if terminal else "pn-has-sidebar"
