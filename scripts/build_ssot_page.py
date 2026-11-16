@@ -17,18 +17,33 @@ import portal_layout
 
 WORKSPACE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REPORT_DIR = os.path.join(WORKSPACE_DIR, "report")
+import shutil
+
 VALUATION_CSV = os.path.join(WORKSPACE_DIR, "output", "valuation_registry.csv")
 PHARMA_CSV = os.path.join(WORKSPACE_DIR, "output", "pharma_registry.csv")
 MARKET_CSV = os.path.join(WORKSPACE_DIR, "market_data", "market_all_sectors_1522.csv")
 
 
-def load_ssot_core():
-    """Đọc 5 mã cốt lõi từ output/valuation_registry.csv."""
-    rows = []
+def sync_data_files():
+    """Đảm bảo các file CSV SSOT trong report/data/ luôn đồng bộ với output/."""
+    data_dir = os.path.join(REPORT_DIR, "data")
+    os.makedirs(data_dir, exist_ok=True)
     if os.path.exists(VALUATION_CSV):
-        df = pd.read_csv(VALUATION_CSV, dtype=str)
-        rows = df.to_dict('records')
-    return rows
+        shutil.copyfile(VALUATION_CSV, os.path.join(data_dir, "valuation_registry.csv"))
+    if os.path.exists(PHARMA_CSV):
+        shutil.copyfile(PHARMA_CSV, os.path.join(data_dir, "pharma_registry.csv"))
+
+
+def load_ssot_core():
+    """Đọc 5 mã cốt lõi từ output/valuation_registry.csv, trả về (latest_rows, all_rows)."""
+    if not os.path.exists(VALUATION_CSV):
+        return [], []
+    df = pd.read_csv(VALUATION_CSV, dtype=str)
+    all_rows = df.to_dict('records')
+    # Lấy phiên mới nhất cho từng ticker
+    latest_df = df.sort_values("as_of_date").groupby("ticker", as_index=False).last()
+    latest_rows = latest_df.sort_values("ticker").to_dict('records')
+    return latest_rows, all_rows
 
 
 def load_pharma_ssot():
@@ -42,7 +57,8 @@ def load_pharma_ssot():
 
 def build_ssot_page():
     print("Đang biên dịch report/ssot.html (Bảng Đối Soát Chân Lý SSOT)...")
-    core_rows = load_ssot_core()
+    sync_data_files()
+    core_rows, core_all_rows = load_ssot_core()
     pharma_rows = load_pharma_ssot()
 
     def fmt_val(v, suffix=""):
@@ -60,9 +76,7 @@ def build_ssot_page():
         except Exception:
             return str(v)
 
-    # Render bảng 5 mã cốt lõi
-    core_tbody_html = []
-    for r in core_rows:
+    def render_core_row(r):
         sym = r.get("ticker", "")
         as_of = r.get("as_of_date", "")
         price = fmt_val(r.get("price_close"), "đ")
@@ -80,10 +94,9 @@ def build_ssot_page():
         signal = r.get("signal_label", "CHƯA CÓ TÍN HIỆU")
         flags = r.get("flags", "")
         gate_status = r.get("gate_status", "OPEN")
-        
         mos_color = "text-primary" if "+" in mos else "text-error"
 
-        core_tbody_html.append(f"""
+        return f"""
         <tr class="hover:bg-surface-container-high transition-colors text-xs font-mono border-b border-outline-variant/10">
           <td class="px-3 py-2.5 whitespace-nowrap">
             <a href="companies/{sym}.html" class="font-bold text-primary hover:underline flex items-center gap-1 font-mono">
@@ -117,7 +130,11 @@ def build_ssot_page():
             {flags or '—'}
           </td>
         </tr>
-        """)
+        """
+
+    # Render bảng 5 mã cốt lõi (Phiên mới nhất 30/10/2026)
+    core_tbody_html = [render_core_row(r) for r in core_rows]
+    history_tbody_html = [render_core_row(r) for r in sorted(core_all_rows, key=lambda x: (x.get('as_of_date', ''), x.get('ticker', '')), reverse=True)]
 
     # Render bảng 18 mã ngành Dược
     pharma_tbody_html = []
@@ -252,7 +269,7 @@ def build_ssot_page():
               <span class="material-symbols-outlined text-base">download</span>
               Tải valuation_registry.csv
             </a>
-            <a href="../output/pharma_registry.csv" download class="px-3 py-2 bg-surface-container-high text-secondary border border-secondary/30 rounded text-xs font-bold font-mono flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors">
+            <a href="data/pharma_registry.csv" download class="px-3 py-2 bg-surface-container-high text-secondary border border-secondary/30 rounded text-xs font-bold font-mono flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors">
               <span class="material-symbols-outlined text-base">download</span>
               Tải pharma_registry.csv
             </a>
@@ -285,7 +302,7 @@ def build_ssot_page():
         <div class="p-4 border-b border-outline-variant/30 flex items-center justify-between">
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-primary text-base">verified</span>
-            <h2 class="text-sm font-bold text-on-surface">Mô Hình Định Giá Cốt Lõi Chi Tiết (57 Thuộc Tính SSOT)</h2>
+            <h2 class="text-sm font-bold text-on-surface">Mô Hình Định Giá Cốt Lõi Chi Tiết (57 Thuộc Tính SSOT) — Chốt Phiên Mới Nhất 30/10/2026</h2>
           </div>
           <span class="text-xs font-mono text-secondary">output/valuation_registry.csv</span>
         </div>
@@ -316,6 +333,44 @@ def build_ssot_page():
               {''.join(core_tbody_html)}
             </tbody>
           </table>
+        </div>
+
+        <!-- LỊCH SỬ ĐỐI SOÁT QUA CÁC PHIÊN -->
+        <div class="p-3 bg-surface-container border-t border-outline-variant/20">
+          <details class="text-xs">
+            <summary class="cursor-pointer font-mono font-semibold text-secondary hover:underline flex items-center gap-1.5 py-1">
+              <span class="material-symbols-outlined text-sm">history</span>
+              Xem Lịch Sử Đối Soát Qua Các Phiên ({len(core_all_rows)} bản ghi: 19/10, 23/10, 28/10, 30/10)
+            </summary>
+            <div class="overflow-x-auto mt-3">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-high text-on-surface-variant text-[10px] uppercase font-mono border-b border-outline-variant/30">
+                    <th class="px-3 py-2">Mã CP</th>
+                    <th class="px-3 py-2">Ngày Chốt</th>
+                    <th class="px-3 py-2 text-right">Thị Giá</th>
+                    <th class="px-3 py-2 text-right">FV Base</th>
+                    <th class="px-3 py-2 text-right">FV Bear</th>
+                    <th class="px-3 py-2 text-right">FV Bull</th>
+                    <th class="px-3 py-2 text-right">MOS (%)</th>
+                    <th class="px-3 py-2 text-center">P/E</th>
+                    <th class="px-3 py-2 text-center">P/B</th>
+                    <th class="px-3 py-2 text-right">BVPS</th>
+                    <th class="px-3 py-2 text-right">EPS Core</th>
+                    <th class="px-3 py-2 text-center">Z''-Score</th>
+                    <th class="px-3 py-2 text-center">Ke</th>
+                    <th class="px-3 py-2 text-center">g</th>
+                    <th class="px-3 py-2">Tín Hiệu SSOT</th>
+                    <th class="px-3 py-2 text-center">Gate</th>
+                    <th class="px-3 py-2">Kiểm Toán & Flags</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {''.join(history_tbody_html)}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </div>
       </div>
 

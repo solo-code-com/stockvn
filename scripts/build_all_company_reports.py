@@ -139,6 +139,8 @@ for item in market_1522:
     ma50 = item.get('ma50', 0)
     above_ma50 = item.get('above_ma50', False)
     n_pdf = item.get('total_pdf_filings', 0)
+    as_of_date = item.get('as_of_date') or '2026-10-30'
+    as_of_short = f"{as_of_date[-2:]}/{as_of_date[5:7]}" if len(as_of_date) >= 10 else "30/10"
 
     # Nếu là 26 mã cốt lõi và đã có file tồn tại, ta chỉ cần đảm bảo disclaimer tuân thủ
     target_file = os.path.join(COMPANIES_DIR, f"{sym}.html")
@@ -370,7 +372,7 @@ for item in market_1522:
 
         <div class="flex items-baseline gap-4 bg-surface-container p-4 rounded min-w-[240px] justify-between">
           <div>
-            <span class="text-[10px] uppercase font-mono text-on-surface-variant block">THỊ GIÁ 28/10</span>
+            <span class="text-[10px] uppercase font-mono text-on-surface-variant block">THỊ GIÁ {as_of_short}</span>
             <span class="text-2xl font-bold font-mono text-on-surface">{price:,.0f} đ</span>
           </div>
           <div class="text-right">
