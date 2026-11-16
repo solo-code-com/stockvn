@@ -156,12 +156,16 @@ html = re.sub(r'<span class="font-tabular-numeric-sm text-tabular-numeric-sm tex
 html = re.sub(r'<span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">94\.12</span>', f'<span class="font-tabular-numeric-md text-tabular-numeric-md text-primary font-bold">{macro_data["upcom"]["close"]}</span>', html)
 html = re.sub(r'<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-primary">\+0\.42 \(\+0\.45%\)</span>', f'<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-error">{macro_data["upcom"]["chg"]} ({macro_data["upcom"]["pct"]})</span>', html)
 
-# Macro Ribbon thứ hai
-html = re.sub(r'1,286\.42', macro_data["vnindex"]["close"], html)
-html = re.sub(r'1,312\.18', macro_data["vn30"]["close"], html)
-html = re.sub(r'241\.65', macro_data["hnx30"]["close"], html)
-html = re.sub(r'92\.14', macro_data["upcom"]["close"], html)
-html = re.sub(r'25,410', macro_data["usd_vnd"]["val"], html)
+html = re.sub(r'<span class="font-tabular-numeric-md text-tabular-numeric-md text-secondary font-bold">25,460</span>', f'<span class="font-tabular-numeric-md text-tabular-numeric-md text-secondary font-bold">{macro_data["usd_vnd"]["val"]}</span>', html)
+html = re.sub(r'<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">\+15 \(\+0\.06%\)</span>', f'<span class="font-tabular-numeric-sm text-tabular-numeric-sm text-secondary">{macro_data["usd_vnd"]["chg"]}</span>', html)
+
+# Loại bỏ Macro Ribbon thứ hai bị trùng lặp trên trang chủ (chỉ giữ Ticker Tape cố định phía trên)
+html = re.sub(
+    r'<!-- Macro Ticker Ribbon -->\s*<div class="bg-surface-container-lowest p-space-sm rounded-DEFAULT shadow-sm flex flex-wrap items-center justify-between gap-space-md">.*?</div>\s*</div>\s*',
+    '',
+    html,
+    flags=re.DOTALL
+)
 
 # 8. Cập nhật 4 Card Gauges
 html = re.sub(r'68\.4%', macro_data["breadth_ma50"], html)
