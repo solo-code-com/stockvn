@@ -94,6 +94,130 @@
 </div>
 </div>
 </div>
+
+<!-- KHU VỰC 1B: BẢNG TRỰC QUAN HÓA ĐỊNH GIÁ & DÒNG TIỀN THỊ TRƯỜNG (Valuation Spectrum & Market Liquidity) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-sm mt-space-xs">
+  <!-- Biểu đồ 1: Dải Phân Bổ Định Giá Lịch Sử 5 Năm (P/E & P/B Spectrum) -->
+  <div class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col justify-between shadow-sm border border-outline-variant/30">
+    <div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20 mb-space-sm">
+      <div class="flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-primary text-headline-sm">stacked_line_chart</span>
+        <span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase tracking-wider">Vị Thế Định Giá P/E Lịch Sử 5 Năm (Valuation Spectrum)</span>
+      </div>
+      <span class="font-label-sm text-label-sm px-space-xs py-space-2xs bg-primary/20 text-primary rounded-DEFAULT font-bold">CHIẾT KHẤU -9.2%</span>
+    </div>
+    <!-- Visual Spectrum Gauge -->
+    <div class="flex flex-col gap-space-xs my-space-xs">
+      <div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm">
+        <span>Vùng Rất Rẻ (&le; 10.0x)</span>
+        <span class="text-primary font-bold">VN-Index Hiện Tại: 13.8x (Chiết khấu)</span>
+        <span>Vùng Quá Nhiệt (&ge; 22.0x)</span>
+      </div>
+      <!-- Spectrum Bar with Gradient / Zones -->
+      <div class="relative w-full h-4 bg-surface-container-high rounded-full overflow-hidden flex shadow-inner">
+        <div class="h-full bg-emerald-500/70 w-[20%]" title="Rất Rẻ (&le; 10.0x P10)"></div>
+        <div class="h-full bg-primary/80 w-[20%]" title="Hấp Dẫn (10.0x - 14.0x)"></div>
+        <div class="h-full bg-secondary/70 w-[25%]" title="Trung Vị 5Y (14.0x - 17.5x)"></div>
+        <div class="h-full bg-amber-400/70 w-[20%]" title="Định Giá Cao (17.5x - 21.0x)"></div>
+        <div class="h-full bg-error/70 w-[15%]" title="Quá Nhiệt (&ge; 21.0x P90)"></div>
+        <!-- Pointer Needle -->
+        <div class="absolute top-0 bottom-0 w-1.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.9)] rounded-full z-10" style="left: 31.6%;"></div>
+      </div>
+      <div class="flex justify-between text-[10px] font-mono text-on-surface-variant/70 pt-1">
+        <span>P10: 10.0x</span>
+        <span>-1&sigma;: 12.8x</span>
+        <span class="font-bold text-on-surface">Median: 15.2x</span>
+        <span>+1&sigma;: 17.6x</span>
+        <span>P90: 22.0x</span>
+      </div>
+    </div>
+    <!-- Mini KPI Matrix -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-space-xs mt-space-xs border-t border-outline-variant/20 text-center">
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">P/E TTM</div>
+        <div class="text-sm font-bold text-primary font-mono">13.8x</div>
+        <div class="text-[9px] text-primary font-mono">-9.2% vs 5Y</div>
+      </div>
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">P/B Toàn TT</div>
+        <div class="text-sm font-bold text-secondary font-mono">1.58x</div>
+        <div class="text-[9px] text-secondary font-mono">-1.20 SD</div>
+      </div>
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">Lợi Tức E/P</div>
+        <div class="text-sm font-bold text-primary font-mono">7.25%</div>
+        <div class="text-[9px] text-on-surface-variant font-mono">&gt; Tiết Kiệm 12T</div>
+      </div>
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">Tỷ Lệ MOS &gt; 15%</div>
+        <div class="text-sm font-bold text-primary font-mono">35.4%</div>
+        <div class="text-[9px] text-primary font-mono">186 Mã Đạt</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Biểu đồ 2: Cơ Cấu Thanh Khoản & Cân Bằng Dòng Tiền 3 Nhóm Định Chế -->
+  <div class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col justify-between shadow-sm border border-outline-variant/30">
+    <div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20 mb-space-sm">
+      <div class="flex items-center gap-space-xs">
+        <span class="material-symbols-outlined text-secondary text-headline-sm">compare_arrows</span>
+        <span class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase tracking-wider">Cân Bằng Dòng Tiền &amp; Thanh Khoản (Phiên 30/10)</span>
+      </div>
+      <span class="font-label-sm text-label-sm px-space-xs py-space-2xs bg-secondary/20 text-secondary rounded-DEFAULT font-bold">25.892 TỶ (+18.5% vs 20D)</span>
+    </div>
+    <!-- Flow Bars -->
+    <div class="flex flex-col gap-3 my-space-xs">
+      <!-- Khối Ngoại -->
+      <div>
+        <div class="flex justify-between items-center text-xs font-mono mb-1">
+          <span class="text-on-surface-variant flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span>KHỐI NGOẠI</span>
+          <span class="text-primary font-bold">+384.2 Tỷ (MUA RÒNG)</span>
+        </div>
+        <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+          <div class="bg-primary h-full rounded-full transition-all" style="width: 65%;"></div>
+        </div>
+      </div>
+      <!-- Tự Doanh -->
+      <div>
+        <div class="flex justify-between items-center text-xs font-mono mb-1">
+          <span class="text-on-surface-variant flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-error"></span>TỰ DOANH CTCK</span>
+          <span class="text-error font-bold">-112.5 Tỷ (BÁN RÒNG)</span>
+        </div>
+        <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+          <div class="bg-error/80 h-full rounded-full transition-all" style="width: 25%;"></div>
+        </div>
+      </div>
+      <!-- Nhà đầu tư trong nước -->
+      <div>
+        <div class="flex justify-between items-center text-xs font-mono mb-1">
+          <span class="text-on-surface-variant flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span>CÁ NHÂN &amp; ĐỊNH CHẾ NỘI ĐỊA</span>
+          <span class="text-secondary font-bold">+271.7 Tỷ (CÂN BẰNG HẤP THỤ)</span>
+        </div>
+        <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+          <div class="bg-secondary h-full rounded-full transition-all" style="width: 48%;"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Market Share breakdown -->
+    <div class="grid grid-cols-3 gap-2 pt-space-xs mt-space-xs border-t border-outline-variant/20 text-center">
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">HOSE</div>
+        <div class="text-sm font-bold text-on-surface font-mono">21.820 Tỷ</div>
+        <div class="text-[9px] text-primary font-mono">84.3% tỷ trọng</div>
+      </div>
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">HNX</div>
+        <div class="text-sm font-bold text-on-surface font-mono">2.380 Tỷ</div>
+        <div class="text-[9px] text-secondary font-mono">9.2% tỷ trọng</div>
+      </div>
+      <div class="bg-surface-container p-2 rounded">
+        <div class="text-[10px] text-on-surface-variant uppercase font-mono">UPCOM</div>
+        <div class="text-sm font-bold text-on-surface font-mono">1.692 Tỷ</div>
+        <div class="text-[9px] text-on-surface-variant font-mono">6.5% tỷ trọng</div>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 <!-- KHU VỰC 2: BẢN ĐỒ NHIỆT THỊ TRƯỜNG (Interactive Market Heatmap Treemap) -->
 <section class="bg-surface-container-low p-space-md rounded-DEFAULT flex flex-col gap-space-sm relative shadow-sm">

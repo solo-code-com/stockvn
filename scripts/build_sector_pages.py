@@ -913,6 +913,145 @@ def load_data():
     return stocks
 
 
+def render_scatter_matrix_svg(valid_stocks, sector_med, prefix="../"):
+    """Vẽ biểu đồ phân tán 2D (Interactive 2D Scatter Plot) ROE vs P/B theo 4 Phân Vị Tài Chính."""
+    if not valid_stocks or not sector_med or len(valid_stocks) < 3:
+        return ""
+
+    W, H = 760, 310
+    pad_l, pad_r, pad_t, pad_b = 60, 45, 30, 42
+    pw = W - pad_l - pad_r
+    ph = H - pad_t - pad_b
+
+    roes = [s["roe"] for s in valid_stocks]
+    pbs = [s["pb"] for s in valid_stocks]
+
+    med_roe = sector_med["roe"]
+    med_pb = sector_med["pb"]
+
+    min_roe = max(-15.0, min(roes) - 4.0)
+    max_roe = min(45.0, max(roes) + 6.0)
+    if min_roe >= med_roe:
+        min_roe = med_roe - 5.0
+    if max_roe <= med_roe:
+        max_roe = med_roe + 5.0
+
+    min_pb = max(0.1, min(pbs) * 0.75)
+    max_pb = min(6.0, max(pbs) * 1.15)
+    if min_pb >= med_pb:
+        min_pb = med_pb * 0.7
+    if max_pb <= med_pb:
+        max_pb = med_pb * 1.3
+
+    def scale_x(v):
+        clamped = max(min_roe, min(max_roe, v))
+        return pad_l + ((clamped - min_roe) / (max_roe - min_roe)) * pw
+
+    def scale_y(v):
+        clamped = max(min_pb, min(max_pb, v))
+        return pad_t + ph - ((clamped - min_pb) / (max_pb - min_pb)) * ph
+
+    med_x = scale_x(med_roe)
+    med_y = scale_y(med_pb)
+
+    svg = []
+    svg.append(f'<div class="w-full overflow-x-auto bg-surface-container-lowest/80 p-3 rounded border border-outline-variant/30 mb-4 shadow-inner">')
+    svg.append(f'  <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1 text-[11px] font-mono">')
+    svg.append(f'    <div class="flex flex-wrap items-center gap-3">')
+    svg.append(f'      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span><span class="text-primary font-bold">Phân vị I: Giá trị</span></span>')
+    svg.append(f'      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span><span class="text-secondary font-bold">Phân vị II: Tăng trưởng</span></span>')
+    svg.append(f'      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span><span class="text-on-surface-variant font-bold">Phân vị III: Tái cấu trúc</span></span>')
+    svg.append(f'      <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-error inline-block"></span><span class="text-error font-bold">Phân vị IV: Bẫy giá</span></span>')
+    svg.append(f'    </div>')
+    svg.append(f'    <span class="text-on-surface-variant text-[10px]">&bull; Rà chuột xem chỉ số / Nhấp để mở hồ sơ mã</span>')
+    svg.append(f'  </div>')
+
+    svg.append(f'  <svg class="w-full h-auto min-w-[660px] select-none" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet">')
+
+    # Quadrant Background Tints
+    # Q2: Top Right (ROE >= Med, PB >= Med)
+    svg.append(f'    <rect x="{med_x:.1f}" y="{pad_t}" width="{pad_l + pw - med_x:.1f}" height="{med_y - pad_t:.1f}" fill="#7bd0ff" fill-opacity="0.04" />')
+    # Q4: Top Left (ROE < Med, PB >= Med)
+    svg.append(f'    <rect x="{pad_l}" y="{pad_t}" width="{med_x - pad_l:.1f}" height="{med_y - pad_t:.1f}" fill="#ff7886" fill-opacity="0.04" />')
+    # Q1: Bottom Right (ROE >= Med, PB < Med)
+    svg.append(f'    <rect x="{med_x:.1f}" y="{med_y:.1f}" width="{pad_l + pw - med_x:.1f}" height="{pad_t + ph - med_y:.1f}" fill="#4edea3" fill-opacity="0.05" />')
+    # Q3: Bottom Left (ROE < Med, PB < Med)
+    svg.append(f'    <rect x="{pad_l}" y="{med_y:.1f}" width="{med_x - pad_l:.1f}" height="{pad_t + ph - med_y:.1f}" fill="#94a3b8" fill-opacity="0.03" />')
+
+    # Subtle Gridlines & Axis Values
+    for q_frac in (0.25, 0.75):
+        gx = pad_l + q_frac * pw
+        gv = min_roe + q_frac * (max_roe - min_roe)
+        svg.append(f'    <line x1="{gx:.1f}" y1="{pad_t}" x2="{gx:.1f}" y2="{pad_t + ph}" stroke="#3c4a42" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4" />')
+        svg.append(f'    <text x="{gx:.1f}" y="{pad_t + ph + 15}" fill="#86948a" font-size="9" font-family="monospace" text-anchor="middle">{gv:.0f}%</text>')
+
+    for q_frac in (0.25, 0.75):
+        gy = pad_t + q_frac * ph
+        gv = max_pb - q_frac * (max_pb - min_pb)
+        svg.append(f'    <line x1="{pad_l}" y1="{gy:.1f}" x2="{pad_l + pw}" y2="{gy:.1f}" stroke="#3c4a42" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4" />')
+        svg.append(f'    <text x="{pad_l - 6}" y="{gy + 3:.1f}" fill="#86948a" font-size="9" font-family="monospace" text-anchor="end">{gv:.1f}x</text>')
+
+    # Outer Border
+    svg.append(f'    <rect x="{pad_l}" y="{pad_t}" width="{pw}" height="{ph}" fill="none" stroke="#3c4a42" stroke-width="1" />')
+
+    # Median Dashed Lines
+    svg.append(f'    <line x1="{med_x:.1f}" y1="{pad_t}" x2="{med_x:.1f}" y2="{pad_t + ph}" stroke="#4edea3" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75" />')
+    svg.append(f'    <line x1="{pad_l}" y1="{med_y:.1f}" x2="{pad_l + pw}" y2="{med_y:.1f}" stroke="#7bd0ff" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.75" />')
+
+    # Median Value Labels
+    svg.append(f'    <text x="{med_x:.1f}" y="{pad_t - 8}" fill="#4edea3" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">Trung Vị ROE: {med_roe:.1f}%</text>')
+    svg.append(f'    <text x="{pad_l + pw + 6}" y="{med_y + 3:.1f}" fill="#7bd0ff" font-size="10" font-family="monospace" text-anchor="start" font-weight="bold">P/B: {med_pb:.2f}x</text>')
+
+    # Axis Titles
+    svg.append(f'    <text x="{pad_l + pw/2:.1f}" y="{H - 6}" fill="#bbcabf" font-size="10.5" font-family="sans-serif" text-anchor="middle" font-weight="600">Hiệu Quả Sinh Lời (ROE %) &rarr;</text>')
+    svg.append(f'    <text x="16" y="{pad_t + ph/2:.1f}" fill="#bbcabf" font-size="10.5" font-family="sans-serif" text-anchor="middle" font-weight="600" transform="rotate(-90 16 {pad_t + ph/2:.1f})">&uarr; Định Giá Thị Trường (P/B)</text>')
+
+    # Quadrant Watermark Labels
+    svg.append(f'    <text x="{pad_l + pw - 10}" y="{pad_t + 16}" fill="#7bd0ff" font-size="9.5" font-family="monospace" text-anchor="end" opacity="0.6">PHÂN VỊ II (GROWTH)</text>')
+    svg.append(f'    <text x="{pad_l + 10}" y="{pad_t + 16}" fill="#ff7886" font-size="9.5" font-family="monospace" text-anchor="start" opacity="0.6">PHÂN VỊ IV (TRAP)</text>')
+    svg.append(f'    <text x="{pad_l + pw - 10}" y="{pad_t + ph - 8}" fill="#4edea3" font-size="9.5" font-family="monospace" text-anchor="end" font-weight="bold" opacity="0.75">PHÂN VỊ I (VALUE)</text>')
+    svg.append(f'    <text x="{pad_l + 10}" y="{pad_t + ph - 8}" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="start" opacity="0.6">PHÂN VỊ III (TURNAROUND)</text>')
+
+    # Prioritize labeling top stocks to avoid text overlaps
+    labeled_symbols = set()
+    show_all = len(valid_stocks) <= 20
+    top_by_vol = sorted(valid_stocks, key=lambda x: x.get("volume") or 0, reverse=True)[:18]
+    top_syms = {s["symbol"] for s in top_by_vol}
+
+    for s in valid_stocks:
+        sym = s["symbol"]
+        cx = scale_x(s["roe"])
+        cy = scale_y(s["pb"])
+        is_star = s["roe"] >= med_roe and s["pb"] <= med_pb
+        is_growth = s["roe"] >= med_roe and s["pb"] > med_pb
+        is_trap = s["roe"] < med_roe and s["pb"] > med_pb
+
+        if is_star:
+            dot_color = "#4edea3"
+        elif is_growth:
+            dot_color = "#7bd0ff"
+        elif is_trap:
+            dot_color = "#ff7886"
+        else:
+            dot_color = "#94a3b8"
+
+        has_mos = s.get("mos") and s.get("mos") > 0.15
+        r_size = 6.0 if has_mos else 4.5
+        should_label = show_all or (sym in top_syms) or has_mos
+
+        svg.append(f'    <a href="{prefix}companies/{sym}.html" class="cursor-pointer">')
+        svg.append(f'      <circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r_size}" fill="{dot_color}" stroke="#10141a" stroke-width="1.2" opacity="0.9" />')
+        if should_label and sym not in labeled_symbols:
+            labeled_symbols.add(sym)
+            svg.append(f'      <text x="{cx + 6:.1f}" y="{cy + 3:.1f}" fill="#dfe2eb" font-size="9" font-family="monospace" font-weight="600">{sym}</text>')
+        svg.append(f'      <title>{sym}: ROE {s["roe"]:.1f}% | P/B {s["pb"]:.2f}x | Nhấp để mở báo cáo chi tiết</title>')
+        svg.append(f'    </a>')
+
+    svg.append(f'  </svg>')
+    svg.append(f'</div>')
+    return "\n".join(svg)
+
+
 def render_sector_page(s_def, market_data, prefix="../"):
     """Sinh mã HTML hoàn chỉnh cho 1 trang ngành theo 7 khối phân tích định chế."""
     code = s_def["code"]
@@ -1034,6 +1173,9 @@ def render_sector_page(s_def, market_data, prefix="../"):
     q2_chips = "".join([render_quadrant_chip(s, "text-secondary") for s in q2_stocks]) or empty_note
     q3_chips = "".join([render_quadrant_chip(s, "text-on-surface") for s in q3_stocks]) or empty_note
     q4_chips = "".join([render_quadrant_chip(s, "text-error") for s in q4_stocks]) or empty_note
+
+    # Vẽ biểu đồ phân tán 2D trực quan
+    scatter_chart_svg = render_scatter_matrix_svg(valid_stocks, sector_med, prefix)
 
     # Top 5 Cơ Hội (MOS cao nhất) & Top 5 Rủi Ro (Drawdown sâu nhất hoặc MOS âm)
     active_stocks = [s for s in sec_stocks if (s.get("latest_close") or 0) > 0 and (s.get("volume") or 0) > 50]
@@ -1487,6 +1629,8 @@ def render_sector_page(s_def, market_data, prefix="../"):
             <strong class="text-on-surface font-semibold">Hướng dẫn đọc ma trận:</strong> Trục ngang phản ánh <strong>khả năng sinh lời trên vốn cổ phần (ROE)</strong>, trục dọc phản ánh <strong>mức độ đắt/rẻ của thị giá so với giá trị sổ sách (P/B)</strong>. Điểm giao cắt là <em>trung vị thực tế nội ngành</em>. Doanh nghiệp ở Phân vị I và II có năng lực cốt lõi vượt trội; Phân vị III cần sự kiên nhẫn phục hồi; Phân vị IV tiềm ẩn rủi ro bẫy giá.
           </div>
         </div>
+
+        {scatter_chart_svg}
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Phân vị 1: Giá trị vượt trội -->
