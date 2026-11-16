@@ -267,72 +267,80 @@
         </div>
       </div>
 
-      <!-- KHỐI 2D: MA TRẬN TƯƠNG QUAN ROE vs P/B (4 GÓC PHẦN TƯ) -->
+      <!-- KHỐI 2D: MA TRẬN TƯƠNG QUAN ROE vs P/B (4 PHÂN VỊ ĐỊNH LƯỢNG) -->
       <div class="bg-surface-container-low rounded border border-outline-variant/30 p-5 mb-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4 pb-2 border-b border-outline-variant/20">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3 pb-2 border-b border-outline-variant/20">
           <div class="flex items-center gap-2">
             <span class="material-symbols-outlined text-primary text-base">scatter_plot</span>
-            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Ma Trận Tương Quan ROE vs P/B (4 Góc Phần Tư Định Lượng) (ngưỡng = trung vị nội ngành)</h3>
+            <h3 class="text-xs font-bold text-on-surface uppercase tracking-wider font-mono">Ma Trận Định Giá & Chất Lượng ROE vs P/B (4 Phân Vị Định Lượng Theo Trung Vị Ngành)</h3>
           </div>
           <span class="text-[10px] font-mono text-on-surface-variant">Ngưỡng phân cách ngành: ROE &ge; 10.8% | P/B &le; 0.93x</span>
         </div>
 
+        <!-- Hộp giải thích cho nhà đầu tư -->
+        <div class="bg-surface-container-lowest/70 p-3 rounded border border-outline-variant/20 mb-4 text-[11px] text-on-surface-variant leading-relaxed flex items-start gap-2">
+          <span class="material-symbols-outlined text-primary text-sm shrink-0 mt-0.5">info</span>
+          <div>
+            <strong class="text-on-surface font-semibold">Hướng dẫn đọc ma trận:</strong> Trục ngang phản ánh <strong>khả năng sinh lời trên vốn cổ phần (ROE)</strong>, trục dọc phản ánh <strong>mức độ đắt/rẻ của thị giá so với giá trị sổ sách (P/B)</strong>. Điểm giao cắt là <em>trung vị thực tế nội ngành</em>. Doanh nghiệp ở Phân vị I và II có năng lực cốt lõi vượt trội; Phân vị III cần sự kiên nhẫn phục hồi; Phân vị IV tiềm ẩn rủi ro bẫy giá.
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Góc 1: Ngôi sao định giá rẻ -->
+          <!-- Phân vị 1: Giá trị vượt trội -->
           <div class="bg-surface-container p-4 rounded border border-primary/40 relative overflow-hidden">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold text-primary font-mono flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">stars</span>
-                GÓC ĐÔNG NAM: NGÔI SAO ĐỊNH GIÁ RẺ
+                PHÂN VỊ I: GIÁ TRỊ VƯỢT TRỘI / BIÊN AN TOÀN CAO
               </span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-primary/20 text-primary font-bold">ROE Cao &bull; P/B Thấp</span>
             </div>
-            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Nhóm cổ phiếu sở hữu khả năng sinh lời vượt trội nhưng đang được định giá chiết khấu dưới giá trị sổ sách ngành.</p>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Nhóm cổ phiếu sở hữu khả năng sinh lời trên vốn (ROE) vượt trội hơn mức trung vị ngành nhưng thị giá đang ở vùng chiết khấu. Đây là "vùng trũng cơ hội" mang lại biên an toàn cao cho nhà đầu tư giá trị.</p>
             <div class="flex flex-wrap gap-2">
               <a href="../companies/HNG.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-primary">HNG</span><span class="text-[10px] text-on-surface-variant">ROE 10.8% | PB 0.91x</span></a><a href="../companies/VHC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-primary">VHC</span><span class="text-[10px] text-on-surface-variant">ROE 10.8% | PB 0.92x</span></a><a href="../companies/CBS.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-primary">CBS</span><span class="text-[10px] text-on-surface-variant">ROE 10.8% | PB 0.92x</span></a>
             </div>
           </div>
 
-          <!-- Góc 2: Tăng trưởng chất lượng cao -->
+          <!-- Phân vị 2: Tăng trưởng chất lượng cao -->
           <div class="bg-surface-container p-4 rounded border border-secondary/40 relative overflow-hidden">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold text-secondary font-mono flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">diamond</span>
-                GÓC ĐÔNG BẮC: TĂNG TRƯỞNG CHẤT LƯỢNG
+                PHÂN VỊ II: TĂNG TRƯỞNG CHẤT LƯỢNG CAO
               </span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-secondary/20 text-secondary font-bold">ROE Cao &bull; P/B Cao</span>
             </div>
-            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp đầu ngành, có con hào kinh tế vững mạnh. Thị trường chấp nhận trả mức định giá cao cho chất lượng tài sản.</p>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp đầu ngành sở hữu con hào kinh tế (moat) vững chắc và khả năng tạo lợi nhuận cao. Thị trường chấp nhận trả mức định giá cao tương xứng cho chất lượng tài sản và triển vọng tăng trưởng.</p>
             <div class="flex flex-wrap gap-2">
               <a href="../companies/BAF.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">BAF</span><span class="text-[10px] text-on-surface-variant">ROE 11.5% | PB 1.18x</span></a><a href="../companies/AAM.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">AAM</span><span class="text-[10px] text-on-surface-variant">ROE 11.4% | PB 1.19x</span></a><a href="../companies/HPA.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">HPA</span><span class="text-[10px] text-on-surface-variant">ROE 11.4% | PB 1.20x</span></a><a href="../companies/SJ1.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">SJ1</span><span class="text-[10px] text-on-surface-variant">ROE 11.3% | PB 1.19x</span></a><a href="../companies/CCA.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">CCA</span><span class="text-[10px] text-on-surface-variant">ROE 11.3% | PB 1.13x</span></a><a href="../companies/SCO.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-secondary">SCO</span><span class="text-[10px] text-on-surface-variant">ROE 11.3% | PB 1.13x</span></a>
             </div>
           </div>
 
-          <!-- Góc 3: Cơ hội phục hồi -->
+          <!-- Phân vị 3: Tái cấu trúc / Cơ hội phục hồi -->
           <div class="bg-surface-container p-4 rounded border border-outline-variant/30 relative overflow-hidden">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold text-on-surface font-mono flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">sync</span>
-                GÓC TÂY NAM: CƠ HỘI PHỤC HỒI / TÀI SẢN
+                PHÂN VỊ III: TÁI CẤU TRÚC / CHỜ ĐẢO CHIỀU CHU KỲ
               </span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-bold">ROE Thấp &bull; P/B Thấp</span>
             </div>
-            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp ở vùng trũng chu kỳ hoặc sở hữu tài sản ngầm lớn. Chờ đợi điểm đảo chiều kết quả kinh doanh.</p>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Doanh nghiệp ở vùng trũng chu kỳ kinh doanh hoặc sở hữu tài sản ngầm lớn chưa khai thác. Hiệu quả hiện tại khiêm tốn nên định giá rất rẻ, phù hợp chiến lược đón đầu bước ngoặt phục hồi.</p>
             <div class="flex flex-wrap gap-2">
               <a href="../companies/PSL.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">PSL</span><span class="text-[10px] text-on-surface-variant">ROE 9.4% | PB 0.58x</span></a><a href="../companies/UXC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">UXC</span><span class="text-[10px] text-on-surface-variant">ROE 9.5% | PB 0.60x</span></a><a href="../companies/TAR.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">TAR</span><span class="text-[10px] text-on-surface-variant">ROE 9.9% | PB 0.66x</span></a><a href="../companies/ICF.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">ICF</span><span class="text-[10px] text-on-surface-variant">ROE 9.9% | PB 0.67x</span></a><a href="../companies/TSC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">TSC</span><span class="text-[10px] text-on-surface-variant">ROE 9.9% | PB 0.68x</span></a><a href="../companies/SNC.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-on-surface">SNC</span><span class="text-[10px] text-on-surface-variant">ROE 10.0% | PB 0.69x</span></a>
             </div>
           </div>
 
-          <!-- Góc 4: Cảnh báo bẫy định giá -->
+          <!-- Phân vị 4: Cảnh báo bẫy định giá -->
           <div class="bg-surface-container p-4 rounded border border-error/30 relative overflow-hidden">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold text-error font-mono flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-sm">warning</span>
-                GÓC TÂY BẮC: CẢNH BÁO BẪY ĐỊNH GIÁ
+                PHÂN VỊ IV: CẢNH BÁO BẪY ĐỊNH GIÁ / ĐẦU CƠ
               </span>
               <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-error/20 text-error font-bold">ROE Thấp &bull; P/B Cao</span>
             </div>
-            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Hiệu quả sinh lời trên vốn kém nhưng thị giá bị đầu cơ đẩy lên cao. Cần cẩn trọng rủi ro điều chỉnh định giá.</p>
+            <p class="text-[11px] text-on-surface-variant mb-3 leading-relaxed">Hiệu quả sinh lời trên vốn kém nhưng thị giá bị đầu cơ hoặc kỳ vọng quá mức đẩy lên cao. Nhà đầu tư cần hết sức cẩn trọng trước rủi ro điều chỉnh giảm sâu về giá trị thực.</p>
             <div class="flex flex-wrap gap-2">
               <a href="../companies/AGF.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-error">AGF</span><span class="text-[10px] text-on-surface-variant">ROE 10.8% | PB 0.95x</span></a><a href="../companies/ABS.html" class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container-high border border-outline-variant/30 text-xs font-mono flex items-center gap-1.5 transition-colors"><span class="font-bold text-error">ABS</span><span class="text-[10px] text-on-surface-variant">ROE 10.8% | PB 0.94x</span></a>
             </div>
