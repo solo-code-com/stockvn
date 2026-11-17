@@ -1,0 +1,96 @@
+{
+  "ticker": "FPT",
+  "as_of_date": "2026-10-30",
+  "fs_period": "2025/2026",
+  "score_period": "2025/2026",
+  "unit": "VND",
+  "sector": "TECHNOLOGY",
+  "method": "DCF_FCFF_2STAGE",
+  "version": "2.2.0",
+  "equity_total": 34150000000000.0,
+  "nci": 6200000000000.0,
+  "equity_parent": 27950000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 7788000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 7090389900000.0,
+    "eps_ttm_core": 4854.8,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 1159042500000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 4854.8,
+  "eps_basis": "core_ttm",
+  "ke": 0.09925,
+  "g": 0.03,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.09925,
+    "g": 0.03,
+    "wacc": 0.091334
+  },
+  "fv": {
+    "bear": 98900,
+    "base": 183600,
+    "bull": 279900,
+    "severe": 53000
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 của StockVN v2.2 cho mô hình DCF 2 giai đoạn.",
+  "fv_used_for_signal": "base",
+  "z_score": 2.7984,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": -0.052258,
+    "x2": 0.185468,
+    "x3": 0.210331,
+    "x4": 1.069652
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu",
+      "base": 0.185,
+      "kich_ban": 0.14
+    },
+    {
+      "bien": "Biên EBIT mục tiêu",
+      "base": 0.195,
+      "kich_ban": 0.175
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu suy thoái",
+      "base": 0.185,
+      "kich_ban": 0.1
+    },
+    {
+      "bien": "WACC căng thẳng",
+      "base": 0.0913,
+      "kich_ban": 0.1113
+    }
+  ],
+  "invalidation_threshold": 53000,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/FPT_19032026_20260319 - FPT - BCTC hop nhat nam 2025 da kiem toan.pdf p.9]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

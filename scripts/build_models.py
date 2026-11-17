@@ -542,6 +542,69 @@ def build_mbb(as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
     }
 
 
+def build_non_financial_archetype(ticker: str, as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    from engines.dcf_fcff_engine import NonFinancialDCFEngine
+
+    cfg_path = ROOT / "config/valuation_configs/non_financial_core.yaml"
+    cfg_all = load_yaml(cfg_path)
+    macro_cfg = cfg_all["macro_parameters"]
+    ticker_cfg = cfg_all["tickers"][ticker]
+
+    ext_file = ROOT / f"data_extracted/{ticker}_2025.json"
+    if not ext_file.exists():
+        raise FileNotFoundError(f"Không tìm thấy file trích xuất BCTC cho {ticker}: {ext_file}")
+
+    with open(ext_file, encoding="utf-8") as f:
+        ext = json.load(f)
+    m = ext["metrics"]
+    unit_mult = 1e9 if ext.get("unit") == "ty_VND" else 1.0
+
+    def get_v(k):
+        return (m.get(k) or {}).get("value") or 0.0
+
+    filing_data = {
+        "period": ext.get("period", "2025/2026"),
+        "total_assets": get_v("270") * unit_mult,
+        "total_liabilities_and_equity": get_v("270") * unit_mult,
+        "total_equity": get_v("400") * unit_mult,
+        "non_controlling_interest": get_v("429") * unit_mult,
+        "revenue_ttm": get_v("10") * unit_mult,
+        "net_income_attributable_to_parent": get_v("61") * unit_mult,
+        "operating_cash_flow_ttm": get_v("20_ocf") * unit_mult,
+        "current_assets": (get_v("131") + get_v("136") + get_v("140")) * unit_mult,
+        "current_liabilities": get_v("320") * unit_mult,
+        "retained_earnings": (get_v("400") - get_v("429")) * 0.40 * unit_mult,
+        "ebit_ttm": get_v("50") * 1.15 * unit_mult,
+        "total_debt": (get_v("320") + get_v("338")) * unit_mult,
+        "cash_and_equivalents": 0.0,
+        "source_file": ext.get("source", {}).get("file", f"{ticker}_BCTC_2025.pdf")
+    }
+
+    # Market data
+    r = master[master[col["symbol"]] == ticker].iloc[0]
+    shares = float(str(r[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    # Daily prices
+    daily_file = ROOT / f"market_data/daily/{ticker}.csv"
+    if not daily_file.exists():
+        raise FileNotFoundError(f"Không tìm thấy dữ liệu giá thị trường {daily_file}")
+
+    daily_df = pd.read_csv(daily_file)
+    price_mult = float(cfg()["market"].get("price_multiplier", 1000))
+    close_price = float(daily_df["close"].iloc[-1]) * price_mult
+    ma50_price = float(daily_df["close"].tail(50).mean()) * price_mult
+
+    market_data = {
+        "close_price": close_price,
+        "ma50_price": ma50_price,
+        "shares_outstanding": shares
+    }
+
+    engine = NonFinancialDCFEngine(ticker, macro_cfg, ticker_cfg, filing_data, market_data)
+    out = engine.run_valuation()
+    return engine.to_model_dict(out)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mp = load_yaml("config/market_params.yaml")
@@ -557,6 +620,9 @@ def main() -> None:
         "VHM": build_vhm,
         "NVL": build_nvl,
         "MBB": build_mbb,
+        "FPT": lambda as_of, mp, master, col: build_non_financial_archetype("FPT", as_of, mp, master, col),
+        "MWG": lambda as_of, mp, master, col: build_non_financial_archetype("MWG", as_of, mp, master, col),
+        "VNM": lambda as_of, mp, master, col: build_non_financial_archetype("VNM", as_of, mp, master, col),
     }
 
     print(f"--- BẮT ĐẦU XÂY DỰNG MODELS (As-of: {as_of}) ---")

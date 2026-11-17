@@ -1,0 +1,96 @@
+{
+  "ticker": "MWG",
+  "as_of_date": "2026-10-30",
+  "fs_period": "2025/2026",
+  "score_period": "2025/2026",
+  "unit": "VND",
+  "sector": "RETAIL",
+  "method": "DCF_FCFF_2STAGE",
+  "version": "2.2.0",
+  "equity_total": 25800000000000.0,
+  "nci": 120000000000.0,
+  "equity_parent": 25680000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 3820000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 3649819000000.0,
+    "eps_ttm_core": 2496.04,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 1855715800000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 2496.04,
+  "eps_basis": "core_ttm",
+  "ke": 0.11425,
+  "g": 0.025,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.11425,
+    "g": 0.025,
+    "wacc": 0.098087
+  },
+  "fv": {
+    "bear": 4400,
+    "base": 26100,
+    "bull": 61300,
+    "severe": 4400
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 của StockVN v2.2 cho mô hình DCF 2 giai đoạn.",
+  "fv_used_for_signal": "base",
+  "z_score": 1.9155,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.007467,
+    "x2": 0.164352,
+    "x3": 0.088688,
+    "x4": 0.699728
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu",
+      "base": 0.115,
+      "kich_ban": 0.075
+    },
+    {
+      "bien": "Biên EBIT mục tiêu",
+      "base": 0.048,
+      "kich_ban": 0.035
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu suy thoái",
+      "base": 0.115,
+      "kich_ban": 0.04
+    },
+    {
+      "bien": "WACC căng thẳng",
+      "base": 0.0981,
+      "kich_ban": 0.1181
+    }
+  ],
+  "invalidation_threshold": 4400,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/MWG_BCTC_hop_nhat_kiem_toan_2025.pdf p.9]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

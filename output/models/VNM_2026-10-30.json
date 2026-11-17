@@ -1,0 +1,96 @@
+{
+  "ticker": "VNM",
+  "as_of_date": "2026-10-30",
+  "fs_period": "2025/2026",
+  "score_period": "2025/2026",
+  "unit": "VND",
+  "sector": "FOOD & BEVERAGE",
+  "method": "DCF_FCFF_2STAGE",
+  "version": "2.2.0",
+  "equity_total": 36200000000000.0,
+  "nci": 350000000000.0,
+  "equity_parent": 35850000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 8956000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 8105180000000.0,
+    "eps_ttm_core": 3878.16,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 472830000000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 3878.16,
+  "eps_basis": "core_ttm",
+  "ke": 0.082,
+  "g": 0.025,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.082,
+    "g": 0.025,
+    "wacc": 0.0787
+  },
+  "fv": {
+    "bear": 50900,
+    "base": 79400,
+    "bull": 114500,
+    "severe": 34300
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 của StockVN v2.2 cho mô hình DCF 2 giai đoạn.",
+  "fv_used_for_signal": "base",
+  "z_score": 5.1002,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.057687,
+    "x2": 0.270056,
+    "x3": 0.240179,
+    "x4": 2.121302
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu",
+      "base": 0.055,
+      "kich_ban": 0.03
+    },
+    {
+      "bien": "Biên EBIT mục tiêu",
+      "base": 0.19,
+      "kich_ban": 0.17
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu suy thoái",
+      "base": 0.055,
+      "kich_ban": 0.01
+    },
+    {
+      "bien": "WACC căng thẳng",
+      "base": 0.0787,
+      "kich_ban": 0.0987
+    }
+  ],
+  "invalidation_threshold": 34300,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/VNM_02032026_20260227 - VNM - BCTC HOP NHAT 2025 - DA KIEM TOAN.pdf p.9]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

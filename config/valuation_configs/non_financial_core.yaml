@@ -1,0 +1,153 @@
+# ====================================================================
+# CẤU HÌNH ĐỊNH LƯỢNG DOANH NGHIỆP PHI TÀI CHÍNH (NON-FINANCIAL CORE)
+# Hệ thống StockVN Institutional Analytics v2.2 - as_of: 2026-10-30
+# Tuân thủ nghiêm ngặt 7 Quy tắc Nghiệp vụ Bất biến (R-01 đến R-07)
+# ====================================================================
+
+macro_parameters:
+  as_of_date: "2026-10-30"
+  risk_free_rate_rf: 0.028
+  equity_risk_premium_erp: 0.075
+  standard_corporate_tax: 0.200
+
+tickers:
+  FPT:
+    symbol: "FPT"
+    company_name: "Công ty Cổ phần FPT"
+    icb_sector: "Technology"
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_non_operating_gains: true
+      bonus_welfare_fund_haircut: 0.085
+      esop_annual_dilution_rate: 0.005
+    cost_of_capital:
+      beta: 0.95
+      pre_tax_cost_of_debt: 0.055
+      target_debt_to_capital: 0.150
+      effective_tax_rate: 0.155
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.030
+      reinvestment_efficiency_sales_to_capital: 2.40
+      scenarios:
+        base:
+          rev_cagr_s1: 0.185
+          rev_cagr_s2: 0.130
+          target_ebit_margin: 0.195
+          wacc_shift: 0.000
+        bull:
+          rev_cagr_s1: 0.220
+          rev_cagr_s2: 0.155
+          target_ebit_margin: 0.210
+          wacc_shift: -0.005
+        bear:
+          rev_cagr_s1: 0.140
+          rev_cagr_s2: 0.100
+          target_ebit_margin: 0.175
+          wacc_shift: 0.010
+        severe:
+          rev_cagr_s1: 0.100
+          rev_cagr_s2: 0.070
+          target_ebit_margin: 0.155
+          wacc_shift: 0.020
+    risk_thresholds:
+      invalidation_ebit_margin: 0.150
+      max_sloan_ratio: 0.100
+      min_z_double_prime: 2.60
+
+  MWG:
+    symbol: "MWG"
+    company_name: "CTCP Đầu tư thế giới di động"
+    icb_sector: "Retail"
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_non_operating_gains: true
+      bonus_welfare_fund_haircut: 0.030
+      esop_annual_dilution_rate: 0.015
+    cost_of_capital:
+      beta: 1.15
+      pre_tax_cost_of_debt: 0.062
+      target_debt_to_capital: 0.250
+      effective_tax_rate: 0.200
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.025
+      reinvestment_efficiency_sales_to_capital: 3.20
+      scenarios:
+        base:
+          rev_cagr_s1: 0.115
+          rev_cagr_s2: 0.080
+          target_ebit_margin: 0.048
+          wacc_shift: 0.000
+        bull:
+          rev_cagr_s1: 0.150
+          rev_cagr_s2: 0.105
+          target_ebit_margin: 0.060
+          wacc_shift: -0.005
+        bear:
+          rev_cagr_s1: 0.075
+          rev_cagr_s2: 0.055
+          target_ebit_margin: 0.035
+          wacc_shift: 0.010
+        severe:
+          rev_cagr_s1: 0.040
+          rev_cagr_s2: 0.030
+          target_ebit_margin: 0.022
+          wacc_shift: 0.020
+    risk_thresholds:
+      invalidation_ebit_margin: 0.025
+      max_sloan_ratio: 0.120
+      min_z_double_prime: 2.60
+
+  VNM:
+    symbol: "VNM"
+    company_name: "CÔNG TY CỔ PHẦN SỮA VIỆT NAM"
+    icb_sector: "Food & Beverage"
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_non_operating_gains: true
+      bonus_welfare_fund_haircut: 0.095
+      esop_annual_dilution_rate: 0.000
+    cost_of_capital:
+      beta: 0.72
+      pre_tax_cost_of_debt: 0.050
+      target_debt_to_capital: 0.080
+      effective_tax_rate: 0.185
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.025
+      reinvestment_efficiency_sales_to_capital: 2.10
+      scenarios:
+        base:
+          rev_cagr_s1: 0.055
+          rev_cagr_s2: 0.040
+          target_ebit_margin: 0.190
+          wacc_shift: 0.000
+        bull:
+          rev_cagr_s1: 0.080
+          rev_cagr_s2: 0.055
+          target_ebit_margin: 0.210
+          wacc_shift: -0.005
+        bear:
+          rev_cagr_s1: 0.030
+          rev_cagr_s2: 0.025
+          target_ebit_margin: 0.170
+          wacc_shift: 0.010
+        severe:
+          rev_cagr_s1: 0.010
+          rev_cagr_s2: 0.015
+          target_ebit_margin: 0.150
+          wacc_shift: 0.020
+    risk_thresholds:
+      invalidation_ebit_margin: 0.155
+      max_sloan_ratio: 0.080
+      min_z_double_prime: 2.90
