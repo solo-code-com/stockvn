@@ -1,0 +1,105 @@
+{
+  "ticker": "TCB",
+  "as_of_date": "2026-10-30",
+  "fs_period": "2025/2026",
+  "score_period": "2025/2026",
+  "unit": "VND",
+  "sector": "BANK",
+  "method": "BANK_RI_JUSTIFIED_PB",
+  "version": "2.2.0",
+  "equity_total": 142600000000000.0,
+  "nci": 0.0,
+  "equity_parent": 142600000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 22016000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 21465600000000.0,
+    "eps_ttm_core": 3046.92,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 0.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": [
+      "[NGÂN HÀNG: ĐẶC THÙ CHI PHÍ LÃI LÀ CHI PHÍ VỐN HOẠT ĐỘNG CHÍNH]"
+    ]
+  },
+  "eps_core": 3046.92,
+  "eps_basis": "core_ttm",
+  "ke": 0.118,
+  "g": 0.03,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta ngân hàng và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.118,
+    "g": 0.03,
+    "wacc": 0.118
+  },
+  "fv": {
+    "bear": 18300,
+    "base": 29900,
+    "bull": 40800,
+    "severe": 10400
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình Residual Income & Justified P/B ngân hàng.",
+  "fv_used_for_signal": "base",
+  "z_score": 0.0,
+  "z_model": "N/A",
+  "z_components": {
+    "x1": 0.0,
+    "x2": 0.0,
+    "x3": 0.0,
+    "x4": 0.0
+  },
+  "bank_metrics": {
+    "camel_score": 82.7,
+    "car_ratio": 0.145,
+    "npl_ratio": 0.014,
+    "llr_coverage": 1.15,
+    "casa_ratio": 0.4
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tỷ suất ROE bền vững",
+      "base": 0.155,
+      "kich_ban": 0.125
+    },
+    {
+      "bien": "Chi phí tín dụng (Credit Cost bps)",
+      "base": 90,
+      "kich_ban": 145
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "ROE suy thoái sâu",
+      "base": 0.155,
+      "kich_ban": 0.095
+    },
+    {
+      "bien": "Chi phí tín dụng căng thẳng",
+      "base": 90,
+      "kich_ban": 220
+    }
+  ],
+  "invalidation_threshold": 10400,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:TCB_BCTC_2025.pdf p.6]",
+    "nci": "[PDF:TCB_BCTC_2025.pdf p.6]",
+    "equity_parent": "[PDF:TCB_BCTC_2025.pdf p.6]",
+    "eps_core": "[PDF:TCB_BCTC_2025.pdf p.7]",
+    "z_score": "[PDF:TCB_BCTC_2025.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

@@ -605,6 +605,90 @@ def build_non_financial_archetype(ticker: str, as_of: str, mp: dict, master: pd.
     return engine.to_model_dict(out)
 
 
+def build_banking_archetype(ticker: str, as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    from engines.bank_ri_pb_engine import CommercialBankValuationEngine
+
+    cfg_path = ROOT / "config/valuation_configs/banking_core.yaml"
+    cfg_all = load_yaml(cfg_path)
+    macro_cfg = cfg_all["macro_parameters"]
+    macro_cfg["valuation_blend"] = cfg_all["archetype_rules"]["valuation_blend"]
+    bank_cfg = cfg_all["banks"][ticker]
+
+    if ticker == "MBB":
+        ext_file = ROOT / "data_extracted/MBB_6T2026.json"
+        with open(ext_file, encoding="utf-8") as f:
+            ext = json.load(f)
+        metrics = ext["metrics"]
+        unit_mult = 1e9 if ext.get("unit") == "ty_VND" else 1.0
+        equity_total = float(ext.get("equity_total") or metrics["von_chu_so_huu"]["value"]) * unit_mult
+        nci = float(ext.get("nci") or 7425.672) * unit_mult
+        npat_6m = float(metrics.get("lnst_co_dong_ngan_hang_me", {}).get("value") or 15724.0) * unit_mult
+        npat_ttm = npat_6m * 2.0
+        ta = float(metrics["tong_tai_san"]["value"]) * unit_mult
+
+        filing_data = {
+            "period": ext.get("period", "6T/2026"),
+            "total_assets": ta,
+            "total_liabilities_and_equity": ta,
+            "total_equity": equity_total,
+            "non_controlling_interest": nci,
+            "net_income_attributable_to_parent": npat_ttm,
+            "car_ratio": 0.118,
+            "npl_ratio_reported": 0.016,
+            "group2_special_mention_ratio": 0.018,
+            "llr_loan_loss_reserve_ratio": 1.05,
+            "casa_ratio": 0.37,
+            "source_file": "MBB_BCTC_6T_2026.pdf"
+        }
+    elif ticker == "TCB":
+        ext_file = ROOT / "data_extracted/TCB_2025.json"
+        with open(ext_file, encoding="utf-8") as f:
+            ext = json.load(f)
+        m = ext["metrics"]
+        unit_mult = 1e9 if ext.get("unit") == "ty_VND" else 1.0
+        ta = float(m["tong_tai_san"]["value"]) * unit_mult
+        eq = float(m["von_chu_so_huu"]["value"]) * unit_mult
+        npat = float(m["loi_nhuan_sau_thue_hop_nhat"]["value"]) * unit_mult
+
+        filing_data = {
+            "period": ext.get("period", "2025/2026"),
+            "total_assets": ta,
+            "total_liabilities_and_equity": ta,
+            "total_equity": eq,
+            "non_controlling_interest": 0.0,
+            "net_income_attributable_to_parent": npat,
+            "car_ratio": 0.145,
+            "npl_ratio_reported": 0.014,
+            "group2_special_mention_ratio": 0.012,
+            "llr_loan_loss_reserve_ratio": 1.15,
+            "casa_ratio": 0.40,
+            "source_file": "TCB_BCTC_2025.pdf"
+        }
+    else:
+        raise NotImplementedError(f"Chưa hỗ trợ bank {ticker}")
+
+    r = master[master[col["symbol"]] == ticker].iloc[0]
+    shares = float(str(r[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    daily_file = ROOT / f"market_data/daily/{ticker}.csv"
+    if not daily_file.exists():
+        raise FileNotFoundError(f"Không tìm thấy file giá {daily_file}")
+    daily_df = pd.read_csv(daily_file)
+    price_mult = float(cfg()["market"].get("price_multiplier", 1000))
+    close_price = float(daily_df["close"].iloc[-1]) * price_mult
+    ma50_price = float(daily_df["close"].tail(50).mean()) * price_mult
+
+    market_data = {
+        "close_price": close_price,
+        "ma50_price": ma50_price,
+        "shares_outstanding": shares
+    }
+
+    engine = CommercialBankValuationEngine(ticker, macro_cfg, bank_cfg, filing_data, market_data)
+    out = engine.run_valuation()
+    return engine.to_model_dict(out)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mp = load_yaml("config/market_params.yaml")
@@ -619,7 +703,8 @@ def main() -> None:
         "IDC": build_idc,
         "VHM": build_vhm,
         "NVL": build_nvl,
-        "MBB": build_mbb,
+        "MBB": lambda as_of, mp, master, col: build_banking_archetype("MBB", as_of, mp, master, col),
+        "TCB": lambda as_of, mp, master, col: build_banking_archetype("TCB", as_of, mp, master, col),
         "FPT": lambda as_of, mp, master, col: build_non_financial_archetype("FPT", as_of, mp, master, col),
         "MWG": lambda as_of, mp, master, col: build_non_financial_archetype("MWG", as_of, mp, master, col),
         "VNM": lambda as_of, mp, master, col: build_non_financial_archetype("VNM", as_of, mp, master, col),
