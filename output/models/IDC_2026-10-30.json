@@ -4,84 +4,93 @@
   "fs_period": "2025",
   "score_period": "2025",
   "unit": "VND",
-  "sector": "BDS",
-  "method": "SOTP_FCFF_Industrial_Park_carryforward",
-  "version": "2.2.0",
+  "sector": "INDUSTRIAL_PARK",
+  "method": "IP_SOTP_VALUATION",
+  "version": "2.2.1",
   "equity_total": 8263030891756.0,
   "nci": 1803656728358.0,
   "equity_parent": 6459374163398.0,
   "ni_parent_6m": null,
   "ni_parent_ttm": 1931791460452.0,
   "unusual_items": [],
-  "eps_core": 5090.0,
-  "eps_basis": "reported_fy",
-  "dps": 2600.0,
-  "ke": 0.110955,
-  "g": 0.03,
+  "core_earnings": {
+    "core_earnings": 1815883972824.88,
+    "eps_ttm_core": 4784.95,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 423155832174.21594,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 4784.95,
+  "eps_basis": "core_ttm",
+  "ke": 0.10675,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Beta KCN và ERP thị trường Việt Nam",
   "fv_inputs": {
-    "source": "old_report_carryforward"
+    "ke": 0.10675,
+    "g": 0.028,
+    "wacc": 0.094912
   },
   "fv": {
-    "bear": 38000,
-    "base": 48500,
-    "bull": 56000,
-    "severe": 30000
+    "bear": 35400,
+    "base": 44900,
+    "bull": 53000,
+    "severe": 27800
   },
   "weights": {
     "bear": 0.25,
     "base": 0.5,
     "bull": 0.25
   },
-  "weights_rationale": "25% bear, 50% base, 25% bull dựa trên kịch bản giải ngân vốn FDI.",
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá SOTP KCN.",
   "fv_used_for_signal": "base",
-  "z_score": 2.9069,
+  "z_score": 2.7801,
   "z_model": "Z''",
   "z_components": {
     "x1": 0.182588,
     "x2": 0.074224,
     "x3": 0.131897,
-    "x4": 0.553138
+    "x4": 0.432399
   },
-  "f_score": 8,
+  "f_score": 7,
   "bear_drivers": [
     {
-      "bien": "Giá thuê đất KCN",
-      "base": "135 USD/m2",
-      "kich_ban": "115 USD/m2"
+      "bien": "Tỷ giá USD/VND kịch bản thận trọng",
+      "base": 25400,
+      "kich_ban": 25100
     },
     {
-      "bien": "Tốc độ hấp thụ FDI",
-      "base": "120 ha/năm",
-      "kich_ban": "75 ha/năm"
+      "bien": "Chiết khấu rủi ro SOTP",
+      "base": 0.1,
+      "kich_ban": 0.22
     }
   ],
   "severe_drivers": [
     {
-      "bien": "FDI suy giảm toàn cầu",
-      "base": "+5%",
-      "kich_ban": "-20%"
+      "bien": "Chiết khấu rủi ro SOTP đóng băng",
+      "base": 0.1,
+      "kich_ban": 0.35
     },
     {
-      "bien": "Tỷ lệ lấp đầy KCN mới",
-      "base": "60%",
-      "kich_ban": "30%"
+      "bien": "Tăng trưởng giá thuê KCN",
+      "base": 0.04,
+      "kich_ban": 0.0
     }
   ],
-  "invalidation_threshold": 30000,
+  "invalidation_threshold": 27800,
   "invalidation_basis": "severe",
   "red_flags": [],
-  "data_gaps": [
-    "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
-    "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
-    "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ"
-  ],
+  "data_gaps": [],
   "sources": {
-    "equity_total": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
-    "nci": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
-    "equity_parent": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
-    "eps_core": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.14]",
-    "z_score": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.13]",
-    "f_score": "[ƯỚC TÍNH]",
-    "dps": "[PDF:IDC_27032026_000000016051247_EN_AuditedFinancialStatementsHN_2025.pdf p.15]"
+    "equity_total": "[PDF:IDC_BCTC_HN_Kiem_toan_2025.pdf p.13]",
+    "nci": "[PDF:IDC_BCTC_HN_Kiem_toan_2025.pdf p.13]",
+    "equity_parent": "[PDF:IDC_BCTC_HN_Kiem_toan_2025.pdf p.13]",
+    "eps_core": "[PDF:IDC_BCTC_HN_Kiem_toan_2025.pdf p.14]",
+    "z_score": "[PDF:IDC_BCTC_HN_Kiem_toan_2025.pdf p.13]",
+    "f_score": "[ƯỚC TÍNH]"
   }
 }

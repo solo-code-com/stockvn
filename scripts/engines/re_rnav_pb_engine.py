@@ -34,15 +34,21 @@ class RealEstateRNAVEngine(BaseValuationEngine):
 
     def evaluate_re_forensic_health(self) -> Tuple[float, float]:
         """
-        Kiểm định sức khỏe tài chính BĐS:
-        - Tính Altman Z''-Score 4 biến.
-        - Kiểm tra hệ số dồn tích Sloan, đòn bẩy nợ ròng và tỷ lệ Tiền/Nợ ngắn hạn.
-        - Kiểm tra tốc độ hấp thụ dự án: Tỷ lệ Người mua trả tiền trước / Tồn kho.
+        [PATCH FIX-AUDIT-01] Kiểm định sức khỏe tài chính BĐS & Khắc phục ảo giác VAS:
+        - Theo VAS, doanh nghiệp BĐS hạch toán quỹ đất/dự án treo nhiều năm vào Hàng tồn kho ngắn hạn (Mã 140),
+          làm biến X1 = (TSNH - Nợ NH) / Tổng TS bị phình to giả tạo (như NVL đạt Z''=3.52 dù kẹt thanh khoản).
+        - Công thức chuẩn hóa: Liquid Working Capital = Current Assets - Real Estate Inventories - Current Liabilities.
+        - Cảnh báo và kích hoạt GATE rủi ro thanh khoản nếu Tiền mặt / Nợ vay ngắn hạn < 30%.
         """
         ta = float(self.filing["total_assets"])
         ca = float(self.filing.get("current_assets") or (ta * 0.70))
         cl = float(self.filing.get("current_liabilities") or (ta * 0.45))
-        wc = ca - cl
+        inventory = float(self.filing.get("inventories_real_estate") or 0.0)
+
+        # 1. Vốn lưu động thanh khoản thực (loại bỏ hàng tồn kho BĐS chậm luân chuyển)
+        liquid_working_capital = (ca - inventory) - cl
+        wc = liquid_working_capital
+
         re = float(self.filing.get("retained_earnings") or (float(self.filing["total_equity"]) * 0.40))
         ebit = float(self.filing.get("ebit_ttm") or (float(self.filing.get("net_income_attributable_to_parent", 0.0)) * 1.25))
         nci = float(self.filing.get("non_controlling_interest", 0.0))
@@ -75,7 +81,6 @@ class RealEstateRNAVEngine(BaseValuationEngine):
         cash_to_st_debt = cash / max(st_debt, 1.0)
 
         advances = float(self.filing.get("short_term_customer_advances") or 0.0)
-        inventory = float(self.filing.get("inventories_real_estate") or 1.0)
         pre_sales_ratio = advances / max(inventory, 1.0)
 
         thresh = self.cfg.get("forensic_thresholds", {})
@@ -83,6 +88,10 @@ class RealEstateRNAVEngine(BaseValuationEngine):
         min_cash = float(thresh.get("min_cash_to_short_term_debt", 0.40))
         min_z = float(thresh.get("min_z_double_prime", 2.0))
         min_pre = float(thresh.get("min_pre_sales_to_inventory", 0.05))
+
+        if st_debt > 0 and cash_to_st_debt < 0.30:
+            self.flags.append("[Z''-SCORE CẢNH BÁO THANH KHOẢN TIỀN MẶT < 30% NỢ NGẮN HẠN]")
+            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
 
         if net_debt_to_eq > max_debt or (st_debt > 0 and cash_to_st_debt < min_cash):
             self.flags.append("[RỦI RO ÁP LỰC ĐÁO HẠN NỢ NGẮN HẠN / TRÁI PHIẾU]")

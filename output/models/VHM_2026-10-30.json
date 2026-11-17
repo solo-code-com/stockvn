@@ -48,10 +48,10 @@
   },
   "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá BĐS RNAV 70% + P/B 30%.",
   "fv_used_for_signal": "base",
-  "z_score": 2.6472,
+  "z_score": 1.553,
   "z_model": "Z''",
   "z_components": {
-    "x1": 0.121596,
+    "x1": -0.045204,
     "x2": 0.257463,
     "x3": 0.081263,
     "x4": 0.442

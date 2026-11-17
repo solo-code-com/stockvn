@@ -151,3 +151,38 @@ tickers:
       invalidation_ebit_margin: 0.155
       max_sloan_ratio: 0.080
       min_z_double_prime: 2.90
+
+  # ------------------------------------------------------------------
+  # HPG - Tập đoàn Hòa Phát (Cyclical Steel & Dung Quat 2 Ramp-up)
+  # Triệt tiêu cờ [FV CARRY-FORWARD] bằng mô hình DCF 2 giai đoạn chu kỳ
+  # ------------------------------------------------------------------
+  HPG:
+    symbol: "HPG"
+    company_name: "Công ty Cổ phần Tập đoàn Hòa Phát"
+    icb_sector: "Basic Resources - Steel"
+    archetype: "HEAVY_ASSET"
+    engine: "DCF_FCFF_2STAGE"
+    forensic_adjustments:
+      deduct_nci_from_equity: true          # Rule R-02: Trừ 56.6 tỷ NCI
+      strip_non_operating_gains: true       # Rule R-03
+      bonus_welfare_fund_haircut: 0.045     # Trích quỹ khen thưởng phúc lợi
+      esop_annual_dilution_rate: 0.000
+    cost_of_capital:
+      beta: 1.25
+      pre_tax_cost_of_debt: 0.068
+      target_debt_to_capital: 0.320
+      effective_tax_rate: 0.145             # Ưu đãi thuế TNDN khu kinh tế Dung Quất
+    dcf_parameters:
+      stage1_years: 5                       # Giai đoạn lấp đầy công suất HRC Dung Quất 2 (2026-2030)
+      stage2_years: 5                       # Giai đoạn ổn định dòng tiền thu hoạch (2031-2035)
+      terminal_growth_g: 0.028              # Rule R-04: g <= min(g_cap, Rf=0.028)
+      reinvestment_efficiency_sales_to_capital: 1.85
+      scenarios:
+        base:   { rev_cagr_s1: 0.145, rev_cagr_s2: 0.065, target_ebit_margin: 0.140, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.180, rev_cagr_s2: 0.085, target_ebit_margin: 0.165, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.100, rev_cagr_s2: 0.045, target_ebit_margin: 0.110, wacc_shift: 0.012 }
+        severe: { rev_cagr_s1: 0.060, rev_cagr_s2: 0.025, target_ebit_margin: 0.085, wacc_shift: 0.022 }
+    risk_thresholds:
+      invalidation_ebit_margin: 0.080
+      max_sloan_ratio: 0.100
+      min_z_double_prime: 2.10

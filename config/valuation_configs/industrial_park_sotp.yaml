@@ -1,0 +1,83 @@
+# ====================================================================
+# CẤU HÌNH ĐỊNH LƯỢNG BĐS KHU CÔNG NGHIỆP & TIỆN ÍCH (SOTP MODEL)
+# Hệ thống StockVN Institutional Analytics v2.2.1 - as_of: 2026-10-30
+# Mô hình SOTP: NPV Quỹ đất KCN (70%) + NPV Thủy điện & Thu phí BOT (30%)
+# ====================================================================
+
+schema_version: "2.2.1"
+as_of_date: "2026-10-30"
+
+macro_defaults:
+  risk_free_rate_rf: 0.028
+  equity_risk_premium_erp: 0.075
+  standard_corporate_tax: 0.200
+  g_cap_limit: 0.028                        # Rule R-04: Chặn cứng g <= Rf
+
+tickers:
+  # ------------------------------------------------------------------
+  # IDC - Tổng Công ty IDICO (Industrial Park SOTP + Hydro/BOT)
+  # Nguyên tắc VAS đặc thù: Không tính "Doanh thu chưa thực hiện dài hạn"
+  # (tiền thuê đất nhận trước 50 năm) vào Nợ vay tài chính khi tính EV -> Equity.
+  # ------------------------------------------------------------------
+  IDC:
+    symbol: "IDC"
+    company_name: "Tổng Công ty IDICO - CTCP"
+    archetype: "HEAVY_ASSET"
+    engine: "IP_SOTP_VALUATION"
+    sector_icb: "Industrial Real Estate & Utilities"
+    forensic_adjustments:
+      deduct_nci_from_equity: true          # Rule R-02: Trừ NCI tại các công ty thủy điện/BOT con
+      exclude_unearned_revenue_from_debt: true
+      bonus_welfare_fund_haircut: 0.060
+      esop_annual_dilution_rate: 0.000
+    cost_of_capital:
+      beta: 1.05
+      pre_tax_cost_of_debt: 0.072
+      target_debt_to_capital: 0.250
+      effective_tax_rate: 0.175
+    sotp_components:
+      industrial_parks:
+        - id: "IDC-IP-01"
+          name: "KCN Hựu Thạnh (Long An)"
+          remaining_leasable_ha: 315.0
+          avg_lease_price_usd_sqm: 152.0
+          ebitda_margin: 0.62
+          absorption_years: 5
+        - id: "IDC-IP-02"
+          name: "KCN Phú Mỹ II & Phú Mỹ II Mở Rộng (BR-VT)"
+          remaining_leasable_ha: 145.0
+          avg_lease_price_usd_sqm: 138.0
+          ebitda_margin: 0.65
+          absorption_years: 4
+        - id: "IDC-IP-03"
+          name: "KCN Cầu Nghìn (Thái Bình) & Quế Võ II (Bắc Ninh)"
+          remaining_leasable_ha: 165.0
+          avg_lease_price_usd_sqm: 115.0
+          ebitda_margin: 0.56
+          absorption_years: 5
+        - id: "IDC-IP-04"
+          name: "Quỹ đất gối đầu Tân Phước 1 (Tiền Giang - 470ha)"
+          remaining_leasable_ha: 330.0
+          avg_lease_price_usd_sqm: 105.0
+          ebitda_margin: 0.52
+          absorption_years: 8
+          legal_haircut: 0.25               # Đang hoàn thiện GPMB & hạ tầng
+      utilities_and_bot:
+        - id: "IDC-UT-01"
+          name: "Thủy điện Đak Mi 3, Srok Phu Miêng & Phân phối điện KCN"
+          valuation_method: "DCF_FCFF"
+          normalized_annual_fcff_bn_vnd: 580.0
+          terminal_growth_g: 0.020
+        - id: "IDC-UT-02"
+          name: "Trạm thu phí BOT An Sương - An Lạc & Quốc lộ 51"
+          valuation_method: "RUNOFF_NPV"
+          remaining_concession_years: 7
+          annual_net_cashflow_bn_vnd: 310.0
+    scenarios:
+      base:   { usd_vnd_rate: 25400, lease_price_growth: 0.040, wacc_shift: 0.000, sotp_discount: 0.10 }
+      bull:   { usd_vnd_rate: 25600, lease_price_growth: 0.065, wacc_shift: -0.008, sotp_discount: 0.00 }
+      bear:   { usd_vnd_rate: 25100, lease_price_growth: 0.015, wacc_shift: 0.015, sotp_discount: 0.22 }
+      severe: { usd_vnd_rate: 24800, lease_price_growth: 0.000, wacc_shift: 0.025, sotp_discount: 0.35 }
+    risk_thresholds:
+      max_sloan_ratio: 0.120
+      min_z_double_prime: 2.00
