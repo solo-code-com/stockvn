@@ -2345,14 +2345,12 @@
     "has_quarter": true,
     "has_prospectus": true,
     "has_market": true,
-    "has_model": false,
-    "score": 90,
+    "has_model": true,
+    "score": 100,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-    "gaps": [
-      "Chưa có Model SSOT"
-    ]
+    "gaps": []
   },
   {
     "symbol": "AGG",
@@ -20299,14 +20297,13 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": false,
-    "score": 80,
+    "has_model": true,
+    "score": 90,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch",
-      "Chưa có Model SSOT"
+      "Thiếu Cáo bạch"
     ]
   },
   {
@@ -24195,14 +24192,13 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": false,
-    "score": 80,
+    "has_model": true,
+    "score": 90,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch",
-      "Chưa có Model SSOT"
+      "Thiếu Cáo bạch"
     ]
   },
   {
