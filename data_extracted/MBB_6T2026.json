@@ -18,24 +18,32 @@
     ]
   },
   "cross_foot": {
+    "standard_applied": "TT99_2025",
+    "status": "PASS",
     "balance_sheet": {
-      "total_assets": 1733012.7,
-      "total_liabilities_and_equity": 1733012.7,
-      "total_liabilities": 1576250.0,
-      "total_equity": 156762.6,
-      "diff": 0.1,
-      "threshold": 1.0,
-      "status": "PASS"
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "Parent Equity == Total Equity - NCI",
+          "total_equity": 156762.6,
+          "nci": 7425.7,
+          "parent_equity": 149336.9,
+          "status": "PASS"
+        }
+      ]
     },
     "income_statement": {
-      "toi": 37864.5,
-      "opex": 9974.4,
-      "provision": 7701.9,
-      "pbt_reported": 20188.3,
-      "pbt_computed": 20188.2,
-      "diff": 0.1,
-      "status": "PASS"
-    }
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": []
+    },
+    "cash_flow": {
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": []
+    },
+    "sloan_accrual_ratio": null
   },
   "metrics": {
     "tong_tai_san": {

@@ -20,20 +20,75 @@
     ]
   },
   "cross_foot": {
+    "standard_applied": "TT200_202_2014",
+    "status": "PASS",
     "balance_sheet": {
-      "total_assets_code_270": 787857.3,
-      "total_resources_code_440": 787857.3,
-      "liabilities_plus_equity": 787857.3,
       "diff": 0.0,
-      "status": "PASS"
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "100 + 200 == 270/280",
+          "left_items": {
+            "100_ca": 438890.1,
+            "200_nca": 348967.2,
+            "sum": 787857.3
+          },
+          "right_item": {
+            "total_assets": 787857.3
+          },
+          "diff": 0.0,
+          "status": "PASS"
+        },
+        {
+          "rule": "300 + 400 == 440",
+          "left_items": {
+            "300_liabilities": 538640.6,
+            "400_equity": 249216.7,
+            "sum": 787857.3
+          },
+          "right_item": {
+            "total_resources": 787857.3
+          },
+          "diff": 0.0,
+          "status": "PASS"
+        },
+        {
+          "rule": "Parent Equity == Total Equity - NCI",
+          "total_equity": 249216.7,
+          "nci": 11137.8,
+          "parent_equity": 238078.90000000002,
+          "status": "PASS"
+        }
+      ]
     },
     "income_statement": {
-      "net_revenue_10": 153270.9,
-      "cogs_11": 106928.4,
-      "gross_profit_20": 46342.6,
+      "diff": 0.1,
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "10 - 11 == 20 (Gross Profit)",
+          "revenue_10": 153270.9,
+          "cogs_11": 106928.4,
+          "gross_profit_20": 46342.6,
+          "diff": 0.1,
+          "status": "PASS"
+        },
+        {
+          "rule": "61 + 62 == 60 (NPAT Parent + NCI)",
+          "npat_60": 43334.8,
+          "parent_61": 41895.3,
+          "nci_62": 1439.5,
+          "diff": 0.0,
+          "status": "PASS"
+        }
+      ]
+    },
+    "cash_flow": {
       "diff": 0.0,
-      "status": "PASS"
-    }
+      "status": "PASS",
+      "checks": []
+    },
+    "sloan_accrual_ratio": 0.0027
   },
   "metrics": {
     "100": {

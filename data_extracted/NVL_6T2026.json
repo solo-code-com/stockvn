@@ -19,20 +19,67 @@
     ]
   },
   "cross_foot": {
+    "standard_applied": "TT99_2025",
+    "status": "PASS",
     "balance_sheet": {
-      "total_assets_code_280": 258658.0,
-      "total_resources_code_440": 258658.0,
-      "liabilities_plus_equity": 258658.0,
       "diff": 0.0,
-      "status": "PASS"
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "100 + 200 == 270/280",
+          "left_items": {
+            "100_ca": 213072.9,
+            "200_nca": 45585.1,
+            "sum": 258658.0
+          },
+          "right_item": {
+            "total_assets": 258658.0
+          },
+          "diff": 0.0,
+          "status": "PASS"
+        },
+        {
+          "rule": "300 + 400 == 440",
+          "left_items": {
+            "300_liabilities": 193420.1,
+            "400_equity": 65237.9,
+            "sum": 258658.0
+          },
+          "right_item": {
+            "total_resources": 258658.0
+          },
+          "diff": 0.0,
+          "status": "PASS"
+        },
+        {
+          "rule": "Parent Equity == Total Equity - NCI",
+          "total_equity": 65237.9,
+          "nci": 16741.6,
+          "parent_equity": 48496.3,
+          "status": "PASS"
+        }
+      ]
     },
     "income_statement": {
-      "net_revenue_10": 5095.8,
-      "cogs_11": 2815.2,
-      "gross_profit_20": 2280.6,
       "diff": 0.0,
-      "status": "PASS"
-    }
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "10 - 11 == 20 (Gross Profit)",
+          "revenue_10": 5095.8,
+          "cogs_11": 2815.2,
+          "gross_profit_20": 2280.6,
+          "diff": 0.0,
+          "status": "PASS"
+        }
+      ]
+    },
+    "cash_flow": {
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": []
+    },
+    "sloan_accrual_ratio": 0.0208
   },
   "metrics": {
     "100": {

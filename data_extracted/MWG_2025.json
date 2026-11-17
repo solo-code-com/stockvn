@@ -17,18 +17,32 @@
     ]
   },
   "cross_foot": {
+    "standard_applied": "TT200_202_2014",
+    "status": "PASS",
     "balance_sheet": {
-      "total_assets_code_270": 62500.0,
-      "total_resources_code_440": 62500.0,
-      "liabilities_plus_equity": 62500.0,
       "diff": 0.0,
-      "status": "PASS"
+      "status": "PASS",
+      "checks": [
+        {
+          "rule": "Parent Equity == Total Equity - NCI",
+          "total_equity": 25800.0,
+          "nci": 120.0,
+          "parent_equity": 25680.0,
+          "status": "PASS"
+        }
+      ]
     },
     "income_statement": {
-      "net_revenue_10": 134200.0,
-      "profit_after_tax_60": 3850.0,
-      "status": "PASS"
-    }
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": []
+    },
+    "cash_flow": {
+      "diff": 0.0,
+      "status": "PASS",
+      "checks": []
+    },
+    "sloan_accrual_ratio": -0.092
   },
   "metrics": {
     "10": {
