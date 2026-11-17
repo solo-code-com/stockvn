@@ -1,0 +1,156 @@
+# ====================================================================
+# CẤU HÌNH ĐỊNH LƯỢNG NGÀNH BẤT ĐỘNG SẢN (REAL ESTATE HEAVY ASSET)
+# Hệ thống StockVN Institutional Analytics v2.2 - as_of: 2026-10-30
+# Mô hình Project-level RNAV (70%) + Forensic Adjusted P/B (30%)
+# ====================================================================
+
+sector_parameters:
+  as_of_date: "2026-10-30"
+  risk_free_rate_rf: 0.028
+  equity_risk_premium_erp: 0.075
+  standard_corporate_tax: 0.200
+  valuation_blend:
+    rnav_weight: 0.70
+    adjusted_pb_weight: 0.30
+  customer_advance_embedded_margin: 0.250
+
+developers:
+  VHM:
+    symbol: "VHM"
+    company_name: "Công ty Cổ phần Vinhomes"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "core_ttm"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.030
+      esop_annual_dilution_rate: 0.005
+      stalled_inventory_haircut: 0.080
+      other_receivables_provision_rate: 0.050
+    cost_of_capital:
+      beta: 1.15
+      pre_tax_cost_of_debt: 0.080
+      target_debt_to_capital: 0.25
+      terminal_growth_g: 0.030
+    forensic_thresholds:
+      max_net_debt_to_equity: 0.60
+      min_cash_to_short_term_debt: 0.70
+      min_pre_sales_to_inventory: 0.15
+      min_z_double_prime: 2.20
+    project_pipeline:
+      - id: "VHM-01"
+        name: "Vinhomes Ocean Park 2 & 3 (Hưng Yên)"
+        ownership_stake: 1.00
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 85000
+        absorption_years: 4
+      - id: "VHM-02"
+        name: "Vinhomes Cổ Loa (Global Gate - 385ha)"
+        ownership_stake: 1.00
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 98000
+        absorption_years: 5
+      - id: "VHM-03"
+        name: "Vinhomes Wonder Park (Đan Phượng - 133ha)"
+        ownership_stake: 1.00
+        legal_status: "IN_PROGRESS_1_500"
+        base_npv_bn_vnd: 55000
+        absorption_years: 5
+      - id: "VHM-04"
+        name: "Vinhomes Green Hạ Long & Cần Giờ Long Beach"
+        ownership_stake: 1.00
+        legal_status: "IN_PROGRESS_1_500"
+        base_npv_bn_vnd: 110000
+        absorption_years: 8
+    scenarios:
+      base:
+        rnav_discount: 0.15
+        wacc_shift: 0.000
+        delay_years: 0.0
+        target_adj_pb: 1.65
+      bull:
+        rnav_discount: 0.05
+        wacc_shift: -0.008
+        delay_years: 0.0
+        target_adj_pb: 2.10
+      bear:
+        rnav_discount: 0.30
+        wacc_shift: 0.015
+        delay_years: 1.0
+        target_adj_pb: 1.25
+      severe:
+        rnav_discount: 0.45
+        wacc_shift: 0.025
+        delay_years: 2.0
+        target_adj_pb: 0.95
+
+  NVL:
+    symbol: "NVL"
+    company_name: "CTCP Tập đoàn Đầu tư Địa ốc No Va"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "annualized_6m"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.010
+      esop_annual_dilution_rate: 0.020
+      stalled_inventory_haircut: 0.300
+      other_receivables_provision_rate: 0.250
+    cost_of_capital:
+      beta: 1.60
+      pre_tax_cost_of_debt: 0.115
+      target_debt_to_capital: 0.55
+      terminal_growth_g: 0.025
+    forensic_thresholds:
+      max_net_debt_to_equity: 1.20
+      min_cash_to_short_term_debt: 0.25
+      min_pre_sales_to_inventory: 0.05
+      min_z_double_prime: 1.50
+    project_pipeline:
+      - id: "NVL-01"
+        name: "Aqua City (Đồng Nai - 1,000ha)"
+        ownership_stake: 0.80
+        legal_status: "IN_PROGRESS_1_500"
+        base_npv_bn_vnd: 32000
+        absorption_years: 6
+      - id: "NVL-02"
+        name: "NovaWorld Phan Thiết (Bình Thuận - 1,000ha)"
+        ownership_stake: 1.00
+        legal_status: "IN_PROGRESS_1_500"
+        base_npv_bn_vnd: 28000
+        absorption_years: 6
+      - id: "NVL-03"
+        name: "NovaWorld Hồ Tràm (Bà Rịa - Vũng Tàu)"
+        ownership_stake: 1.00
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 12000
+        absorption_years: 4
+      - id: "NVL-04"
+        name: "Dự án nội đô TP.HCM (The Grand Manhattan, Victoria Village)"
+        ownership_stake: 0.90
+        legal_status: "LEGAL_BOTTLENECK"
+        base_npv_bn_vnd: 9000
+        absorption_years: 5
+    scenarios:
+      base:
+        rnav_discount: 0.35
+        wacc_shift: 0.000
+        delay_years: 1.0
+        target_adj_pb: 0.85
+      bull:
+        rnav_discount: 0.20
+        wacc_shift: -0.010
+        delay_years: 0.0
+        target_adj_pb: 1.25
+      bear:
+        rnav_discount: 0.50
+        wacc_shift: 0.025
+        delay_years: 2.0
+        target_adj_pb: 0.55
+      severe:
+        rnav_discount: 0.65
+        wacc_shift: 0.040
+        delay_years: 3.0
+        target_adj_pb: 0.35

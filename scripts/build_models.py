@@ -689,6 +689,105 @@ def build_banking_archetype(ticker: str, as_of: str, mp: dict, master: pd.DataFr
     return engine.to_model_dict(out)
 
 
+def build_real_estate_archetype(ticker: str, as_of: str, mp: dict, master: pd.DataFrame, col: dict) -> dict:
+    from engines.re_rnav_pb_engine import RealEstateRNAVEngine
+
+    cfg_path = ROOT / "config/valuation_configs/real_estate_core.yaml"
+    cfg_all = load_yaml(cfg_path)
+    macro_cfg = cfg_all["sector_parameters"]
+    ticker_cfg = cfg_all["developers"][ticker]
+
+    if ticker == "VHM":
+        ext_file = ROOT / "data_extracted/VHM_2025.json"
+        with open(ext_file, encoding="utf-8") as f:
+            ext = json.load(f)
+        m = ext["metrics"]
+
+        def get_v(k):
+            val = (m.get(k) or {}).get("raw_vnd")
+            if val is not None:
+                return float(val)
+            val2 = (m.get(k) or {}).get("value")
+            return float(val2) * 1e9 if val2 is not None else 0.0
+
+        filing_data = {
+            "period": ext.get("period", "2025"),
+            "total_assets": get_v("270"),
+            "total_liabilities_and_equity": get_v("270"),
+            "total_equity": get_v("400"),
+            "non_controlling_interest": get_v("429"),
+            "current_assets": get_v("100"),
+            "current_liabilities": get_v("310"),
+            "retained_earnings": get_v("421"),
+            "ebit_ttm": get_v("50") + get_v("23"),
+            "net_income_attributable_to_parent": get_v("61"),
+            "operating_cash_flow_ttm": get_v("20_ocf"),
+            "inventories_real_estate": get_v("140"),
+            "other_receivables_bcc": get_v("136"),
+            "short_term_customer_advances": get_v("312"),
+            "cash_and_equivalents": get_v("110"),
+            "short_term_debt": get_v("320"),
+            "long_term_debt": get_v("338"),
+            "source_file": "VHM_BCTC_HN_Kiem_toan_2025.pdf"
+        }
+    elif ticker == "NVL":
+        ext_file = ROOT / "data_extracted/NVL_6T2026.json"
+        with open(ext_file, encoding="utf-8") as f:
+            ext = json.load(f)
+        m = ext["metrics"]
+
+        def get_v(k):
+            val = (m.get(k) or {}).get("raw_vnd")
+            if val is not None:
+                return float(val)
+            val2 = (m.get(k) or {}).get("value")
+            return float(val2) * 1e9 if val2 is not None else 0.0
+
+        filing_data = {
+            "period": ext.get("period", "6T/2026"),
+            "total_assets": get_v("270_280"),
+            "total_liabilities_and_equity": get_v("270_280"),
+            "total_equity": get_v("400"),
+            "non_controlling_interest": get_v("429"),
+            "current_assets": get_v("100"),
+            "current_liabilities": get_v("310"),
+            "retained_earnings": get_v("420"),
+            "ebit_ttm": (get_v("50") + get_v("23")) * 2.0,
+            "net_income_attributable_to_parent": get_v("61") * 2.0,
+            "operating_cash_flow_ttm": get_v("20_ocf") * 2.0,
+            "inventories_real_estate": get_v("140"),
+            "other_receivables_bcc": get_v("136"),
+            "short_term_customer_advances": get_v("312"),
+            "cash_and_equivalents": get_v("110"),
+            "short_term_debt": get_v("321"),
+            "long_term_debt": get_v("339"),
+            "source_file": "NVL_BCTC_HN_Soat_xet_6T_2026.pdf"
+        }
+    else:
+        raise NotImplementedError(f"Chưa hỗ trợ BĐS {ticker}")
+
+    r = master[master[col["symbol"]] == ticker].iloc[0]
+    shares = float(str(r[col["shares_outstanding"]]).replace(".", "").replace(",", ""))
+
+    daily_file = ROOT / f"market_data/daily/{ticker}.csv"
+    if not daily_file.exists():
+        raise FileNotFoundError(f"Không tìm thấy file giá {daily_file}")
+    daily_df = pd.read_csv(daily_file)
+    price_mult = float(cfg()["market"].get("price_multiplier", 1000))
+    close_price = float(daily_df["close"].iloc[-1]) * price_mult
+    ma50_price = float(daily_df["close"].tail(50).mean()) * price_mult
+
+    market_data = {
+        "close_price": close_price,
+        "ma50_price": ma50_price,
+        "shares_outstanding": shares
+    }
+
+    engine = RealEstateRNAVEngine(ticker, macro_cfg, ticker_cfg, filing_data, market_data)
+    out = engine.run_valuation()
+    return engine.to_model_dict(out)
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     mp = load_yaml("config/market_params.yaml")
@@ -701,8 +800,8 @@ def main() -> None:
     builders = {
         "HPG": build_hpg,
         "IDC": build_idc,
-        "VHM": build_vhm,
-        "NVL": build_nvl,
+        "VHM": lambda as_of, mp, master, col: build_real_estate_archetype("VHM", as_of, mp, master, col),
+        "NVL": lambda as_of, mp, master, col: build_real_estate_archetype("NVL", as_of, mp, master, col),
         "MBB": lambda as_of, mp, master, col: build_banking_archetype("MBB", as_of, mp, master, col),
         "TCB": lambda as_of, mp, master, col: build_banking_archetype("TCB", as_of, mp, master, col),
         "FPT": lambda as_of, mp, master, col: build_non_financial_archetype("FPT", as_of, mp, master, col),

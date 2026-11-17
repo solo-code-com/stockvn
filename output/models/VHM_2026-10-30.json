@@ -4,8 +4,8 @@
   "fs_period": "2025",
   "score_period": "2025",
   "unit": "VND",
-  "sector": "BDS",
-  "method": "RNAV_DCF_carryforward",
+  "sector": "REAL_ESTATE",
+  "method": "RE_RNAV_ADJUSTED_PB",
   "version": "2.2.0",
   "equity_total": 249216707000000.0,
   "nci": 11137840000000.0,
@@ -13,75 +13,84 @@
   "ni_parent_6m": null,
   "ni_parent_ttm": 41895255000000.0,
   "unusual_items": [],
-  "eps_core": 10200.0,
-  "eps_basis": "reported_fy",
-  "dps": 1000.0,
-  "ke": 0.129045,
+  "core_earnings": {
+    "core_earnings": 40435205363250.0,
+    "eps_ttm_core": 9844.45,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 11697820480000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 9844.45,
+  "eps_basis": "core_ttm",
+  "ke": 0.11425,
   "g": 0.03,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta BĐS và ERP thị trường Việt Nam",
   "fv_inputs": {
-    "source": "old_report_carryforward"
+    "ke": 0.11425,
+    "g": 0.03,
+    "wacc": 0.11425
   },
   "fv": {
-    "bear": 62000,
-    "base": 78000,
-    "bull": 95000,
-    "severe": 48000
+    "bear": 44100,
+    "base": 60600,
+    "bull": 72200,
+    "severe": 31100
   },
   "weights": {
     "bear": 0.25,
     "base": 0.5,
     "bull": 0.25
   },
-  "weights_rationale": "25% bear, 50% base, 25% bull phản ánh tiến độ bán buôn bulk-sales đại dự án.",
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá BĐS RNAV 70% + P/B 30%.",
   "fv_used_for_signal": "base",
-  "z_score": 2.6689,
+  "z_score": 2.6472,
   "z_model": "Z''",
   "z_components": {
     "x1": 0.121596,
     "x2": 0.257463,
     "x3": 0.081263,
-    "x4": 0.462677
+    "x4": 0.442
   },
   "f_score": 7,
   "bear_drivers": [
     {
-      "bien": "Tốc độ hấp thụ BĐS cao cấp",
-      "base": "75%",
-      "kich_ban": "45%"
+      "bien": "Chiết khấu rủi ro RNAV",
+      "base": 0.15,
+      "kich_ban": 0.3
     },
     {
-      "bien": "Lãi suất vay mua nhà thả nổi",
-      "base": "9.5%",
-      "kich_ban": "12.5%"
+      "bien": "Độ trễ bàn giao pháp lý (năm)",
+      "base": 0.0,
+      "kich_ban": 1.0
     }
   ],
   "severe_drivers": [
     {
-      "bien": "Tăng trưởng tín dụng BĐS",
-      "base": "+14%",
-      "kich_ban": "0%"
+      "bien": "Chiết khấu rủi ro RNAV đóng băng",
+      "base": 0.15,
+      "kich_ban": 0.45
     },
     {
-      "bien": "Tiến độ cấp phép đại dự án",
-      "base": "Đúng hạn",
-      "kich_ban": "Đình trệ >2 năm"
+      "bien": "Độ trễ dự án đóng băng pháp lý",
+      "base": 0.0,
+      "kich_ban": 2.0
     }
   ],
-  "invalidation_threshold": 48000,
+  "invalidation_threshold": 31100,
   "invalidation_basis": "severe",
   "red_flags": [],
-  "data_gaps": [
-    "FV carry-forward từ báo cáo cũ; chưa tính lại mô hình SOTP/RNAV/RI",
-    "EPS chưa chuẩn hóa core (chưa loại khoản bất thường)",
-    "Số CP lấy từ BCTC (411/10.000); chưa xác nhận phát hành sau kỳ"
-  ],
+  "data_gaps": [],
   "sources": {
-    "equity_total": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.17]",
-    "nci": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.17]",
-    "equity_parent": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.17]",
-    "eps_core": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.19]",
-    "z_score": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.17]",
-    "f_score": "[ƯỚC TÍNH]",
-    "dps": "[PDF:VHM_24032026_20260323 - VHM - BCTC HN Kiem toan nam 2025 + Giai trinh (Viet+Anh).pdf p.21]"
+    "equity_total": "[PDF:VHM_BCTC_HN_Kiem_toan_2025.pdf p.10]",
+    "nci": "[PDF:VHM_BCTC_HN_Kiem_toan_2025.pdf p.10]",
+    "equity_parent": "[PDF:VHM_BCTC_HN_Kiem_toan_2025.pdf p.10]",
+    "eps_core": "[PDF:VHM_BCTC_HN_Kiem_toan_2025.pdf p.12]",
+    "z_score": "[PDF:VHM_BCTC_HN_Kiem_toan_2025.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
   }
 }
