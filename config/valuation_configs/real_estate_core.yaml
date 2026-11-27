@@ -154,3 +154,277 @@ developers:
         wacc_shift: 0.040
         delay_years: 3.0
         target_adj_pb: 0.35
+
+  KDH:
+    symbol: "KDH"
+    company_name: "Công ty Cổ phần Đầu tư và Kinh doanh Nhà Khang Điền"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "core_ttm"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.040
+      esop_annual_dilution_rate: 0.010
+      stalled_inventory_haircut: 0.050
+      other_receivables_provision_rate: 0.030
+    cost_of_capital:
+      beta: 1.05
+      pre_tax_cost_of_debt: 0.085
+      target_debt_to_capital: 0.28
+      terminal_growth_g: 0.028
+    forensic_thresholds:
+      max_net_debt_to_equity: 0.50
+      min_cash_to_short_term_debt: 0.50
+      min_pre_sales_to_inventory: 0.10
+      min_z_double_prime: 2.00
+    project_pipeline:
+      - id: "KDH-01"
+        name: "Privia & Clarita (Bình Tân & TP. Thủ Đức)"
+        ownership_stake: 1.00
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 8500
+        absorption_years: 3
+      - id: "KDH-02"
+        name: "Emeria & KDC Tân Tạo (330ha)"
+        ownership_stake: 0.70
+        legal_status: "IN_PROGRESS"
+        base_npv_bn_vnd: 12000
+        absorption_years: 5
+    scenarios:
+      base:
+        rnav_discount: 0.15
+        wacc_shift: 0.000
+        delay_years: 0.0
+        target_adj_pb: 1.10
+      bull:
+        rnav_discount: 0.05
+        wacc_shift: -0.005
+        delay_years: 0.0
+        target_adj_pb: 1.35
+      bear:
+        rnav_discount: 0.25
+        wacc_shift: 0.015
+        delay_years: 1.0
+        target_adj_pb: 0.90
+      severe:
+        rnav_discount: 0.40
+        wacc_shift: 0.030
+        delay_years: 2.0
+        target_adj_pb: 0.70
+
+  NLG:
+    symbol: "NLG"
+    company_name: "Công ty Cổ phần Đầu tư Nam Long"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "core_ttm"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.040
+      esop_annual_dilution_rate: 0.010
+      stalled_inventory_haircut: 0.050
+      other_receivables_provision_rate: 0.040
+    cost_of_capital:
+      beta: 1.10
+      pre_tax_cost_of_debt: 0.088
+      target_debt_to_capital: 0.30
+      terminal_growth_g: 0.028
+    forensic_thresholds:
+      max_net_debt_to_equity: 0.55
+      min_cash_to_short_term_debt: 0.50
+      min_pre_sales_to_inventory: 0.10
+      min_z_double_prime: 2.00
+    project_pipeline:
+      - id: "NLG-01"
+        name: "Akari City & Mizuki Park"
+        ownership_stake: 0.50
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 7200
+        absorption_years: 3
+      - id: "NLG-02"
+        name: "Waterpoint Bến Lức & Izumi City"
+        ownership_stake: 0.65
+        legal_status: "IN_PROGRESS"
+        base_npv_bn_vnd: 14500
+        absorption_years: 6
+    scenarios:
+      base:
+        rnav_discount: 0.15
+        wacc_shift: 0.000
+        delay_years: 0.0
+        target_adj_pb: 1.15
+      bull:
+        rnav_discount: 0.05
+        wacc_shift: -0.005
+        delay_years: 0.0
+        target_adj_pb: 1.40
+      bear:
+        rnav_discount: 0.25
+        wacc_shift: 0.015
+        delay_years: 1.0
+        target_adj_pb: 0.95
+      severe:
+        rnav_discount: 0.40
+        wacc_shift: 0.030
+        delay_years: 2.0
+        target_adj_pb: 0.75
+
+  PDR:
+    symbol: "PDR"
+    company_name: "Công ty Cổ phần Phát triển Bất động sản Phát Đạt"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "core_ttm"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.030
+      esop_annual_dilution_rate: 0.000
+      stalled_inventory_haircut: 0.080
+      other_receivables_provision_rate: 0.050
+    cost_of_capital:
+      beta: 1.25
+      pre_tax_cost_of_debt: 0.095
+      target_debt_to_capital: 0.35
+      terminal_growth_g: 0.028
+    forensic_thresholds:
+      max_net_debt_to_equity: 0.65
+      min_cash_to_short_term_debt: 0.40
+      min_pre_sales_to_inventory: 0.08
+      min_z_double_prime: 1.80
+    project_pipeline:
+      - id: "PDR-01"
+        name: "Thuận An 1 & 2 (Bình Dương)"
+        ownership_stake: 1.00
+        legal_status: "CLEAR_HANDOVER"
+        base_npv_bn_vnd: 6800
+        absorption_years: 3
+      - id: "PDR-02"
+        name: "Bắc Hà Thanh & Poulo Condor"
+        ownership_stake: 1.00
+        legal_status: "IN_PROGRESS"
+        base_npv_bn_vnd: 5500
+        absorption_years: 4
+    scenarios:
+      base:
+        rnav_discount: 0.20
+        wacc_shift: 0.000
+        delay_years: 0.5
+        target_adj_pb: 1.05
+      bull:
+        rnav_discount: 0.10
+        wacc_shift: -0.005
+        delay_years: 0.0
+        target_adj_pb: 1.30
+      bear:
+        rnav_discount: 0.35
+        wacc_shift: 0.020
+        delay_years: 1.5
+        target_adj_pb: 0.80
+      severe:
+        rnav_discount: 0.50
+        wacc_shift: 0.035
+        delay_years: 2.5
+        target_adj_pb: 0.60
+
+  DXG:
+    symbol: "DXG"
+    company_name: "Công ty Cổ phần Tập đoàn Đất Xanh"
+    icb_sector: "Real Estate"
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    eps_basis: "core_ttm"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.030
+      esop_annual_dilution_rate: 0.010
+      stalled_inventory_haircut: 0.100
+      other_receivables_provision_rate: 0.060
+    cost_of_capital:
+      beta: 1.30
+      pre_tax_cost_of_debt: 0.098
+      target_debt_to_capital: 0.38
+      terminal_growth_g: 0.028
+    forensic_thresholds:
+      max_net_debt_to_equity: 0.70
+      min_cash_to_short_term_debt: 0.35
+      min_pre_sales_to_inventory: 0.08
+      min_z_double_prime: 1.70
+    project_pipeline:
+      - id: "DXG-01"
+        name: "Gem Sky World (Đồng Nai)"
+        ownership_stake: 1.00
+        legal_status: "IN_PROGRESS"
+        base_npv_bn_vnd: 6500
+        absorption_years: 4
+      - id: "DXG-02"
+        name: "Opal Luxury & DXH Riverside"
+        ownership_stake: 1.00
+        legal_status: "PLANNING"
+        base_npv_bn_vnd: 7800
+        absorption_years: 5
+    scenarios:
+      base:
+        rnav_discount: 0.25
+        wacc_shift: 0.000
+        delay_years: 0.5
+        target_adj_pb: 0.95
+      bull:
+        rnav_discount: 0.15
+        wacc_shift: -0.005
+        delay_years: 0.0
+        target_adj_pb: 1.20
+      bear:
+        rnav_discount: 0.40
+        wacc_shift: 0.020
+        delay_years: 1.5
+        target_adj_pb: 0.75
+      severe:
+        rnav_discount: 0.55
+        wacc_shift: 0.035
+        delay_years: 2.5
+        target_adj_pb: 0.55
+
+  VIC:
+    archetype: "HEAVY_ASSET"
+    engine: "RE_RNAV_ADJUSTED_PB"
+    sector_icb: "Real Estate & Industrial Conglomerate"
+    forensic_adjustments:
+      deduct_nci_from_equity: true          # Trừ NCI tại VHM, VRE và công ty con
+      bonus_welfare_fund_haircut: 0.015
+      esop_annual_dilution_rate: 0.010
+      stalled_inventory_haircut: 0.150
+      other_receivables_provision_rate: 0.100
+    cost_of_capital: { beta: 1.15, pre_tax_cost_of_debt: 0.095, target_debt_to_capital: 0.45 }
+    forensic_thresholds: { max_net_debt_to_equity: 0.85, min_cash_to_short_term_debt: 0.45, min_pre_sales_to_inventory: 0.15, min_z_double_prime: 1.60 }
+    project_pipeline:
+      - { id: "VIC-01", name: "Phần sở hữu trực tiếp tại Vinhomes (VHM ~69.3%)", ownership_stake: 0.693, legal_status: "CLEAR_HANDOVER", base_npv_bn_vnd: 165000 }
+      - { id: "VIC-02", name: "Vinpearl Hospitality & Nghỉ dưỡng", ownership_stake: 1.00, legal_status: "CLEAR_HANDOVER", base_npv_bn_vnd: 38000 }
+      - { id: "VIC-03", name: "Mảng Công nghiệp VinFast (Định giá thận trọng sau chiết khấu CapEx)", ownership_stake: 0.51, legal_status: "IN_PROGRESS_1_500", base_npv_bn_vnd: 42000 }
+    scenarios:
+      base:   { rnav_discount: 0.25, wacc_shift: 0.000, delay_years: 0.0, target_adj_pb: 1.25 }
+      bull:   { rnav_discount: 0.15, wacc_shift: -0.008, delay_years: 0.0, target_adj_pb: 1.55 }
+      bear:   { rnav_discount: 0.40, wacc_shift: 0.015, delay_years: 1.0, target_adj_pb: 0.95 }
+      severe: { rnav_discount: 0.55, wacc_shift: 0.025, delay_years: 2.0, target_adj_pb: 0.75 }
+
+  BCM:
+    archetype: "HEAVY_ASSET"
+    engine: "IP_SOTP_VALUATION"
+    sector_icb: "Industrial Real Estate"
+    forensic_adjustments: { deduct_nci_from_equity: true, exclude_unearned_revenue_from_debt: true, bonus_welfare_fund_haircut: 0.065, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 0.95, pre_tax_cost_of_debt: 0.072, target_debt_to_capital: 0.35, effective_tax_rate: 0.180 }
+    sotp_components:
+      industrial_parks:
+        - { id: "BCM-IP-01", name: "KCN Bàu Bàng Mở Rộng & Cây Trường (Bình Dương)", remaining_leasable_ha: 680.0, avg_lease_price_usd_sqm: 135.0, ebitda_margin: 0.58, absorption_years: 6 }
+        - { id: "BCM-IP-02", name: "Thành phố Mới Bình Dương (Đất thương phẩm đô thị)", remaining_leasable_ha: 210.0, avg_lease_price_usd_sqm: 260.0, ebitda_margin: 0.52, absorption_years: 7 }
+      utilities_and_bot:
+        - { id: "BCM-JV-01", name: "Liên doanh VSIP (Sở hữu 49%) & BW Industrial", valuation_method: "DCF_FCFF", normalized_annual_fcff_bn_vnd: 1650.0, terminal_growth_g: 0.028 }
+    scenarios:
+      base:   { usd_vnd_rate: 25400, lease_price_growth: 0.045, wacc_shift: 0.000, sotp_discount: 0.15 }
+      bull:   { usd_vnd_rate: 25600, lease_price_growth: 0.065, wacc_shift: -0.008, sotp_discount: 0.05 }
+      bear:   { usd_vnd_rate: 25100, lease_price_growth: 0.020, wacc_shift: 0.015, sotp_discount: 0.28 }
+      severe: { usd_vnd_rate: 24800, lease_price_growth: 0.025, sotp_discount: 0.40 }
+    risk_thresholds: { max_sloan_ratio: 0.120, min_z_double_prime: 1.85 }
+

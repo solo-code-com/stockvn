@@ -68,10 +68,16 @@
 
 ## Observability
 
+> Every artifact in this section is written by `.kilo/hooks/*`, which run only under
+> the Kilo engine, and Kilo no longer runs in this project. `.kilo/state/` is gitignored
+> and ships empty, so an unticked box here is expected rather than a failure. If the
+> hook layer is ever run again, judge freshness from each file's own contents rather
+> than its mtime.
+
 - [ ] Session start/end hooks capture duration, tool calls, token estimates
-- [ ] Token usage logged per tool call (.kilo/state/token-log.jsonl)
-- [ ] Session logs persisted (.kilo/state/sessions/)
-- [ ] Governance events captured (.kilo/logs/governance-events.jsonl)
+- [ ] Token usage logged per tool call (.kilo/state/token-log.jsonl) - only when the Kilo hook layer runs
+- [ ] Session logs persisted (.kilo/state/sessions/) - only when the Kilo hook layer runs
+- [ ] Governance events captured (.kilo/logs/governance-events.jsonl) - written by .kilo/hooks/pre-tool-use/governance-capture.js only when a Kilo hook records an event; its presence is not evidence that Kilo ran
 - [ ] Cost estimates visible in session summary
 
 ## When this harness component should be removed

@@ -1,0 +1,105 @@
+{
+  "ticker": "SHB",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "BANK",
+  "method": "BANK_RI_JUSTIFIED_PB",
+  "version": "2.2.0",
+  "equity_total": 52000000000000.0,
+  "nci": 120000000000.0,
+  "equity_parent": 51880000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 9100000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 8781500000000.0,
+    "eps_ttm_core": 2397.74,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 0.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": [
+      "[NGÂN HÀNG: ĐẶC THÙ CHI PHÍ LÃI LÀ CHI PHÍ VỐN HOẠT ĐỘNG CHÍNH]"
+    ]
+  },
+  "eps_core": 2397.74,
+  "eps_basis": "core_ttm",
+  "ke": 0.1195,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta ngân hàng và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.1195,
+    "g": 0.028,
+    "wacc": 0.1195
+  },
+  "fv": {
+    "bear": 11700,
+    "base": 20100,
+    "bull": 27300,
+    "severe": 6800
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình Residual Income & Justified P/B ngân hàng.",
+  "fv_used_for_signal": "base",
+  "z_score": null,
+  "z_model": "N/A",
+  "z_components": {
+    "x1": 0.0,
+    "x2": 0.0,
+    "x3": 0.0,
+    "x4": 0.0
+  },
+  "bank_metrics": {
+    "camel_score": 53.9,
+    "car_ratio": 0.118,
+    "npl_ratio": 0.0265,
+    "llr_coverage": 0.72,
+    "casa_ratio": 0.132
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tỷ suất ROE bền vững",
+      "base": 0.155,
+      "kich_ban": 0.12
+    },
+    {
+      "bien": "Chi phí tín dụng (Credit Cost bps)",
+      "base": 135,
+      "kich_ban": 190
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "ROE suy thoái sâu",
+      "base": 0.155,
+      "kich_ban": 0.09
+    },
+    {
+      "bien": "Chi phí tín dụng căng thẳng",
+      "base": 135,
+      "kich_ban": 250
+    }
+  ],
+  "invalidation_threshold": 6800,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/SHB_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "nci": "[PDF:downloads_ssc/SHB_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "equity_parent": "[PDF:downloads_ssc/SHB_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "eps_core": "[PDF:downloads_ssc/SHB_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.7]",
+    "z_score": "[PDF:downloads_ssc/SHB_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

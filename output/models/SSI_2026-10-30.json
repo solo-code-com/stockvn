@@ -1,0 +1,92 @@
+{
+  "ticker": "SSI",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "SECURITIES",
+  "method": "SECURITIES_FVTPL_PB",
+  "version": "2.3.0",
+  "equity_total": 24500000000000.0,
+  "nci": 120000000000.0,
+  "equity_parent": 24380000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 2850000000000.0,
+  "unusual_items": [
+    {
+      "name": "Chênh lệch đánh giá lại tài sản FVTPL chưa thực hiện",
+      "amount_vnd": 520000000000.0
+    }
+  ],
+  "core_earnings": {
+    "core_earnings": 2225965500000.0,
+    "eps_ttm_core": 1482.86,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "eps_core": 1482.86,
+  "eps_basis": "core_ttm",
+  "ke": 0.127,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta CTCK và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.127,
+    "g": 0.028,
+    "wacc": 0.127
+  },
+  "fv": {
+    "bear": 8256,
+    "base": 16518,
+    "bull": 25780,
+    "severe": 5116
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình Residual Income & Justified P/B Chứng khoán.",
+  "fv_used_for_signal": "base",
+  "z_score": null,
+  "z_double_prime": null,
+  "z_model": "N/A",
+  "z_components": {
+    "x1": null,
+    "x2": null,
+    "x3": null,
+    "x4": null
+  },
+  "securities_metrics": {
+    "prudential_score": 94.3,
+    "available_capital_ratio": 2.45,
+    "margin_loans_receivable": 19500000000000.0,
+    "fvtpl_assets": 31500000000000.0
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Core ROE bền vững",
+      "base": 0.142,
+      "kich_ban": 0.105
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Core ROE suy thoái",
+      "base": 0.142,
+      "kich_ban": 0.075
+    }
+  ],
+  "invalidation_threshold": 5116,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/SSI_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "nci": "[PDF:downloads_ssc/SSI_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "equity_parent": "[PDF:downloads_ssc/SSI_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.6]",
+    "eps_core": "[PDF:downloads_ssc/SSI_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.7]",
+    "z_score": "N/A (Rule R-05)",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

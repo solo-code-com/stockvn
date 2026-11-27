@@ -23,7 +23,7 @@ This project is powered by **Solo-Code Harness** — an AI agent discipline laye
 ## Self-Verification Handshake
 
 When asked "Is Solo-Code Harness active?" or "What rules apply here?", answer:
-`Solo-Code Harness active: behavior rules, anti-hallucination rules, security rules, prose quality rules, 53 skills, 15 agents. Use /verify to validate.`
+`Solo-Code Harness active: behavior rules, anti-hallucination rules, security rules, prose quality rules, 54 skills, 16 agents. Use /verify to validate.`
 
 ## Escape Hatch (Meta-Principle)
 
@@ -80,7 +80,8 @@ Before using ANY library you're not 100% certain about:
 5. **ALWAYS read a file before editing it.**
 6. **Use exact string replacement** over full-file rewrites.
 7. **Preserve existing patterns.** Match code style, naming, and structure.
-8. **Never leave broken code.** Verify syntax after any edit.
+8. **Simplicity first.** Write the least code needed: no single-use abstraction, no unrequested configurability.
+9. **Never leave broken code.** Verify syntax after any edit.
 
 ### AI Discipline (Anti-Hallucination)
 
@@ -127,8 +128,8 @@ A-6. **Loop detection.** If the same tool is called 3+ times consecutively with 
 
 ### Complex Tasks
 
-17. **Socratic Gate:** For complex requests, ask at least 2 clarifying questions before coding.
-18. **Plan before implement:** Present plan → Get approval → Execute.
+17. **Socratic Gate:** For complex requests, state 2-3 candidate approaches with their trade-offs and effort. Ask which one to take. Resolving ambiguity beats counting questions.
+18. **Plan before implement:** Write numbered steps in goal-driven form (`1. [Action] → verify: [check]`) ending with `Done when: <observable success criteria>`. Present plan → Get approval → Execute.
 19. **Synthesize, don't delegate blindly:** When using sub-agents, read findings and write specific implementation instructions.
 
 ---
@@ -166,6 +167,20 @@ Persistent memory at `.gemini/antigravity/knowledge/`. The AI reads Knowledge It
 
 - `knowledge/metadata.json` — Index of all knowledge items
 - `knowledge/artifacts/` — Memory files (project-conventions, anti-hallucination, prose-quality, security-patterns, project-architecture)
+
+---
+
+## Antigravity as Orchestrator (Delegating to OpenCode & Codex)
+
+When acting as the orchestrator, Antigravity plans, decomposes tasks, and delegates execution units to headless workers:
+
+- **OpenCode CLI / DeepSeek V4.1 Flash** (Primary Narrow Executor):
+  - Free tier: `python3 tools/opencode_delegate.py "<task brief>" --model opencode/deepseek-v4.1-flash-free`
+  - Command Code API: `python3 tools/opencode_delegate.py "<task brief>" --model commandcode/deepseek/deepseek-v4.1-flash-fast`
+  - Direct API / one-shot: `python3 tools/model_api.py "<task brief>" --model commandcode/deepseek/deepseek-v4.1-flash`
+- **Codex CLI** (Independent Verification & Logic Review):
+  - `python3 tools/the Codex delegate (removed 2026-11-23) "<task brief>" --model gpt-6.2-sol --effort medium`
+- **Verification Rule**: Never trust a worker's self-assessment. Inspect `git diff`, re-run checks, and run quality gates (`garden.py`, `check_stdlib_only.py`, `security_scan.py`).
 
 ---
 

@@ -27,6 +27,7 @@ skills:
   - documentation-and-adrs
   - domain-modeling
   - doubt-driven-development
+  - dynamic-workflow-orchestration
   - file-editor-pro
   - frontend-ui-engineering
   - gemini-delegation
@@ -79,6 +80,7 @@ agents:
   - typescript-reviewer
   - web-performance-auditor
   - jev
+  - data
 tags:
   - agent-harness
   - ai-coding
@@ -92,4 +94,3 @@ tags:
   - cursor
   - github-copilot
   - gemini
-  - freemodel

@@ -1,0 +1,127 @@
+schema_version: "2.3.0"
+as_of_date: "2026-10-30"
+
+macro_defaults:
+  risk_free_rate_rf: 0.028
+  equity_risk_premium_erp: 0.075
+  standard_corporate_tax: 0.200
+  g_cap_limit: 0.028
+  statutory_max_margin_to_equity: 2.00     # Trần dư nợ Margin tối đa 200% VCSH theo quy định UBCKNN
+  statutory_min_available_capital: 1.80    # Ngưỡng an toàn tỷ lệ Vốn khả dụng 180% (Thông tư 91/2020/TT-BTC)
+
+tickers:
+  # ------------------------------------------------------------------
+  # 1. SSI - Chứng khoán SSI (Quy mô vốn lớn, Tự doanh trái phiếu/CD & Margin)
+  # ------------------------------------------------------------------
+  SSI:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "SECURITIES_FVTPL_PB"
+    sector_icb: "Securities & Brokerage"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_unrealized_fvtpl_gains: true
+      illiquid_fvtpl_bond_haircut: 0.050     # Chiết khấu 5% danh mục trái phiếu/tài sản FVTPL chưa niêm yết
+      bonus_welfare_fund_haircut: 0.035
+      esop_annual_dilution_rate: 0.010
+    prudential_thresholds:
+      min_available_capital_ratio: 2.20
+      max_margin_to_equity_ratio: 1.85
+      max_fvtpl_to_equity_ratio: 2.20
+    valuation_inputs:
+      beta: 1.32
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      ri_weight: 0.50
+      justified_pb_weight: 0.50
+      scenarios:
+        base:   { sustainable_core_roe: 0.142, ke_shift: 0.000, pb_cycle_multiplier: 1.00 }
+        bull:   { sustainable_core_roe: 0.175, ke_shift: -0.005, pb_cycle_multiplier: 1.15 }
+        bear:   { sustainable_core_roe: 0.105, ke_shift: 0.015, pb_cycle_multiplier: 0.85 }
+        severe: { sustainable_core_roe: 0.075, ke_shift: 0.025, pb_cycle_multiplier: 0.70 }
+
+  # ------------------------------------------------------------------
+  # 2. VND - Chứng khoán VNDIRECT (Trọng số tự doanh trái phiếu doanh nghiệp cao)
+  # ------------------------------------------------------------------
+  VND:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "SECURITIES_FVTPL_PB"
+    sector_icb: "Securities & Brokerage"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_unrealized_fvtpl_gains: true
+      illiquid_fvtpl_bond_haircut: 0.140     # Thận trọng chiết khấu 14% rủi ro tập trung trái phiếu doanh nghiệp
+      bonus_welfare_fund_haircut: 0.030
+      esop_annual_dilution_rate: 0.012
+    prudential_thresholds:
+      min_available_capital_ratio: 2.00
+      max_margin_to_equity_ratio: 1.80
+      max_fvtpl_to_equity_ratio: 2.00
+    valuation_inputs:
+      beta: 1.45
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      ri_weight: 0.50
+      justified_pb_weight: 0.50
+      scenarios:
+        base:   { sustainable_core_roe: 0.125, ke_shift: 0.000, pb_cycle_multiplier: 0.95 }
+        bull:   { sustainable_core_roe: 0.160, ke_shift: -0.005, pb_cycle_multiplier: 1.10 }
+        bear:   { sustainable_core_roe: 0.085, ke_shift: 0.018, pb_cycle_multiplier: 0.78 }
+        severe: { sustainable_core_roe: 0.055, ke_shift: 0.030, pb_cycle_multiplier: 0.62 }
+
+  # ------------------------------------------------------------------
+  # 3. HCM - Chứng khoán TP.HCM (Thuần môi giới tổ chức & Margin, FVTPL thấp)
+  # ------------------------------------------------------------------
+  HCM:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "SECURITIES_FVTPL_PB"
+    sector_icb: "Securities & Brokerage"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_unrealized_fvtpl_gains: true
+      illiquid_fvtpl_bond_haircut: 0.020     # Danh mục tự doanh nhỏ & thanh khoản cao
+      bonus_welfare_fund_haircut: 0.040
+      esop_annual_dilution_rate: 0.005
+    prudential_thresholds:
+      min_available_capital_ratio: 2.30
+      max_margin_to_equity_ratio: 1.90
+      max_fvtpl_to_equity_ratio: 1.20
+    valuation_inputs:
+      beta: 1.38
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      ri_weight: 0.50
+      justified_pb_weight: 0.50
+      scenarios:
+        base:   { sustainable_core_roe: 0.148, ke_shift: 0.000, pb_cycle_multiplier: 1.05 }
+        bull:   { sustainable_core_roe: 0.185, ke_shift: -0.005, pb_cycle_multiplier: 1.20 }
+        bear:   { sustainable_core_roe: 0.108, ke_shift: 0.015, pb_cycle_multiplier: 0.85 }
+        severe: { sustainable_core_roe: 0.078, ke_shift: 0.025, pb_cycle_multiplier: 0.72 }
+
+  # ------------------------------------------------------------------
+  # 4. VCI - Chứng khoán Vietcap (Thế mạnh IB & Danh mục cổ phiếu AFS chiến lược)
+  # ------------------------------------------------------------------
+  VCI:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "SECURITIES_FVTPL_PB"
+    sector_icb: "Securities & Brokerage"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      strip_unrealized_fvtpl_gains: true
+      illiquid_fvtpl_bond_haircut: 0.045
+      bonus_welfare_fund_haircut: 0.035
+      esop_annual_dilution_rate: 0.015
+    prudential_thresholds:
+      min_available_capital_ratio: 2.10
+      max_margin_to_equity_ratio: 1.85
+      max_fvtpl_to_equity_ratio: 1.60
+    valuation_inputs:
+      beta: 1.42
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      ri_weight: 0.50
+      justified_pb_weight: 0.50
+      scenarios:
+        base:   { sustainable_core_roe: 0.155, ke_shift: 0.000, pb_cycle_multiplier: 1.05 }
+        bull:   { sustainable_core_roe: 0.195, ke_shift: -0.005, pb_cycle_multiplier: 1.22 }
+        bear:   { sustainable_core_roe: 0.110, ke_shift: 0.015, pb_cycle_multiplier: 0.85 }
+        severe: { sustainable_core_roe: 0.080, ke_shift: 0.025, pb_cycle_multiplier: 0.70 }

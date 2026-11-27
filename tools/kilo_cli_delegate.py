@@ -322,11 +322,19 @@ def parse_json_events(output: str) -> dict[str, Any]:
         "error": None,
     }
 
+    invalid_payload = None
     for line in output.strip().split("\n"):
         if not line.strip():
             continue
         try:
             event = json.loads(line)
+            if not isinstance(event, dict):
+                invalid_payload = "expected a JSON object event"
+                continue
+            if "part" in event and not isinstance(event["part"], dict):
+                return _error_result(
+                    "invalid JSON event payload: part must be an object"
+                )
             result["events"].append(event)
 
             # Extract session ID from first event
@@ -352,7 +360,11 @@ def parse_json_events(output: str) -> dict[str, Any]:
         except json.JSONDecodeError:
             # Skip non-JSON lines (banner, warnings)
             continue
+        except (AttributeError, TypeError) as exc:
+            return _error_result(f"invalid JSON event payload: {exc}")
 
+    if invalid_payload and not result["events"]:
+        return _error_result(f"invalid JSON event payload: {invalid_payload}")
     return result
 
 
@@ -442,7 +454,19 @@ def run_kilo_cli(
 
     if timed_out:
         _stderr(f"kilo CLI timed out after {timeout_s}s")
-        return _error_result(f"Timeout after {timeout_s}s")
+        result = _error_result(f"Timeout after {timeout_s}s")
+        if stdout.strip():
+            # The worker was killed, its output was not: a fragment that parses keeps
+            # its events, and one that does not is still kept as raw text.
+            try:
+                parsed: dict[str, Any] | None = parse_json_events(stdout)
+            except (AttributeError, TypeError):
+                parsed = None
+            result = parsed or result
+            result["text"] = result["text"] or stdout
+            result["error"] = f"Timeout after {timeout_s}s"
+        result["timed_out"] = True
+        return result
 
     if exit_code != 0 and not stdout.strip():
         # No JSON output: the CLI failed before it could emit anything.
@@ -452,7 +476,10 @@ def run_kilo_cli(
         return _error_result(f"kilo CLI exit code {exit_code}")
 
     # Parse JSON events from stdout
-    return parse_json_events(stdout)
+    try:
+        return parse_json_events(stdout)
+    except (AttributeError, TypeError) as exc:
+        return _error_result(f"invalid JSON event payload: {exc}")
 
 
 def log_start(model: str, prompt_len: int, run_id: str) -> None:
@@ -541,11 +568,6 @@ def main(argv: list[str] | None = None) -> int:
         help="Skip prepending the strict guardrail preamble",
     )
     parser.add_argument(
-        "--no-json",
-        action="store_true",
-        help="Disable JSON format request (use default text)",
-    )
-    parser.add_argument(
         "--kilo-bin",
         help="Path to kilo binary (auto-detected if not provided)",
     )
@@ -631,6 +653,11 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── Output ──
     if result.get("error"):
+        if result.get("timed_out") and result.get("text"):
+            # stdout is parsed by the caller, so the fragment leaves through stderr;
+            # without it a killed run leaves the operator with nothing to read.
+            _stderr("--- partial output before the timeout (last 2000 chars) ---")
+            _stderr(result["text"][-2000:])
         _stderr(f"Error: {result['error']}")
         return 2
 

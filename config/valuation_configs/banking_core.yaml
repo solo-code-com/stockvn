@@ -94,3 +94,254 @@ banks:
           sustainable_roe: 0.095
           credit_cost_bps: 220
           ke_shift: 0.025
+
+  VCB:
+    symbol: "VCB"
+    company_name: "Ngân hàng TMCP Ngoại thương Việt Nam"
+    icb_sector: "Banks"
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.080
+      include_vamc_bonds_in_npl: false
+      include_group2_loans_weight: 0.30
+    camel_thresholds:
+      min_car: 0.115
+      max_adjusted_npl: 0.015
+      min_llr_coverage: 1.50
+      min_casa: 0.35
+    valuation_inputs:
+      beta: 0.95
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:
+          sustainable_roe: 0.190
+          credit_cost_bps: 45
+          ke_shift: 0.000
+        bull:
+          sustainable_roe: 0.220
+          credit_cost_bps: 30
+          ke_shift: -0.005
+        bear:
+          sustainable_roe: 0.160
+          credit_cost_bps: 70
+          ke_shift: 0.010
+        severe:
+          sustainable_roe: 0.125
+          credit_cost_bps: 110
+          ke_shift: 0.020
+
+  ACB:
+    symbol: "ACB"
+    company_name: "Ngân hàng TMCP Á Châu"
+    icb_sector: "Banks"
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.060
+      include_vamc_bonds_in_npl: false
+      include_group2_loans_weight: 0.30
+    camel_thresholds:
+      min_car: 0.120
+      max_adjusted_npl: 0.018
+      min_llr_coverage: 1.10
+      min_casa: 0.25
+    valuation_inputs:
+      beta: 1.00
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:
+          sustainable_roe: 0.185
+          credit_cost_bps: 55
+          ke_shift: 0.000
+        bull:
+          sustainable_roe: 0.210
+          credit_cost_bps: 40
+          ke_shift: -0.005
+        bear:
+          sustainable_roe: 0.150
+          credit_cost_bps: 85
+          ke_shift: 0.010
+        severe:
+          sustainable_roe: 0.115
+          credit_cost_bps: 130
+          ke_shift: 0.020
+
+  CTG:
+    symbol: "CTG"
+    company_name: "Ngân hàng TMCP Công Thương Việt Nam"
+    icb_sector: "Banks"
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments:
+      deduct_nci_from_equity: true
+      bonus_welfare_fund_haircut: 0.070
+      include_vamc_bonds_in_npl: false
+      include_group2_loans_weight: 0.30
+    camel_thresholds:
+      min_car: 0.100
+      max_adjusted_npl: 0.020
+      min_llr_coverage: 1.20
+      min_casa: 0.25
+    valuation_inputs:
+      beta: 1.10
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:
+          sustainable_roe: 0.165
+          credit_cost_bps: 80
+          ke_shift: 0.000
+        bull:
+          sustainable_roe: 0.190
+          credit_cost_bps: 60
+          ke_shift: -0.005
+        bear:
+          sustainable_roe: 0.135
+          credit_cost_bps: 120
+          ke_shift: 0.010
+        severe:
+          sustainable_roe: 0.100
+          credit_cost_bps: 170
+          ke_shift: 0.020
+
+  # --- 9 Ngân hàng VN30 bổ sung (Tuân thủ Rule R-05: Cấm Altman Z'', dùng CAMEL + 60% RI / 40% Justified P/B) ---
+  BID:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.105 }
+    camel_thresholds: { min_car: 0.090, max_adjusted_npl: 0.022, min_llr_coverage: 1.35, min_casa: 0.20 }
+    valuation_inputs:
+      beta: 1.05
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.175, credit_cost_bps: 105, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.195, credit_cost_bps: 80,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.145, credit_cost_bps: 145, ke_shift: 0.010 }
+        severe: { sustainable_roe: 0.115, credit_cost_bps: 195, ke_shift: 0.020 }
+
+  VPB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.030, consumer_finance_npl_haircut: true }
+    camel_thresholds: { min_car: 0.135, max_adjusted_npl: 0.045, min_llr_coverage: 0.65, min_casa: 0.18 }
+    valuation_inputs:
+      beta: 1.25
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.145, credit_cost_bps: 260, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.175, credit_cost_bps: 200, ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.110, credit_cost_bps: 340, ke_shift: 0.015 }
+        severe: { sustainable_roe: 0.080, credit_cost_bps: 430, ke_shift: 0.025 }
+
+  STB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.040, legacy_vamc_collateral_upside: true }
+    camel_thresholds: { min_car: 0.095, max_adjusted_npl: 0.025, min_llr_coverage: 0.85, min_casa: 0.19 }
+    valuation_inputs:
+      beta: 1.20
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.180, credit_cost_bps: 95,  ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.210, credit_cost_bps: 65,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.140, credit_cost_bps: 150, ke_shift: 0.012 }
+        severe: { sustainable_roe: 0.105, credit_cost_bps: 210, ke_shift: 0.022 }
+
+  HDB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.035 }
+    camel_thresholds: { min_car: 0.120, max_adjusted_npl: 0.024, min_llr_coverage: 0.75, min_casa: 0.14 }
+    valuation_inputs:
+      beta: 1.08
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.210, credit_cost_bps: 130, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.235, credit_cost_bps: 100, ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.170, credit_cost_bps: 185, ke_shift: 0.010 }
+        severe: { sustainable_roe: 0.135, credit_cost_bps: 245, ke_shift: 0.020 }
+
+  VIB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.030 }
+    camel_thresholds: { min_car: 0.115, max_adjusted_npl: 0.032, min_llr_coverage: 0.60, min_casa: 0.16 }
+    valuation_inputs:
+      beta: 1.18
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.185, credit_cost_bps: 145, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.215, credit_cost_bps: 110, ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.145, credit_cost_bps: 205, ke_shift: 0.012 }
+        severe: { sustainable_roe: 0.110, credit_cost_bps: 270, ke_shift: 0.022 }
+
+  TPB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.030 }
+    camel_thresholds: { min_car: 0.120, max_adjusted_npl: 0.026, min_llr_coverage: 0.75, min_casa: 0.22 }
+    valuation_inputs:
+      beta: 1.15
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.165, credit_cost_bps: 125, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.190, credit_cost_bps: 95,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.130, credit_cost_bps: 180, ke_shift: 0.012 }
+        severe: { sustainable_roe: 0.100, credit_cost_bps: 240, ke_shift: 0.022 }
+
+  SHB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.035 }
+    camel_thresholds: { min_car: 0.110, max_adjusted_npl: 0.030, min_llr_coverage: 0.70, min_casa: 0.12 }
+    valuation_inputs:
+      beta: 1.22
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.155, credit_cost_bps: 135, ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.180, credit_cost_bps: 105, ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.120, credit_cost_bps: 190, ke_shift: 0.012 }
+        severe: { sustainable_roe: 0.090, credit_cost_bps: 250, ke_shift: 0.022 }
+
+  SSB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.030 }
+    camel_thresholds: { min_car: 0.115, max_adjusted_npl: 0.022, min_llr_coverage: 0.85, min_casa: 0.15 }
+    valuation_inputs:
+      beta: 0.95
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.150, credit_cost_bps: 95,  ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.175, credit_cost_bps: 70,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.120, credit_cost_bps: 145, ke_shift: 0.010 }
+        severe: { sustainable_roe: 0.095, credit_cost_bps: 195, ke_shift: 0.020 }
+
+  LPB:
+    archetype: "BANK"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.035 }
+    camel_thresholds: { min_car: 0.115, max_adjusted_npl: 0.022, min_llr_coverage: 0.85, min_casa: 0.14 }
+    valuation_inputs:
+      beta: 1.12
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.195, credit_cost_bps: 90,  ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.220, credit_cost_bps: 65,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.155, credit_cost_bps: 140, ke_shift: 0.012 }
+        severe: { sustainable_roe: 0.120, credit_cost_bps: 190, ke_shift: 0.022 }
+

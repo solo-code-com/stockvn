@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stockvn_valuation_engine_blueprint version="2.2" as_of="2026-10-30" generated_at="2026-11-16T22:12:00+07:00" target_milestones="M-01, M-02">
+
+  <!-- ==================================================================== -->
+  <!-- 1. KIẾN TRÚC TỔNG THỂ (ENGINE ARCHITECTURE & DIRECTORY LAYOUT)       -->
+  <!-- ==================================================================== -->
+  <architecture_overview>
+    <design_paradigm>Config-Driven Archetype Engines (Zero Hard-coded Ticker Functions)</design_paradigm>
+    <directory_mapping>
+      <path role="Config Non-Financial">config/valuation_configs/non_financial_core.yaml</path>
+      <path role="Config Banking">config/valuation_configs/banking_core.yaml</path>
+      <path role="Core Base Engine">scripts/engines/base_engine.py</path>
+      <path role="Non-Financial DCF Engine">scripts/engines/dcf_fcff_engine.py</path>
+      <path role="Banking RI &amp; P/B Engine">scripts/engines/bank_ri_pb_engine.py</path>
+      <path role="Pipeline Orchestrator">scripts/build_models.py</path>
+    </directory_mapping>
+    <inviolable_rule_bindings>
+      <binding rule_id="R-01" handler="BaseValuationEngine.validate_data_completeness" />
+      <binding rule_id="R-02" handler="BaseValuationEngine.compute_strict_bvps" />
+      <binding rule_id="R-03" handler="BaseValuationEngine.extract_core_attributable_earnings" />
+      <binding rule_id="R-04" handler="BaseValuationEngine.verify_ke_g_consistency" />
+      <binding rule_id="R-05" handler="ArchetypeRouter (Altman Z''-Score vs CAMEL/CAR)" />
+      <binding rule_id="R-06" handler="BaseValuationEngine.evaluate_signal_gates" />
+      <binding rule_id="R-07" handler="BaseValuationEngine.apply_ma50_timing_filter" />
+    </inviolable_rule_bindings>
+  </architecture_overview>
+
+  <!-- ==================================================================== -->
+  <!-- 2. CẤU HÌNH ĐỊNH LƯỢNG DOANH NGHIỆP PHI TÀI CHÍNH (FPT, MWG, VNM)   -->
+  <!-- ==================================================================== -->
+  <valuation_configurations>
+    <macro_parameters as_of="2026-10-30">
+      <risk_free_rate_rf unit="decimal" description="Lợi suất TPCP Việt Nam 10 năm">0.028</risk_free_rate_rf>
+      <equity_risk_premium_erp unit="decimal" description="Phần bù rủi ro vốn cổ phần VN">0.075</equity_risk_premium_erp>
+      <standard_corporate_tax unit="decimal">0.200</standard_corporate_tax>
+    </macro_parameters>
+
+    <non_financial_configs file="config/valuation_configs/non_financial_core.yaml">
+      
+      <!-- 2.1. FPT: TẬP ĐOÀN FPT -->
+      <ticker symbol="FPT" icb_sector="Technology" archetype="DEFAULT" engine="DCF_FCFF_2STAGE">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02">true</deduct_nci_from_equity>
+          <strip_non_operating_gains rule="R-03">true</strip_non_operating_gains>
+          <bonus_welfare_fund_haircut description="Trích quỹ KTPL thực tế từ LNST">0.085</bonus_welfare_fund_haircut>
+          <esop_annual_dilution_rate description="Pha loãng ESOP định kỳ hàng năm">0.005</esop_annual_dilution_rate>
+        </forensic_adjustments>
+        <cost_of_capital>
+          <beta>0.95</beta>
+          <pre_tax_cost_of_debt>0.055</pre_tax_cost_of_debt>
+          <target_debt_to_capital>0.150</target_debt_to_capital>
+          <effective_tax_rate description="Ưu đãi thuế phần mềm &amp; giáo dục">0.155</effective_tax_rate>
+        </cost_of_capital>
+        <dcf_parameters stage1_years="5" stage2_years="5" terminal_growth_g="0.040" reinvestment_efficiency_sales_to_capital="2.40">
+          <scenarios>
+            <scenario id="base"   rev_cagr_s1="0.185" rev_cagr_s2="0.130" target_ebit_margin="0.195" wacc_shift="0.000" />
+            <scenario id="bull"   rev_cagr_s1="0.220" rev_cagr_s2="0.155" target_ebit_margin="0.210" wacc_shift="-0.005" />
+            <scenario id="bear"   rev_cagr_s1="0.140" rev_cagr_s2="0.100" target_ebit_margin="0.175" wacc_shift="0.010" />
+            <scenario id="severe" rev_cagr_s1="0.100" rev_cagr_s2="0.070" target_ebit_margin="0.155" wacc_shift="0.020" />
+          </scenarios>
+        </dcf_parameters>
+        <risk_thresholds invalidation_ebit_margin="0.150" max_sloan_ratio="0.100" min_z_double_prime="2.60" />
+      </ticker>
+
+      <!-- 2.2. MWG: ĐẦU TƯ THẾ GIỚI DI ĐỘNG -->
+      <ticker symbol="MWG" icb_sector="Retail" archetype="DEFAULT" engine="DCF_FCFF_2STAGE">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02" note="Trừ phần NCI tại Bách Hóa Xanh">true</deduct_nci_from_equity>
+          <strip_non_operating_gains rule="R-03">true</strip_non_operating_gains>
+          <bonus_welfare_fund_haircut>0.030</bonus_welfare_fund_haircut>
+          <esop_annual_dilution_rate description="Rủi ro pha loãng ESOP theo KPI lợi nhuận">0.015</esop_annual_dilution_rate>
+        </forensic_adjustments>
+        <cost_of_capital>
+          <beta>1.15</beta>
+          <pre_tax_cost_of_debt>0.062</pre_tax_cost_of_debt>
+          <target_debt_to_capital>0.250</target_debt_to_capital>
+          <effective_tax_rate>0.200</effective_tax_rate>
+        </cost_of_capital>
+        <dcf_parameters stage1_years="5" stage2_years="5" terminal_growth_g="0.035" reinvestment_efficiency_sales_to_capital="3.20">
+          <scenarios>
+            <scenario id="base"   rev_cagr_s1="0.115" rev_cagr_s2="0.080" target_ebit_margin="0.048" wacc_shift="0.000" />
+            <scenario id="bull"   rev_cagr_s1="0.150" rev_cagr_s2="0.105" target_ebit_margin="0.060" wacc_shift="-0.005" />
+            <scenario id="bear"   rev_cagr_s1="0.075" rev_cagr_s2="0.055" target_ebit_margin="0.035" wacc_shift="0.010" />
+            <scenario id="severe" rev_cagr_s1="0.040" rev_cagr_s2="0.030" target_ebit_margin="0.022" wacc_shift="0.020" />
+          </scenarios>
+        </dcf_parameters>
+        <risk_thresholds invalidation_ebit_margin="0.025" max_sloan_ratio="0.120" min_z_double_prime="2.60" />
+      </ticker>
+
+      <!-- 2.3. VNM: SỮA VIỆT NAM (VINAMILK) -->
+      <ticker symbol="VNM" icb_sector="Food &amp; Beverage" archetype="DEFAULT" engine="DCF_FCFF_2STAGE">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02" note="Trừ NCI tại GTNFoods / Mộc Châu Milk">true</deduct_nci_from_equity>
+          <strip_non_operating_gains rule="R-03">true</strip_non_operating_gains>
+          <bonus_welfare_fund_haircut description="Trích quỹ KTPL ~9-10% LNST">0.095</bonus_welfare_fund_haircut>
+          <esop_annual_dilution_rate>0.000</esop_annual_dilution_rate>
+        </forensic_adjustments>
+        <cost_of_capital>
+          <beta>0.72</beta>
+          <pre_tax_cost_of_debt>0.050</pre_tax_cost_of_debt>
+          <target_debt_to_capital>0.080</target_debt_to_capital>
+          <effective_tax_rate>0.185</effective_tax_rate>
+        </cost_of_capital>
+        <dcf_parameters stage1_years="5" stage2_years="5" terminal_growth_g="0.030" reinvestment_efficiency_sales_to_capital="2.10">
+          <scenarios>
+            <scenario id="base"   rev_cagr_s1="0.055" rev_cagr_s2="0.040" target_ebit_margin="0.190" wacc_shift="0.000" />
+            <scenario id="bull"   rev_cagr_s1="0.080" rev_cagr_s2="0.055" target_ebit_margin="0.210" wacc_shift="-0.005" />
+            <scenario id="bear"   rev_cagr_s1="0.030" rev_cagr_s2="0.025" target_ebit_margin="0.170" wacc_shift="0.010" />
+            <scenario id="severe" rev_cagr_s1="0.010" rev_cagr_s2="0.015" target_ebit_margin="0.150" wacc_shift="0.020" />
+          </scenarios>
+        </dcf_parameters>
+        <risk_thresholds invalidation_ebit_margin="0.155" max_sloan_ratio="0.080" min_z_double_prime="2.90" />
+      </ticker>
+
+    </non_financial_configs>
+
+    <!-- ================================================================== -->
+    <!-- 3. CẤU HÌNH ĐỊNH LƯỢNG NHÓM NGÂN HÀNG (VCB, TCB, ACB, CTG)         -->
+    <!-- ================================================================== -->
+    <banking_configs file="config/valuation_configs/banking_core.yaml">
+      <archetype_rules rule="R-05">
+        <forbid_altman_z_score>true</forbid_altman_z_score>
+        <primary_health_framework>CAMEL_AND_BASEL_II_CAR</primary_health_framework>
+        <valuation_blend residual_income_weight="0.60" justified_pb_weight="0.40" />
+      </archetype_rules>
+
+      <!-- 3.1. VCB: VIETCOMBANK -->
+      <bank symbol="VCB" icb_sector="Banks" archetype="BANK" engine="BANK_RI_JUSTIFIED_PB">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02">true</deduct_nci_from_equity>
+          <bonus_welfare_fund_haircut description="Trích quỹ khen thưởng phúc lợi ngân hàng quốc doanh">0.110</bonus_welfare_fund_haircut>
+          <include_vamc_bonds_in_npl>true</include_vamc_bonds_in_npl>
+          <include_group2_loans_weight>0.30</include_group2_loans_weight>
+        </forensic_adjustments>
+        <camel_thresholds min_car="0.090" max_adjusted_npl="0.020" min_llr_coverage="1.50" min_casa="0.32" />
+        <valuation_inputs beta="0.85" terminal_growth_g="0.045" explicit_forecast_years="5">
+          <scenarios>
+            <scenario id="base"   sustainable_roe="0.185" credit_cost_bps="65"  ke_shift="0.000" />
+            <scenario id="bull"   sustainable_roe="0.205" credit_cost_bps="45"  ke_shift="-0.005" />
+            <scenario id="bear"   sustainable_roe="0.155" credit_cost_bps="110" ke_shift="0.010" />
+            <scenario id="severe" sustainable_roe="0.125" credit_cost_bps="160" ke_shift="0.020" />
+          </scenarios>
+        </valuation_inputs>
+      </bank>
+
+      <!-- 3.2. TCB: TECHCOMBANK -->
+      <bank symbol="TCB" icb_sector="Banks" archetype="BANK" engine="BANK_RI_JUSTIFIED_PB">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02" note="Trừ phần NCI tại TCBS">true</deduct_nci_from_equity>
+          <bonus_welfare_fund_haircut>0.025</bonus_welfare_fund_haircut>
+          <esop_annual_dilution_rate>0.005</esop_annual_dilution_rate>
+          <real_estate_developer_exposure_haircut description="Kiểm tra tập trung tín dụng BĐS &amp; trái phiếu DN">true</real_estate_developer_exposure_haircut>
+        </forensic_adjustments>
+        <camel_thresholds min_car="0.140" max_adjusted_npl="0.025" min_llr_coverage="1.00" min_casa="0.35" />
+        <valuation_inputs beta="1.20" terminal_growth_g="0.045" explicit_forecast_years="5">
+          <scenarios>
+            <scenario id="base"   sustainable_roe="0.155" credit_cost_bps="90"  ke_shift="0.000" />
+            <scenario id="bull"   sustainable_roe="0.180" credit_cost_bps="65"  ke_shift="-0.005" />
+            <scenario id="bear"   sustainable_roe="0.125" credit_cost_bps="145" ke_shift="0.012" />
+            <scenario id="severe" sustainable_roe="0.095" credit_cost_bps="220" ke_shift="0.025" />
+          </scenarios>
+        </valuation_inputs>
+      </bank>
+
+      <!-- 3.3. ACB: NGÂN HÀNG Á CHÂU -->
+      <bank symbol="ACB" icb_sector="Banks" archetype="BANK" engine="BANK_RI_JUSTIFIED_PB">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02">true</deduct_nci_from_equity>
+          <bonus_welfare_fund_haircut>0.040</bonus_welfare_fund_haircut>
+          <corporate_bond_exposure_check>Zero Non-Bank Corporate Bond Policy</corporate_bond_exposure_check>
+        </forensic_adjustments>
+        <camel_thresholds min_car="0.115" max_adjusted_npl="0.020" min_llr_coverage="0.90" min_casa="0.22" />
+        <valuation_inputs beta="0.98" terminal_growth_g="0.045" explicit_forecast_years="5">
+          <scenarios>
+            <scenario id="base"   sustainable_roe="0.200" credit_cost_bps="55"  ke_shift="0.000" />
+            <scenario id="bull"   sustainable_roe="0.225" credit_cost_bps="40"  ke_shift="-0.005" />
+            <scenario id="bear"   sustainable_roe="0.165" credit_cost_bps="100" ke_shift="0.010" />
+            <scenario id="severe" sustainable_roe="0.135" credit_cost_bps="150" ke_shift="0.020" />
+          </scenarios>
+        </valuation_inputs>
+      </bank>
+
+      <!-- 3.4. CTG: VIETINBANK -->
+      <bank symbol="CTG" icb_sector="Banks" archetype="BANK" engine="BANK_RI_JUSTIFIED_PB">
+        <forensic_adjustments>
+          <deduct_nci_from_equity rule="R-02">true</deduct_nci_from_equity>
+          <bonus_welfare_fund_haircut>0.100</bonus_welfare_fund_haircut>
+        </forensic_adjustments>
+        <camel_thresholds min_car="0.090" max_adjusted_npl="0.022" min_llr_coverage="1.30" min_casa="0.22" />
+        <valuation_inputs beta="1.10" terminal_growth_g="0.045" explicit_forecast_years="5">
+          <scenarios>
+            <scenario id="base"   sustainable_roe="0.165" credit_cost_bps="110" ke_shift="0.000" />
+            <scenario id="bull"   sustainable_roe="0.185" credit_cost_bps="80"  ke_shift="-0.005" />
+            <scenario id="bear"   sustainable_roe="0.135" credit_cost_bps="155" ke_shift="0.010" />
+            <scenario id="severe" sustainable_roe="0.105" credit_cost_bps="210" ke_shift="0.020" />
+          </scenarios>
+        </valuation_inputs>
+      </bank>
+    </banking_configs>
+  </valuation_configurations>
+
+  <!-- ==================================================================== -->
+  <!-- 4. MÃ NGUỒN PYTHON ENGINE CORE (PYTHON IMPLEMENTATION)               -->
+  <!-- ==================================================================== -->
+  <python_engine_implementation>
+
+    <!-- 4.1. BASE VALUATION ENGINE (THỰC THI QUY TẮC R-01 -> R-07) -->
+    <module path="scripts/engines/base_engine.py"><![CDATA[
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional, Any
+
+@dataclass
+class ValuationOutput:
+    ticker: str
+    as_of: str
+    archetype: str
+    market_price: float
+    ma50_price: float
+    bvps_strict: float
+    eps_core: float
+    pe_core: Optional[float]
+    pb_strict: Optional[float]
+    fair_value_base: Optional[float]
+    fair_value_bull: Optional[float]
+    fair_value_bear: Optional[float]
+    fair_value_severe: Optional[float]
+    mos_base_pct: Optional[float]
+    invalidation_price: Optional[float]
+    sloan_ratio: Optional[float]
+    z_double_prime: Optional[float]
+    camel_score: Optional[float]
+    signal_stance: str = "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+    gate_reasons: List[str] = field(default_factory=list)
+    flags: List[str] = field(default_factory=list)
+    data_gaps: List[str] = field(default_factory=list)
+
+
+class BaseValuationEngine(ABC):
+    """
+    Lớp cơ sở thực thi 7 Quy tắc Nghiệp vụ Bất biến (R-01 đến R-07) của StockVN v2.2.
+    Mọi Engine chuyên biệt (DCF, Banking, Pharma) bắt buộc kế thừa từ lớp này.
+    """
+    LOCKED_STANCE = "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+
+    def __init__(self, ticker: str, macro_cfg: Dict[str, Any], ticker_cfg: Dict[str, Any],
+                 filing_data: Dict[str, Any], market_data: Dict[str, Any]):
+        self.ticker = ticker
+        self.macro = macro_cfg
+        self.cfg = ticker_cfg
+        self.filing = filing_data
+        self.market = market_data
+        self.flags: List[str] = []
+        self.gate_reasons: List[str] = []
+        self.data_gaps: List[str] = []
+
+    def validate_data_completeness(self, required_fields: List[str]) -> bool:
+        """Rule R-01: Không bịa số. Thiếu dữ liệu gắn [CHƯA XÁC MINH] và khóa tín hiệu."""
+        for f in required_fields:
+            if self.filing.get(f) is None:
+                self.data_gaps.append(f)
+        if self.data_gaps:
+            self.flags.append("[CHƯA XÁC MINH]")
+            self.gate_reasons.append("UNVERIFIED_FILING_DATA")
+            return False
+        # Kiểm toán chéo cân đối kế toán: Tổng Tài sản == Tổng Nguồn vốn
+        total_assets = self.filing.get("total_assets", 0.0)
+        total_liab_eq = self.filing.get("total_liabilities_and_equity", 0.0)
+        if abs(total_assets - total_liab_eq) > 1e-2:
+            self.flags.append("[LỖI CÂN ĐỐI KẾ TOÁN CROSS-FOOTING]")
+            self.gate_reasons.append("BALANCE_SHEET_MISMATCH")
+            return False
+        return True
+
+    def compute_strict_bvps(self) -> float:
+        """Rule R-02: BVPS = (Tổng VCSH hợp nhất - Lợi ích CĐ không kiểm soát NCI) / CP lưu hành."""
+        total_equity = float(self.filing["total_equity"])
+        nci = float(self.filing.get("non_controlling_interest", 0.0))
+        shares = float(self.market["shares_outstanding"])
+        if shares <= 0:
+            raise ValueError(f"[{self.ticker}] Số lượng cổ phiếu lưu hành không hợp lệ.")
+        parent_equity = total_equity - nci
+        return round(parent_equity / shares, 2)
+
+    def extract_core_attributable_earnings(self) -> float:
+        """
+        Rule R-03 + VN Adjustment:
+        Lợi nhuận cốt lõi = LNST thuộc CĐ công ty mẹ - Lãi bất thường (M&A, đánh giá lại TS, hoàn nhập đột biến)
+        Sau đó trừ tiếp tỷ lệ trích Quỹ khen thưởng phúc lợi (KTPL) và pha loãng ESOP.
+        """
+        net_income_parent = float(self.filing["net_income_attributable_to_parent"])
+        one_off_gains = float(self.filing.get("non_operating_one_off_gains_after_tax", 0.0))
+        core_ni = net_income_parent - one_off_gains
+
+        adj_cfg = self.cfg.get("forensic_adjustments", {})
+        bw_haircut = float(adj_cfg.get("bonus_welfare_fund_haircut", 0.0))
+        esop_dilution = float(adj_cfg.get("esop_annual_dilution_rate", 0.0))
+
+        economic_core_ni = core_ni * (1.0 - bw_haircut) * (1.0 - esop_dilution)
+        return economic_core_ni
+
+    def compute_capm_ke(self, beta: float, ke_shift: float = 0.0) -> float:
+        """Rule R-04: Tính Ke nhất quán theo CAPM = Rf + Beta * ERP + kịch bản dịch chuyển."""
+        rf = float(self.macro["risk_free_rate_rf"])
+        erp = float(self.macro["equity_risk_premium_erp"])
+        return rf + (beta * erp) + ke_shift
+
+    def finalize_gates_and_stance(self, output: ValuationOutput) -> ValuationOutput:
+        """Thực thi Rule R-06 (Signal Gate) và Rule R-07 (MA50 Timing Gate)."""
+        # Rule R-07: Kiểm tra đường trung bình MA50
+        if output.market_price < output.ma50_price:
+            output.gate_reasons.append("PRICE_BELOW_MA50")
+
+        # Rule R-06: Bất kỳ lỗi dữ liệu, chưa tính lại FV, hoặc cờ rủi ro đòn bẩy -> Khóa cứng tín hiệu
+        blocking_conditions = (
+            output.fair_value_base is None
+            or len(output.data_gaps) > 0
+            or "HIGH_LEVERAGE_RISK" in output.gate_reasons
+            or "ACCOUNTING_ACCRUAL_WARNING" in output.gate_reasons
+            or "[FV CARRY-FORWARD]" in output.flags
+        )
+
+        if blocking_conditions:
+            output.signal_stance = self.LOCKED_STANCE
+            return output
+
+        # Nếu vượt qua cổng an toàn dữ liệu & kế toán, xét trạng thái xu hướng và biên an toàn MOS
+        if "PRICE_BELOW_MA50" in output.gate_reasons:
+            output.signal_stance = "CHƯA CÓ TÍN HIỆU: THỊ GIÁ DƯỚI MA50"
+        elif output.mos_base_pct is not None and output.mos_base_pct >= 15.0:
+            output.signal_stance = "THEO DÕI BIÊN AN TOÀN CAO"
+        elif output.mos_base_pct is not None and output.mos_base_pct >= 0.0:
+            output.signal_stance = "TRONG VÙNG GIÁ TRỊ HỢP LÝ"
+        else:
+            output.signal_stance = "THỊ GIÁ VƯỢT KỊCH BẢN CƠ SỞ"
+
+        return output
+
+    @abstractmethod
+    def run_valuation(self) -> ValuationOutput:
+        pass
+]]></module>
+
+    <!-- 4.2. ENGINE ĐỊNH GIÁ DCF 2 GIAI ĐOẠN CHO DOANH NGHIỆP PHI TÀI CHÍNH (FPT, MWG, VNM) -->
+    <module path="scripts/engines/dcf_fcff_engine.py"><![CDATA[
+from typing import Dict, Any
+from .base_engine import BaseValuationEngine, ValuationOutput
+
+class NonFinancialDCFEngine(BaseValuationEngine):
+    """
+    Engine định giá FCFF 2 giai đoạn (10 năm) + Altman Z''-Score + Sloan Accrual Ratio
+    Dành cho doanh nghiệp Sản xuất, Bán lẻ, Công nghệ (FPT, MWG, VNM).
+    """
+    REQUIRED_FIELDS = [
+        "total_assets", "total_liabilities_and_equity", "total_equity",
+        "current_assets", "current_liabilities", "retained_earnings",
+        "revenue_ttm", "ebit_ttm", "net_income_attributable_to_parent",
+        "operating_cash_flow_ttm", "cash_and_equivalents", "total_debt"
+    ]
+
+    def compute_sloan_ratio(self) -> float:
+        """Hệ số dồn tích Sloan = (Core Net Income - OCF) / Tổng Tài sản."""
+        ni = float(self.filing["net_income_attributable_to_parent"])
+        ocf = float(self.filing["operating_cash_flow_ttm"])
+        assets = float(self.filing["total_assets"])
+        sloan = (ni - ocf) / assets
+        max_sloan = float(self.cfg["risk_thresholds"]["max_sloan_ratio"])
+        if abs(sloan) > max_sloan:
+            self.flags.append("[CẢNH BÁO DỒN TÍCH SLOAN CAO]")
+            self.gate_reasons.append("ACCOUNTING_ACCRUAL_WARNING")
+        return round(sloan, 4)
+
+    def compute_altman_z_double_prime(self) -> float:
+        """
+        Rule R-05: Altman Z''-Score 4 biến cho doanh nghiệp phi tài chính:
+        Z'' = 6.56*X1 + 3.26*X2 + 6.72*X3 + 1.05*X4
+        """
+        ta = float(self.filing["total_assets"])
+        wc = float(self.filing["current_assets"]) - float(self.filing["current_liabilities"])
+        re = float(self.filing["retained_earnings"])
+        ebit = float(self.filing["ebit_ttm"])
+        bv_equity = float(self.filing["total_equity"]) - float(self.filing.get("non_controlling_interest", 0.0))
+        total_liab = ta - float(self.filing["total_equity"])
+
+        x1 = wc / ta
+        x2 = re / ta
+        x3 = ebit / ta
+        x4 = bv_equity / max(total_liab, 1.0)
+
+        z_score = 6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4
+        if z_score < 1.10:
+            self.flags.append("[RỦI RO ĐÒN BẨY / KIỆT QUỆ TÀI CHÍNH Z'' < 1.1]")
+            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
+        return round(z_score, 2)
+
+    def _project_fcff_scenario(self, sc_cfg: Dict[str, Any]) -> float:
+        wacc_cfg = self.cfg["cost_of_capital"]
+        dcf_cfg = self.cfg["dcf_parameters"]
+        adj_cfg = self.cfg.get("forensic_adjustments", {})
+
+        ke = self.compute_capm_ke(float(wacc_cfg["beta"]), float(sc_cfg["wacc_shift"]))
+        kd_after_tax = float(wacc_cfg["pre_tax_cost_of_debt"]) * (1.0 - float(wacc_cfg["effective_tax_rate"]))
+        d_weight = float(wacc_cfg["target_debt_to_capital"])
+        wacc = ke * (1.0 - d_weight) + kd_after_tax * d_weight
+
+        rev = float(self.filing["revenue_ttm"])
+        tax_rate = float(wacc_cfg["effective_tax_rate"])
+        sales_to_cap = float(dcf_cfg["reinvestment_efficiency_sales_to_capital"])
+        target_margin = float(sc_cfg["target_ebit_margin"])
+        g_terminal = float(dcf_cfg["terminal_growth_g"])
+
+        pv_fcff = 0.0
+        total_years = int(dcf_cfg["stage1_years"]) + int(dcf_cfg["stage2_years"])
+
+        for yr in range(1, total_years + 1):
+            g_rate = float(sc_cfg["rev_cagr_s1"]) if yr <= int(dcf_cfg["stage1_years"]) else float(sc_cfg["rev_cagr_s2"])
+            new_rev = rev * (1.0 + g_rate)
+            delta_rev = new_rev - rev
+            nopat = new_rev * target_margin * (1.0 - tax_rate)
+            reinvestment = delta_rev / sales_to_cap
+            fcff = nopat - reinvestment
+            pv_fcff += fcff / ((1.0 + wacc) ** yr)
+            rev = new_rev
+
+        # Terminal Value (Gordon Growth)
+        terminal_nopat = rev * (1.0 + g_terminal) * target_margin * (1.0 - tax_rate)
+        terminal_reinvestment = (rev * g_terminal) / sales_to_cap
+        terminal_fcff = terminal_nopat - terminal_reinvestment
+        terminal_value = terminal_fcff / (wacc - g_terminal)
+        pv_tv = terminal_value / ((1.0 + wacc) ** total_years)
+
+        enterprise_value = pv_fcff + pv_tv
+        cash = float(self.filing["cash_and_equivalents"])
+        debt = float(self.filing["total_debt"])
+        nci = float(self.filing.get("non_controlling_interest", 0.0))
+
+        equity_value = enterprise_value + cash - debt - nci
+        # Khấu trừ tác động Quỹ khen thưởng phúc lợi & pha loãng ESOP
+        bw_haircut = float(adj_cfg.get("bonus_welfare_fund_haircut", 0.0))
+        esop_dilution = float(adj_cfg.get("esop_annual_dilution_rate", 0.0))
+        adjusted_equity_value = equity_value * (1.0 - bw_haircut) / ((1.0 + esop_dilution) ** 5)
+
+        shares = float(self.market["shares_outstanding"])
+        return round(max(adjusted_equity_value / shares, 0.0), 0)
+
+    def run_valuation(self) -> ValuationOutput:
+        is_valid = self.validate_data_completeness(self.REQUIRED_FIELDS)
+        price = float(self.market["close_price"])
+        ma50 = float(self.market["ma50_price"])
+        shares = float(self.market["shares_outstanding"])
+
+        if not is_valid:
+            return ValuationOutput(
+                ticker=self.ticker, as_of=self.macro["as_of_date"], archetype="DEFAULT",
+                market_price=price, ma50_price=ma50, bvps_strict=0.0, eps_core=0.0,
+                pe_core=None, pb_strict=None, fair_value_base=None, fair_value_bull=None,
+                fair_value_bear=None, fair_value_severe=None, mos_base_pct=None,
+                invalidation_price=None, sloan_ratio=None, z_double_prime=None, camel_score=None,
+                flags=self.flags, gate_reasons=self.gate_reasons, data_gaps=self.data_gaps
+            )
+
+        bvps = self.compute_strict_bvps()
+        core_ni = self.extract_core_attributable_earnings()
+        eps_core = round(core_ni / shares, 2)
+        sloan = self.compute_sloan_ratio()
+        z_score = self.compute_altman_z_double_prime()
+
+        scenarios = self.cfg["dcf_parameters"]["scenarios"]
+        fv_base = self._project_fcff_scenario(scenarios["base"])
+        fv_bull = self._project_fcff_scenario(scenarios["bull"])
+        fv_bear = self._project_fcff_scenario(scenarios["bear"])
+        fv_severe = self._project_fcff_scenario(scenarios["severe"])
+
+        mos_pct = round(((fv_base - price) / fv_base) * 100.0, 2) if fv_base > 0 else -100.0
+
+        out = ValuationOutput(
+            ticker=self.ticker,
+            as_of=self.macro["as_of_date"],
+            archetype="DEFAULT",
+            market_price=price,
+            ma50_price=ma50,
+            bvps_strict=bvps,
+            eps_core=eps_core,
+            pe_core=round(price / eps_core, 2) if eps_core > 0 else None,
+            pb_strict=round(price / bvps, 2) if bvps > 0 else None,
+            fair_value_base=fv_base,
+            fair_value_bull=fv_bull,
+            fair_value_bear=fv_bear,
+            fair_value_severe=fv_severe,
+            mos_base_pct=mos_pct,
+            invalidation_price=fv_severe,
+            sloan_ratio=sloan,
+            z_double_prime=z_score,
+            camel_score=None,
+            flags=self.flags,
+            gate_reasons=self.gate_reasons,
+            data_gaps=self.data_gaps
+        )
+        return self.finalize_gates_and_stance(out)
+]]></module>
+
+    <!-- 4.3. ENGINE ĐỊNH GIÁ NGÂN HÀNG (RESIDUAL INCOME + JUSTIFIED P/B + CAMEL) -->
+    <module path="scripts/engines/bank_ri_pb_engine.py"><![CDATA[
+from typing import Dict, Any
+from .base_engine import BaseValuationEngine, ValuationOutput
+
+class CommercialBankValuationEngine(BaseValuationEngine):
+    """
+    Rule R-05: Nghiêm cấm áp dụng Altman Z''-Score cho Ngân hàng.
+    Sử dụng kết hợp Residual Income (60%) + Justified P/B (40%) và hệ thống kiểm định rủi ro CAMEL/CAR.
+    """
+    REQUIRED_FIELDS = [
+        "total_assets", "total_liabilities_and_equity", "total_equity",
+        "net_income_attributable_to_parent", "car_ratio", "npl_ratio_reported",
+        "group2_special_mention_ratio", "llr_loan_loss_reserve_ratio", "casa_ratio"
+    ]
+
+    def evaluate_camel_and_car(self) -> float:
+        """Kiểm định an toàn vốn CAR, nợ xấu mở rộng (NPL + 30% Nhóm 2 + VAMC) và bộ đệm dự phòng LLR."""
+        thresholds = self.cfg["camel_thresholds"]
+        car = float(self.filing["car_ratio"])
+        npl = float(self.filing["npl_ratio_reported"])
+        grp2 = float(self.filing.get("group2_special_mention_ratio", 0.0))
+        vamc = float(self.filing.get("vamc_net_ratio", 0.0))
+        llr = float(self.filing["llr_loan_loss_reserve_ratio"])
+
+        adjusted_npl = npl + (0.30 * grp2) + vamc
+
+        if car < float(thresholds["min_car"]):
+            self.flags.append("[CẢNH BÁO CAR DƯỚI NGƯỠNG AN TOÀN]")
+            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
+
+        if adjusted_npl > float(thresholds["max_adjusted_npl"]) and llr < float(thresholds["min_llr_coverage"]):
+            self.flags.append("[RỦI RO CHẤT LƯỢNG TÀI SẢN & BỘ ĐỆM DỰ PHÒNG MỎNG]")
+            self.gate_reasons.append("ASSET_QUALITY_DETERIORATION")
+
+        # Chấm điểm CAMEL tổng hợp thang 100
+        score = min(100.0, (car / 0.12) * 30.0 + (llr / 1.50) * 35.0 + max(0.0, (0.04 - adjusted_npl) / 0.04) * 35.0)
+        return round(score, 1)
+
+    def _value_bank_scenario(self, bvps_0: float, sc_cfg: Dict[str, Any]) -> float:
+        val_cfg = self.cfg["valuation_inputs"]
+        adj_cfg = self.cfg.get("forensic_adjustments", {})
+
+        beta = float(val_cfg["beta"])
+        g = float(val_cfg["terminal_growth_g"])
+        years = int(val_cfg["explicit_forecast_years"])
+        ke = self.compute_capm_ke(beta, float(sc_cfg["ke_shift"]))
+
+        raw_roe = float(sc_cfg["sustainable_roe"])
+        bw_haircut = float(adj_cfg.get("bonus_welfare_fund_haircut", 0.0))
+        # ROE thực thuộc cổ đông sau khi trừ trích lập Quỹ khen thưởng phúc lợi
+        effective_roe = raw_roe * (1.0 - bw_haircut)
+
+        # 1. Mô hình Justified P/B: P/B = (ROE_eff - g) / (Ke - g)
+        justified_pb = max(0.5, (effective_roe - g) / (ke - g))
+        fv_just_pb = bvps_0 * justified_pb
+
+        # 2. Mô hình Thu nhập Thặng dư (Residual Income 5 năm + Terminal RI)
+        curr_bvps = bvps_0
+        pv_ri = 0.0
+        retention = 1.0 - (g / max(effective_roe, 0.01))
+        for yr in range(1, years + 1):
+            eps_yr = curr_bvps * effective_roe
+            ri_yr = (effective_roe - ke) * curr_bvps
+            pv_ri += ri_yr / ((1.0 + ke) ** yr)
+            curr_bvps += eps_yr * max(0.0, min(1.0, retention))
+
+        terminal_ri = ((effective_roe - ke) * curr_bvps * (1.0 + g)) / (ke - g)
+        pv_terminal_ri = terminal_ri / ((1.0 + ke) ** years)
+        fv_ri = bvps_0 + pv_ri + pv_terminal_ri
+
+        # Trọng số kết hợp: 60% Residual Income + 40% Justified P/B
+        blended_fv = (0.60 * fv_ri) + (0.40 * fv_just_pb)
+        return round(max(blended_fv, 0.0), 0)
+
+    def run_valuation(self) -> ValuationOutput:
+        is_valid = self.validate_data_completeness(self.REQUIRED_FIELDS)
+        price = float(self.market["close_price"])
+        ma50 = float(self.market["ma50_price"])
+        shares = float(self.market["shares_outstanding"])
+
+        if not is_valid:
+            return ValuationOutput(
+                ticker=self.ticker, as_of=self.macro["as_of_date"], archetype="BANK",
+                market_price=price, ma50_price=ma50, bvps_strict=0.0, eps_core=0.0,
+                pe_core=None, pb_strict=None, fair_value_base=None, fair_value_bull=None,
+                fair_value_bear=None, fair_value_severe=None, mos_base_pct=None,
+                invalidation_price=None, sloan_ratio=None, z_double_prime=None, camel_score=None,
+                flags=self.flags, gate_reasons=self.gate_reasons, data_gaps=self.data_gaps
+            )
+
+        bvps = self.compute_strict_bvps()
+        core_ni = self.extract_core_attributable_earnings()
+        eps_core = round(core_ni / shares, 2)
+        camel_score = self.evaluate_camel_and_car()
+
+        scenarios = self.cfg["valuation_inputs"]["scenarios"]
+        fv_base = self._value_bank_scenario(bvps, scenarios["base"])
+        fv_bull = self._value_bank_scenario(bvps, scenarios["bull"])
+        fv_bear = self._value_bank_scenario(bvps, scenarios["bear"])
+        fv_severe = self._value_bank_scenario(bvps, scenarios["severe"])
+
+        mos_pct = round(((fv_base - price) / fv_base) * 100.0, 2) if fv_base > 0 else -100.0
+
+        out = ValuationOutput(
+            ticker=self.ticker,
+            as_of=self.macro["as_of_date"],
+            archetype="BANK",
+            market_price=price,
+            ma50_price=ma50,
+            bvps_strict=bvps,
+            eps_core=eps_core,
+            pe_core=round(price / eps_core, 2) if eps_core > 0 else None,
+            pb_strict=round(price / bvps, 2) if bvps > 0 else None,
+            fair_value_base=fv_base,
+            fair_value_bull=fv_bull,
+            fair_value_bear=fv_bear,
+            fair_value_severe=fv_severe,
+            mos_base_pct=mos_pct,
+            invalidation_price=fv_severe,
+            sloan_ratio=None,
+            z_double_prime=None,  # Rule R-05: Tuyệt đối để None với Ngân hàng
+            camel_score=camel_score,
+            flags=self.flags,
+            gate_reasons=self.gate_reasons,
+            data_gaps=self.data_gaps
+        )
+        return self.finalize_gates_and_stance(out)
+]]></module>
+
+    <!-- 4.4. BỘ ĐIỀU PHỐI TRUNG TÂM (ORCHESTRATOR TRONG SCRIPTS/BUILD_MODELS.PY) -->
+    <module path="scripts/build_models.py"><![CDATA[
+import json
+import csv
+import yaml
+from pathlib import Path
+from dataclasses import asdict
+from engines.dcf_fcff_engine import NonFinancialDCFEngine
+from engines.bank_ri_pb_engine import CommercialBankValuationEngine
+
+ENGINE_REGISTRY = {
+    "DCF_FCFF_2STAGE": NonFinancialDCFEngine,
+    "BANK_RI_JUSTIFIED_PB": CommercialBankValuationEngine,
+}
+
+def build_all_configured_models(config_paths: list[str], as_of: str = "2026-10-30") -> None:
+    ssot_rows = []
+
+    for cfg_path in config_paths:
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            raw_cfg = yaml.safe_load(f)
+
+        macro_cfg = raw_cfg["macro_defaults"]
+        macro_cfg["as_of_date"] = as_of
+
+        for ticker, ticker_cfg in raw_cfg["tickers"].items():
+            filing_file = Path(f"data_extracted/{ticker}_2026Q3.json")
+            market_file = Path(f"market_data/latest/{ticker}.json")
+
+            filing_data = json.loads(filing_file.read_text(encoding="utf-8")) if filing_file.exists() else {}
+            market_data = json.loads(market_file.read_text(encoding="utf-8")) if market_file.exists() else {}
+
+            engine_cls = ENGINE_REGISTRY[ticker_cfg["engine"]]
+            engine = engine_cls(ticker, macro_cfg, ticker_cfg, filing_data, market_data)
+            result = engine.run_valuation()
+
+            # Xuất Tầng 2: output/models/{TICKER}_{as_of}.json
+            out_json_path = Path(f"output/models/{ticker}_{as_of}.json")
+            out_json_path.parent.mkdir(parents=True, exist_ok=True)
+            out_json_path.write_text(json.dumps(asdict(result), ensure_ascii=False, indent=2), encoding="utf-8")
+
+            ssot_rows.append(asdict(result))
+
+    # Xuất Tầng 1 SSOT: output/valuation_registry.csv
+    if ssot_rows:
+        ssot_path = Path("output/valuation_registry.csv")
+        with open(ssot_path, "w", encoding="utf-8", newline="") as csvfile:
+            writer = csv.DictWriter(csvfile, fieldnames=list(ssot_rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(ssot_rows)
+]]></module>
+
+  </python_engine_implementation>
+
+</stockvn_valuation_engine_blueprint>

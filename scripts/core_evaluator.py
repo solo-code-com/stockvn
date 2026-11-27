@@ -549,12 +549,17 @@ def load_extracted_raw(ticker: str, fs_period: str) -> Optional[Dict[str, Any]]:
     return raw
 
 
-def load_market_stats(ticker: str) -> Dict[str, Optional[float]]:
+def load_market_stats(ticker: str, as_of: Optional[str] = "2026-10-30") -> Dict[str, Optional[float]]:
     path = DAILY_DIR / f"{ticker}.csv"
     if not path.exists():
         return {"ma50": None, "adtv20_billion": None, "last_date": None, "last_close": None}
     with open(path, "r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
+    if not rows:
+        return {"ma50": None, "adtv20_billion": None, "last_date": None, "last_close": None}
+
+    if as_of:
+        rows = [r for r in rows if r.get("date") and str(r.get("date")) <= str(as_of)]
     if not rows:
         return {"ma50": None, "adtv20_billion": None, "last_date": None, "last_close": None}
 

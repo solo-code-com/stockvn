@@ -1,0 +1,42 @@
+schema_version: "2.3.0"
+as_of_date: "2026-10-30"
+
+macro_defaults:
+  as_of_date: "2026-10-30"
+  risk_free_rate_rf: 0.028
+  equity_risk_premium_erp: 0.075
+  standard_corporate_tax: 0.200
+
+tickers:
+  # Tuân thủ Rule R-05: Nghiêm cấm áp dụng Altman Z''-Score cho Chứng khoán (SSI) & Bảo hiểm (BVH)
+  SSI:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    sector_icb: "Securities & Brokerage"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.035, strip_unrealized_fvtpl_gains: true }
+    camel_thresholds: { min_car: 1.80, max_adjusted_npl: 0.030, min_llr_coverage: 1.00, min_casa: 0.10 }
+    valuation_inputs:
+      beta: 1.35
+      terminal_growth_g: 0.028
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.145, credit_cost_bps: 40,  ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.180, credit_cost_bps: 20,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.105, credit_cost_bps: 80,  ke_shift: 0.015 }
+        severe: { sustainable_roe: 0.075, credit_cost_bps: 130, ke_shift: 0.025 }
+
+  BVH:
+    archetype: "NON_BANK_FINANCIAL"
+    engine: "BANK_RI_JUSTIFIED_PB"
+    sector_icb: "Insurance"
+    forensic_adjustments: { deduct_nci_from_equity: true, bonus_welfare_fund_haircut: 0.055 }
+    camel_thresholds: { min_car: 1.50, max_adjusted_npl: 0.020, min_llr_coverage: 1.00, min_casa: 0.10 }
+    valuation_inputs:
+      beta: 0.85
+      terminal_growth_g: 0.025
+      explicit_forecast_years: 5
+      scenarios:
+        base:   { sustainable_roe: 0.098, credit_cost_bps: 25,  ke_shift: 0.000 }
+        bull:   { sustainable_roe: 0.115, credit_cost_bps: 15,  ke_shift: -0.005 }
+        bear:   { sustainable_roe: 0.080, credit_cost_bps: 50,  ke_shift: 0.010 }
+        severe: { sustainable_roe: 0.065, credit_cost_bps: 85,  ke_shift: 0.020 }

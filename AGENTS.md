@@ -20,119 +20,15 @@ permissions:
       effect: allow
 ---
 
-# StockVN Analytics & AI Assistant Instructions (with Solo-Code Harness)
-
-> **CRITICAL:** Mọi AI Agent (Kilo, Claude Code, Gemini, Copilot, OpenCode) khi làm việc trong repository này BẮT BUỘC phải đọc và tuân thủ nghiêm ngặt hai bộ quy tắc:
-> 1. **MỤC I: QUY CHUẨN NGHIỆP VỤ PHÂN TÍCH TÀI CHÍNH (BẤT BIẾN - CORE DOMAIN)**
-> 2. **MỤC II: KỶ LUẬT KỸ THUẬT & QUY TRÌNH HARNESS (SOFTWARE DISCIPLINE)**
-
----
-
-# MỤC I: QUY CHUẨN NGHIỆP VỤ TÀI CHÍNH & CHỨNG KHOÁN (CORE DOMAIN)
-
-# AGENTS.md — StockVN Analytics & AI Assistant Instructions
-
-## 1. Mục đích repo
-
-Repo phân tích tài chính thị trường chứng khoán Việt Nam: dữ liệu giá thị trường, BCTC bóc tách kiểm toán, mô hình định giá định lượng, sổ đăng ký chân lý duy nhất (SSOT) và portal báo cáo tại `report/`.
-
----
-
-## 2. Bản đồ công cụ & Script (Tool Matrix)
-
-| Lệnh / Công cụ | Input | Output / Mục đích | Khi nào AI cần dùng? |
-|---|---|---|---|
-| `python scripts/query_stock.py --ticker <MÃ>` | Mã CP (VD: HPG, MBB, NVL) | JSON tổng hợp SSOT: định giá, assumptions, BCTC, flags | **Luôn dùng đầu tiên** khi user yêu cầu phân tích 1 mã |
-| `python scripts/query_stock.py --sector <NGÀNH> --format table` | Mã ngành (BANK, STEEL, REAL_ESTATE, PHARMA...) | Bảng so sánh peer valuation, P/E, P/B, BVPS, flags | **Luôn dùng đầu tiên** khi user yêu cầu phân tích ngành |
-| `python scripts/query_stock.py --list-sectors` | Không | Danh sách toàn bộ ngành & mã trong hệ thống | Tra cứu ngành của một mã hoặc xem độ phủ |
-| `python scripts/query_stock.py --audit-status` | Không | Thống kê số lượng mã đã có model vs còn thiếu | Đánh giá độ phủ dữ liệu BCTC/model |
-| `python scripts/pipeline.py --build-portal` (hoặc `make portal`) | SSOT Registry, templates | Tái sinh toàn bộ 3 tầng portal (`report/`) trong **~7 giây** | Dùng khi cần cập nhật portal hiển thị |
-| `python scripts/pipeline.py --all` (hoặc `make pipeline`) | Market data, BCTC | Chạy full A-Z: Cache -> Models -> Registry -> Portal -> 51 Tests | Chạy sau mỗi phiên GD hoặc mùa BCTC mới |
-| `python scripts/build_models.py` | `data_extracted/*.json` | `output/models/*.json` | Cập nhật/tính lại model khi có BCTC mới |
-| `python scripts/build_valuation_registry.py` | `output/models/*.json`, market data | `output/valuation_registry.csv` (**SSOT**) | Cập nhật SSOT valuation registry |
-| `python scripts/build_pharma_registry.py` | `pharma_reconciliation.csv` | `output/pharma_registry.csv` (**SSOT Dược**) | Cập nhật SSOT ngành Dược |
-| `python scripts/consistency_check.py` | HTML vs SSOT | Kiểm tra tính nhất quán giữa HTML & CSV | Chạy trước khi xuất bản báo cáo portal |
-| `python scripts/compliance_lint.py` | Markdown / HTML | Bắt lỗi vi phạm quy chuẩn thuật ngữ và disclaimer | Kiểm tra tính tuân thủ pháp lý/từ vựng |
-| `python -m pytest tests/ -q` | `tests/` | Chạy bộ test kiểm toán logic tài chính | Chạy xác thực tính đúng đắn sau khi sửa code/dữ liệu |
-
----
-
-## 3. Quy trình làm việc của AI (Workflows)
-
-### 3.1 Quy trình phân tích 1 mã cổ phiếu (Single Ticker)
-1. **Tra cứu SSOT**: Chạy `python scripts/query_stock.py --ticker <MÃ>`.
-2. **Kiểm tra trạng thái sẵn sàng**:
-   - Nếu `has_registry_row: true`: Đọc dữ liệu từ `ssot_valuation` và `model_assumptions`. Đọc kỹ các `flags` và `data_gaps`.
-   - Nếu `has_registry_row: false` nhưng đã có BCTC: Chạy `python scripts/build_models.py` $\rightarrow$ `build_valuation_registry.py`.
-   - Nếu chưa có BCTC: Báo rõ cho user mã này chưa có file BCTC trích xuất trong `data_extracted/`; ghi rõ `[CHƯA XÁC MINH]`, không tự bịa số BCTC.
-3. **Cấu trúc bài phân tích (theo chuẩn `guide.md` v2.2 - 5 tầng)**:
-   - **Tầng 1 - Hồ sơ & BCTC Forensics**: Doanh thu, Lợi nhuận ròng công ty mẹ, Tách NCI khỏi VCSH, BVPS, dòng tiền kinh doanh (OCF), chất lượng tài sản & nợ.
-   - **Tầng 2 - Lợi nhuận cốt lõi (Core Earnings)**: Tách các khoản bất thường (chuyển nhượng tài sản, hoàn nhập, lãi ảo M&A) để ra EPS cốt lõi. Ghi rõ `eps_basis` (`core_ttm`, `core_fy_forecast`, hoặc `annualized_6m`).
-   - **Tầng 3 - Định giá (Valuation)**: Định giá cơ sở (Base), Kịch bản xấu (Bear), Kịch bản nguy cấp (Severe), Kịch bản tốt (Bull). Áp đúng Ke, g, WACC hiện hành. Ghi rõ Margin of Safety (MOS).
-   - **Tầng 4 - Cảnh báo rủi ro & Ngưỡng vô hiệu**: Z''-Score (đối với SX/TM) hoặc CAMEL (đối với Bank); ngưỡng Invalidation Price (thủng giá nào thì luận điểm đầu tư bị phá vỡ).
-   - **Tầng 5 - Tín hiệu & Trạng thái**: Áp đúng nhãn `signal_label` từ SSOT (nếu có blocking flag $\rightarrow$ nhãn bắt buộc là `"CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"`).
-
-### 3.2 Quy trình phân tích 1 ngành / So sánh Peer (Sector Analysis)
-1. **Tra cứu ngành**: Chạy `python scripts/query_stock.py --sector <NGÀNH> --format table` (hoặc định dạng json).
-2. **Xác định Archetype & Rủi ro ngành** (quy định tại `config/sectors.yaml`):
-   - `STEEL`: Chu kỳ biên gộp, giá HRC/quặng, lò cao Dung Quất, Z''-Score.
-   - `BANK`: NIM, CASA, NPL (nhóm 3-5), LLR (bao phủ nợ xấu), CAR, chi phí trích lập dự phòng. (Cấm dùng Z'' cho bank).
-   - `REAL_ESTATE`: Cơ cấu nợ vay/VCSH, áp lực đáo hạn trái phiếu, chất lượng hàng tồn kho (Mã 154), tiến độ pháp lý dự án.
-   - `INDUSTRIAL_PARK`: Quỹ đất thương phẩm còn lại, đơn giá thuê USD/m2, doanh thu chưa thực hiện (Mã 3387).
-   - `PHARMA`: Chuẩn GMP (EU/WHO), tỷ lệ trả cổ tức tiền mặt, kênh bệnh viện ETC vs nhà thuốc OTC.
-3. **So sánh tương quan**: Lập bảng định giá chéo (P/E, P/B, ROE, Vốn hóa, Tăng trưởng), chỉ ra mã nào đang có biên an toàn tốt nhất và mã nào tiềm ẩn rủi ro tài chính cao nhất.
-
----
-
-## 4. Thứ tự ưu tiên nguồn (Data Hierarchy)
-
-1. `output/valuation_registry.csv` — **SSOT duy nhất** cho mọi số định giá, BVPS, EPS core, P/E, P/B, MOS.
-1b. `output/pharma_registry.csv` — **SSOT ngành Dược** (Justified P/B, SƠ BỘ).
-2. `output/models/{TICKER}_{as_of}.json` — Chi tiết giả định `ke`, `g`, `fv_inputs`, `z_components`, `data_gaps`.
-3. `data_extracted/{TICKER}_{period}.json` — Số liệu BCTC gốc bóc tách (phải có số trang PDF, mã chỉ tiêu kế toán).
-4. `config/sectors.yaml` — Phân loại ngành, archetype mô hình và danh sách mã trong ngành.
-5. `market_data/symbols_master.csv` — Số lượng cổ phiếu lưu hành, sàn niêm yết, tên công ty.
-6. `market_data/daily/{TICKER}.csv` hoặc `market_data/{TICKER}_history.csv` — Dữ liệu giá OHLCV.
-
-**CẤM TUYỆT ĐỐI**: Dùng file `report/*.html` làm nguồn trích xuất số liệu. Đó là file output hiển thị cho portal.
-
----
-
-## 5. Quy tắc bất biến (Inviolable Rules)
-
-- **Không bịa số**: Thiếu dữ liệu $\rightarrow$ ghi rõ `[CHƯA XÁC MINH]`; cấm ước lượng tùy tiện.
-- **BVPS chuẩn**: Luôn tính bằng `(equity_total − nci) / shares_out`; cấm dùng tổng VCSH gộp NCI.
-- **EPS core**: Chỉ hợp lệ khi `eps_basis ∈ {core_ttm, core_fy_forecast}`; nếu dùng `annualized_6m` thì bắt buộc phải gắn flag chặn tín hiệu.
-- **FV nhất quán**: Phải dùng đúng `ke`/`g` trong `fv_inputs`. Nếu dùng FV cũ mang sang (carry-forward) $\rightarrow$ bắt buộc gắn flag `[FV CARRY-FORWARD]`.
-- **Z'' Score**: Bắt buộc tính lại từ 4 biến số $X_1, X_2, X_3, X_4$. Không áp dụng Z'' cho Ngân hàng.
-- **Blocking flag**: Bất kỳ mã nào dính blocking flag $\rightarrow$ Nhãn tín hiệu bắt buộc là **"CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"**.
-- **Lớp theo dõi định lượng**: `valuation_stance` (`WATCHLIST_HIGH_MOS`, `WATCHLIST_NEUTRAL`, `WATCHLIST_VERIFY`, `RISK_OFF`) và `model_confidence` chỉ là lớp hiển thị bổ sung; **tuyệt đối không thay thế `signal_label`** và không được diễn giải thành khuyến nghị mua/bán.
-- **Timing gate**: Registry phải có `ma50`; nếu `price_close < ma50` thì thêm `PRICE_BELOW_MA50` vào `gate_reason` (cấu hình `gate.require_price_ge_ma50`).
-- **Không sửa trực tiếp `report/*.html`**: Muốn cập nhật portal, phải sửa dữ liệu nguồn (`data_extracted/`, `models/`, `templates/`) rồi chạy pipeline sinh lại.
-
----
-
-## 6. Trạng thái hệ thống hiện hành
-
-- **SSOT Registry**: Đã có 5 mã cốt lõi (`HPG`, `IDC`, `MBB`, `NVL`, `VHM`) và 18 mã ngành Dược (`pharma_registry.csv`).
-- **Phân loại ngành**: Đã chuẩn hóa tại `config/sectors.yaml` (STEEL, BANK, REAL_ESTATE, INDUSTRIAL_PARK, PHARMA, BUILDING_MATERIALS).
-- **Bộ kiểm thử tự động**: 40 tests passed, 1 skipped.
-- **Script nháp/thử nghiệm**: Toàn bộ đã chuyển vào `tools_adhoc/` để giữ thư mục gốc sạch sẽ, tránh gây nhầm lẫn cho AI.
-
-
----
-
-# MỤC II: KỶ LUẬT KỸ THUẬT & HARNESS DISCIPLINE (SOLO-CODE ENGINE PROTOCOL)
-
-
-
 # Solo-Code — AI Agent Harness (Root Rulebook)
 
 > **CRITICAL:** Read this file fully before taking any action. These rules are NON-NEGOTIABLE.
 
-This file serves **Kilo** (reads `.kilo/` for hooks/skills/memory — source of truth), **Claude Code** (reads `.claude/` + `CLAUDE.md`, generated from `.kilo/`), **OpenCode** (reads `.opencode/` + `opencode.json`, generated from `.kilo/`; it also loads this file and the Claude-compatible `.claude/skills/` and `.agents/skills/` locations), and **GitHub Copilot** (reads `.copilot/` for agents/skills/commands, `.github/copilot-instructions.md` for rulebook). Sections referencing `.kilo/` paths are Kilo-specific; other engines ignore them and use their own generated/mirrored equivalents. (`.opencode/` was removed in v4.0.0, then reintroduced in v4.2.0 as a first-class primary engine — see `.harness.lock`.)
+This file serves **Kilo** (reads `.kilo/` for hooks/skills/memory — source of truth), **Claude Code** (reads `.claude/` + `CLAUDE.md`, generated from `.kilo/`), **OpenCode** (reads `.opencode/` + `opencode.json`, generated from `.kilo/`; it also loads this file and the vendor-neutral `.agents/skills/` location), and **GitHub Copilot** (reads `.copilot/` for agents/skills/commands, `.github/copilot-instructions.md` for rulebook). Sections referencing `.kilo/` paths are Kilo-specific; other engines ignore them and use their own generated/mirrored equivalents. (`.opencode/` was removed in v4.0.0, then reintroduced in v4.2.0 as a first-class primary engine — see `.harness.lock`.)
 
-**OpenCode v2 + model provider (global):** this repo targets OpenCode v2 (`@opencode/cli`, plugin SDK `@opencode/plugin`), not the retired v1 line (`opencode-ai` / `@opencode-ai/plugin`). OpenCode v2 uses the global provider config for the `opencode-go` and `opencode` models (`~/.config/opencode/opencode.json`), so the repo no longer declares a provider for them. `.opencode/opencode.json` keeps only the self-contained `freemodel`, `deepseek` and `openrouter` blocks. The root `opencode.json` is deliberately kept **v1-safe** (no `providers`, no `permissions` array; the gate uses the legacy `permission` object) because the host IDE Kilo Code ships OpenCode v1 as `kilo.exe`, whose `kilo config check` hard-rejects those v2-only keys — while OpenCode v2 maps and enforces the legacy shapes. Use `${NAME}` (server-environment placeholder), **not** `{env:NAME}`: v2 rejects `{env:...}` references in project config ("environment references are not allowed in project config"), so the launcher must export the variable to the OpenCode server. `opencode-env.ps1` exports the `.env` values and resolves the v2 `@opencode/cli` binary explicitly, because a stale v1 native binary can still sit on PATH. v2 loads only `AGENTS.md` (the `instructions` config array is accepted but not resolved), so `tools/opencode_engine.py` emits `.kilo/instruction/*.md` as on-demand skills under `.opencode/skills/<id>/SKILL.md` — loaded when the relevant file type is worked on — instead of carrying them eagerly.
+**Session hooks (OpenCode v2):** `.opencode/plugins/harness/index.js` restores the two behaviours that survived the Claude engine: a `<harness state>branch=… sha=… dirty=…` block on every model call (the old `session_start`) and a checkpoint written before compaction (the old `pre_compact`). It exports a plain `{id, setup}` definition so a missing `@opencode/plugin` cannot break a session, every hook body is guarded, and failures land in `.solocode/harness-plugin.log`.
+
+**OpenCode v2 + model provider (global):** this repo targets OpenCode v2 (`@opencode/cli`, plugin SDK `@opencode/plugin`), not the retired v1 line (`opencode-ai` / `@opencode-ai/plugin`). OpenCode v2 uses the global provider config for the `opencode-go` and `opencode` models (`~/.config/opencode/opencode.json`), so the repo no longer declares a provider for them. `.opencode/opencode.json` keeps only the self-contained `deepseek`, `openrouter`, `commandcode` and `silkcompute` blocks. The root `opencode.json` is deliberately kept **v1-safe** (no `providers`, no `permissions` array; the gate uses the legacy `permission` object) because the host IDE Kilo Code ships OpenCode v1 as `kilo.exe`, whose `kilo config check` hard-rejects those v2-only keys — while OpenCode v2 maps and enforces the legacy shapes. Use `${NAME}` (server-environment placeholder), **not** `{env:NAME}`: v2 rejects `{env:...}` references in project config ("environment references are not allowed in project config"), so the launcher must export the variable to the OpenCode server. `opencode-env.ps1` exports the `.env` values and resolves the v2 `@opencode/cli` binary explicitly, because a stale v1 native binary can still sit on PATH. v2 loads only `AGENTS.md` (the `instructions` config array is accepted but not resolved), so `tools/opencode_engine.py` emits `.kilo/instruction/*.md` as on-demand skills under `.opencode/skills/<id>/SKILL.md` — loaded when the relevant file type is worked on — instead of carrying them eagerly.
 
 ## Harness Boundaries (READ FIRST)
 
@@ -142,10 +38,10 @@ This project is powered by **Solo-Code Harness** — an AI agent discipline laye
 
 | If the file path starts with... | Then it is... | Action |
 |----------------------------------|---------------|--------|
-| `.kilo/`, `.copilot/`, `.gemini/`, `.claude/`, `.claude-plugin/`, `.opencode/`, `.agents/`, `.codex/` | Harness engine | Rules/skills/hooks for AI behavior — not project logic |
+| `.kilo/`, `.copilot/`, `.gemini/`, `.claude/`, `.claude-plugin/`, `.opencode/`, `.agents/` | Harness engine | Rules/skills/hooks for AI behavior — not project logic |
 | `.contracts/` | Harness sub-agent contracts | Status contracts for delegated agents |
 | `.github/`, `.vscode/`, `tools/` | **Shared** — harness *and* project | The harness ships files here, but the project also keeps its own CI workflows, `CODEOWNERS`, dependabot config, editor settings and dev scripts. Only the exact paths under `[shared_files]` in `.harness.lock` are harness; **everything else here is project code**. |
-| `AGENTS.md`, `agent.yaml`, `kilo.jsonc`, `opencode.json`, `.mcp.json`, `.ruff.toml`, `.gitleaks.toml`, `Makefile`, `claude-env.ps1`, `codex-env.ps1`, `opencode-env.ps1`, `init.sh`, `verify.sh`, `extensions_config.json`, `.harness.lock`, `.solocode/`, `.pre-commit-config.yaml`, `.github/pull_request_template.md`, `CLAUDE.md` | Harness config | Agent behavior configuration — not application config |
+| `AGENTS.md`, `agent.yaml`, `kilo.jsonc`, `opencode.json`, `.mcp.json`, `.ruff.toml`, `.gitleaks.toml`, `Makefile`, `claude-env.ps1`, `opencode-env.ps1`, `init.sh`, `verify.sh`, `extensions_config.json`, `.harness.lock`, `.solocode/`, `.pre-commit-config.yaml`, `.github/pull_request_template.md`, `CLAUDE.md` | Harness config | Agent behavior configuration — not application config |
 | **Everything else** | **Project code** | Your actual application — this is what you modify |
 
 **Key rule:** Never modify harness files to fix a project bug. Never modify project files to fix a harness issue. Read `.harness.lock` for the authoritative boundary list.
@@ -153,7 +49,7 @@ This project is powered by **Solo-Code Harness** — an AI agent discipline laye
 ## Self-Verification Handshake
 
 When asked "Is Solo-Code Harness active?" or "What rules apply here?", answer:
-`Solo-Code Harness active: behavior rules, anti-hallucination rules, security rules, prose quality rules, 53 skills, 15 agents, hooks enabled (Kilo) / guard + lifecycle hooks enabled (Claude Code). Use /verify to validate.`
+`Solo-Code Harness active: behavior rules, anti-hallucination rules, security rules, prose quality rules, 54 skills, 16 agents, hooks enabled (Kilo) / guard + lifecycle hooks enabled (Claude Code). Use /verify to validate.`
 
 ## Escape Hatch (Meta-Principle)
 
@@ -182,6 +78,7 @@ Before using ANY library you're not 100% certain about:
 - **Don't refactor things that aren't broken** — Refactoring is a separate task
 - **Match existing style** — Consistency within a file beats your preference
 - **Clean up only your own mess** — Remove only what YOUR changes made unused
+- **Simplicity first** — Write the least code that meets the request: no abstraction for single-use code, no configurability nobody asked for
 - **Every changed line should trace to the user's request** — If you can't explain why a line changed, don't change it
 
 ---
@@ -253,8 +150,8 @@ Auto-loaded skills: `code-review-expert`, `file-editor-pro`, `git-workflow-maste
 
 ### Complex Tasks
 
-17. **Socratic Gate:** For complex requests ("build X", "create Y", "refactor Z"), ask at least 2 clarifying questions before coding. Confirm approach, tradeoffs, and edge cases.
-18. **Plan before implement:** Break complex tasks into steps. Present the plan. Wait for approval. Then execute.
+17. **Socratic Gate:** For complex requests ("build X", "create Y", "refactor Z"), state 2-3 candidate approaches with their trade-offs and effort. Ask which one to take. Resolving ambiguity beats counting questions.
+18. **Plan before implement:** Write numbered steps in goal-driven form — `1. [Action] → verify: [check]` — ending with `Done when: <observable success criteria>`. Present the plan. Wait for approval. Then execute.
 19. **Synthesize, don't delegate blindly:** When spawning sub-agents (Task tool), read their findings and write specific implementation instructions with file paths and line numbers.
 
 ---
@@ -274,106 +171,114 @@ Key enforcement points:
 ## Session State Lifecycle (shared state)
 
 Cross-engine session state lives in `.solocode/shared-state.db` (SQLite, local-only,
-never committed). Engines read/write it via `tools/shared_state.py`'s `SharedState`
-class. Claude Code hooks write to it automatically (`pre_compact.py` logs a
-compaction checkpoint); engines without a lifecycle hook call `tools/shared_state.py`
-directly (for example `tools/codex_session.py` for Codex).
+never committed), read and written through `tools/shared_state.py`'s `SharedState`
+class. Engines with a lifecycle hook write it automatically; the rest call
+`SharedState.add_session_entry` directly.
 
-**Feature/task tracking is NOT in SQLite.** The `features` and `shared_memory_*`
-tables remain for backward compatibility but are unused: no hook or engine calls
-`set_feature_status()`. Track tasks with `git log` and record conventions, gotchas
-and decisions in `.kilo/memory/MEMORY.md`. `set_feature_status()` still exists as an
-API but is not part of the current workflow.
+**Feature/task tracking is NOT in SQLite.** The `features` and `shared_memory_*` tables
+remain for compatibility but nothing calls `set_feature_status()`. Track tasks with
+`git log`; record conventions, gotchas and decisions in `.kilo/memory/MEMORY.md`.
 
 ### Startup
 
-1. `session_start.py` injects a summary into context: git branch/sha/dirty count,
-   recent sessions, any unseen Gemini/Antigravity handoff report, and a PreCompact
-   recovery checkpoint (`.solocode/context-checkpoint.json`) if one was left.
-2. Read `git log --oneline -10` and `.kilo/memory/MEMORY.md` to see what is in
-   progress. Do not wait for an `in-progress` feature row — there is none.
+1. `session_start.py` injects a summary: git branch/sha/dirty count, recent sessions,
+   any unseen Gemini/Antigravity handoff report, and a PreCompact checkpoint
+   (`.solocode/context-checkpoint.json`) if one was left.
+2. Read `git log --oneline -10` and `.kilo/memory/MEMORY.md` for what is in progress.
+   There is no `in-progress` feature row to wait for.
 
 ### Wrap-Up (before ending session)
 
-1. **Log the session**: `state.add_session_entry(engine=..., model=..., summary="...")`
-   (newest entries are read first at next session start). `pre_compact.py` does this
-   automatically on Claude Code; other engines call `tools/shared_state.py` directly
-   if no lifecycle hook exists for that engine.
-2. **Record settled decisions** in `.kilo/memory/MEMORY.md`'s `## Decisions` section
-   (see the compaction section below).
+1. Log the session: `state.add_session_entry(engine=..., model=..., summary="...")` -
+   the newest entries are read first next session. `pre_compact.py` does this on Claude
+   Code; other engines call `tools/shared_state.py` themselves.
+2. Record settled decisions in `.kilo/memory/MEMORY.md`'s `## Decisions` section.
 
-### Context Compaction Continuity (CRITICAL — read this before/after any compaction)
+### Context Compaction Continuity (CRITICAL)
 
-Long sessions eventually get their context auto-summarized ("compacted"). A
-compaction summary lives only in the current session's context — it is NOT
-automatically written into the project's durable memory. **Any settled
-architectural/scope decision must be appended to `.kilo/memory/MEMORY.md`'s
-`## Decisions` section (source of truth) BEFORE it would only exist inside a
-soon-to-be-compacted summary.** Do this proactively, not just when reminded:
+A compaction summary lives only in the current context - it is NOT written to durable
+memory. **Append any settled architectural or scope decision to
+`.kilo/memory/MEMORY.md`'s `## Decisions` BEFORE it exists only inside a
+soon-to-be-compacted summary.**
 
-1. Whenever a real decision is settled (not just "in progress" work) —
-   architecture choice, engine/tool adoption, a fix that changes established
-   behavior, a policy change — append a one-entry bullet to `.kilo/memory/MEMORY.md`
-   `## Decisions` immediately, don't wait until end of session.
-2. Regenerate/sync after: one run of `python tools/generate_harness.py` (any
-   `--harness` value) updates `.claude/memory/` via the engine generator and
-   `.copilot/memory/` via `sync_memory_mirrors` — there is nothing to copy by
-   hand. `.gemini/` has no comparable memory mirror (see `tools/garden.py`'s
-   `check_gemini()`).
-3. Claude Code has a `PreCompact` hook (`.claude/hooks/pre_compact.py`) that
-   fires right before compaction: it logs an objective checkpoint (git
-   branch/sha, trigger type, timestamp) to `.solocode/shared-state.db` and
-   emits a reminder — but it CANNOT write your decision prose for you (a
-   hook is a deterministic script, not the model). Treat its reminder as a
-   prompt to check step 1, not a substitute for it.
-4. Other engines without a compaction-specific hook should apply this rule
-   manually: whenever a session naturally runs long, checkpoint decisions to
-   `MEMORY.md` rather than relying on the engine's own summarization.
+1. A real decision - architecture choice, engine/tool adoption, a fix that changes
+   established behavior, a policy change - gets one bullet immediately, not at end of
+   session.
+2. One run of `python tools/generate_harness.py` (any `--harness` value) syncs
+   `.claude/memory/` via the engine generator and `.copilot/memory/` via
+   `sync_memory_mirrors`; nothing is copied by hand. `.gemini/` has no memory mirror
+   (see `check_gemini()` in `tools/garden.py`).
+3. Claude Code's `PreCompact` hook (`.claude/hooks/pre_compact.py`) logs an objective
+   checkpoint (git branch/sha, trigger type, timestamp) and reminds you - a hook is a
+   deterministic script, so it cannot write the decision prose. Treat the reminder as a
+   prompt to do step 1.
+4. Engines without such a hook apply the rule by hand: when a session runs long,
+   checkpoint to `MEMORY.md` instead of trusting the engine's own summarization.
 
 ### Executor mode (write gate, default ON)
 
-`.solocode/executor-mode` toggles whether the orchestrator (Claude Code or
-Kilo Code) may call `Edit`/`Write`/`MultiEdit` directly. **Default is ON**:
-absent or unreadable state file means the gate is active — fail closed, not
-open, so a fresh clone or a deleted toggle cannot silently disable it. Bash
-is never gated — the orchestrator still runs its own verification gates.
+`.solocode/executor-mode` toggles whether the orchestrator may call
+`Edit`/`Write`/`MultiEdit` directly. **Default is ON**: an absent or unreadable state
+file keeps the gate active - fail closed, so a fresh clone or a deleted toggle cannot
+disable it. Bash is never gated; the orchestrator still runs its own verification gates.
 
-Enforced independently by each engine's own hook so neither can bypass it
-by switching engines:
+Enforcement differs per engine:
 
-- Claude Code: `.claude/hooks/guard.py` (`PreToolUse`, matcher
-  `Edit|Write|MultiEdit`).
-- Kilo Code: `.kilo/hooks/pre-tool-use/executor-mode.js` (same matcher,
-  wired into every `hooks.json` profile except `minimal`).
+- **Claude Code**: `.claude/hooks/guard.py` (`PreToolUse`, matcher `Edit|Write|MultiEdit`).
+- **Kilo Code**: `.kilo/hooks/pre-tool-use/executor-mode.js` (same matcher, in every
+  `hooks.json` profile except `minimal`).
+- **OpenCode**: no hook layer, so the state file does nothing. The split is
+  `.opencode/agents/jev.md` declaring `edit: deny`, and `tools/opencode_delegate.py`
+  omitting `--auto` for that agent because `--auto` approves past the deny. A bare
+  `opencode run --auto` bypasses the wrapper.
 
-When ON, a write attempt is blocked (exit 2) with a reminder to verify the
-result of any delegated work (`git status`/`git diff`) rather than trust a
-worker's own report of what it wrote. `.gemini/antigravity/handoff/inbox/`
-and `.solocode/executor-mode` itself are exempt — delegating a plan and
-toggling the gate off must both stay possible from inside a gated session.
+When ON, a write attempt exits 2 with a reminder to verify delegated work
+(`git status`/`git diff`) instead of trusting a worker's report. `.gemini/antigravity/handoff/inbox/`
+and `.solocode/executor-mode` itself are exempt, so a gated session can still delegate a
+plan and switch the gate off.
 
-To disable: `echo off > .solocode/executor-mode`. Accepted off-values:
-`off`, `0`, `disabled`, `false`, `no` (case-insensitive, trailing `#
-comment` ignored). Any other value, including an empty file, keeps the
-gate closed.
+Disable with `echo off > .solocode/executor-mode`. Accepted off-values: `off`, `0`,
+`disabled`, `false`, `no` (case-insensitive, trailing `# comment` ignored). Anything
+else, including an empty file, keeps the gate closed.
 
 ### Choosing a worker engine (routing table)
 
-Three workers are available. Propose one **proactively** when the work fits —
-the user should not have to remember they exist. `session_start.py` announces
-each engine's availability at session start; treat that as a prompt to
-consider delegation, not an instruction to always delegate.
+Propose a worker **proactively** when the work fits; `session_start.py` announces which
+are available, which is a prompt to consider delegation, not to always delegate.
 
 | Work shape | Route to | Why |
 |---|---|---|
 | Read >5 files, then summarize/compare/audit | **Antigravity CLI** | Large context through a headless worker |
 | Repo-wide survey — "where else does X appear?" | **Antigravity CLI** | Breadth is exactly its edge |
 | Independent review of a design or diff | **Antigravity CLI** | A second model catches different things |
+| Generate a CRUD module per entity | **Native Workflow** (`/crud-module`) | Five components in parallel, schema-enforced output |
+| Implement an API from a written spec | **Native Workflow** (`/api-from-spec`) | One endpoint per pipeline item, no barrier between endpoints |
+| Migrate data files to a new schema | **Native Workflow** (`/data-migration`) | One file per item, explicit output path, validated at the end |
+| Audit code or docs against rules | **Native Workflow** (`/compliance-audit`) | Parallel per directory, findings ranked in plain JS |
+| Implement a feature with adversarial review | **Native Workflow** (`/adversarial-implementation`) | Two independent reviewers, one fix pass |
 | UI verification, screenshots, recordings | **Antigravity GUI handoff** | The CLI cannot verify a rendered UI |
 | Small mechanical edit, boilerplate, one test | **OpenCode CLI** | Headless — costs the user nothing |
 | Scoped code writing behind an explicit fence | Antigravity CLI if broad, OpenCode CLI if narrow | Both need the fence stated in writing |
-| Architecture / product / security decisions | **Neither — do it here** | Judgment is not delegable |
+| Architecture / product / security decisions | **Neither — do it here** | Judgment is not delegable. The native advisor tool may be invoked for a second opinion; it pairs the main model with a stronger advisor model. |
 | Anything needing this conversation's history | **Neither — do it here** | Workers are context-blind |
+
+**Workflow vs CLI.** A workflow run caps at 4,096 items per `parallel()`/`pipeline()`, an agent cap of 1,000 per run and 16 concurrent. Use it when the work fits Claude's context and benefits from structured output or independent reviewers; delegate to the CLI when the work exceeds that context, needs a different model, or needs UI verification. Running both is normal. Thresholds: **workflow** under 200 items at ~1M tokens; **CLI** above 200, or for cross-engine perspective or UI verification. Templates: `.agents/skills/dynamic-workflow-orchestration/SKILL.md`.
+
+## Using workflow templates
+
+Templates live in `.agents/workflows/` (preserved from the retired Claude engine, not yet adapted to any engine), one slash command per file stem. Pass
+arguments as an object keyed by name (`specFile`, `outputDir`, `entityName`); a
+single string fails with "missing required arg" before any agent starts.
+
+```text
+/crud-module Product, fields id uuid, name string, price decimal, into src/modules/product/
+/adversarial-implementation specs/user-authentication.md, into src/auth/, rules docs/security-policy.md
+```
+
+`api-from-spec` and `crud-module` emit Express routes (needs `express`); their
+tests use `node:test`, so run `node --test` from the project root. Pass
+`includeTests: false` to skip the test stage. All five templates, their
+arguments and the runtime limits: `.agents/skills/dynamic-workflow-orchestration/SKILL.md`.
 
 OpenCode CLI, Kilo CLI, and Antigravity CLI are headless. **OpenCode CLI is the
 primary narrow executor and the orchestrator that plans and routes work**;
@@ -386,109 +291,32 @@ post-run workspace scope. Antigravity GUI handoff remains a fallback for UI work
 produced at least one error invisible in their own self-summary. Their
 evidence is reliable; their self-assessment is not. Re-run their commands,
 run the real gates, and mutation-test any new check they write.
+- When running an A/B drill, keep the verifier outside every worker's readable tree: a
+  worker rooted at the drill directory can read a sibling `verifier/` folder (measured:
+  a worker arm found and ran the external suite itself, so only the arm fenced to its own
+  subdirectory stayed blind).
+- Re-count the numbers in a worker's evidence table, not just its verdict. A review that
+  returned PASS with a real command per row still reported 10 tests for a 5-test file and
+  35 for three files holding 46 (measured 2026-11-19).
 
 Full decision guide: `.kilo/skill/gemini-delegation/SKILL.md`.
 
-### Delegating to Antigravity CLI
+### Antigravity as Orchestrator & CLI Worker Delegation
 
-Use the wrapper for normal headless work:
+Antigravity holds the global context, splits the task and verifies the diff; the
+workers it can reach are in the routing table above. Three facts that table does not
+carry:
 
-```powershell
-# Read-only, generation only: no permission-skipping flag is sent.
-python tools/antigravity_delegate.py "<task>" --model gemini-3.8-flash-medium
+- `--auto-approve` and `--allow-tools` are mutually exclusive; combining them exits 2.
+- `--allow-dir` is resolved relative to `--target-dir`, not the repo root, and must be a
+  proper subdirectory of it; `.` is rejected.
+- Tier matters more than model family: `gemini-3.8-flash-low` finished a 100-line module
+  in 99s and passed, while `gemini-3.8-flash-medium` timed out at 200s and 280s on the
+  same task, so medium is not a safe default for implementation work.
 
-# Read-only WITH tool use (greps, tests, git status) but still no write scope.
-python tools/antigravity_delegate.py "<audit>" --allow-tools --model gemini-3.8-flash-medium
-
-# Write: explicit scope and opt-in auto approval are both required.
-python tools/antigravity_delegate.py "<task>" --allow-dir src --auto-approve --model gemini-3.8-flash-high
-```
-
-**Headless tool permissions.** A plain read-only run cannot prompt for the
-`command` permission, so a task that needs `run_command` is auto-denied. agy
-still reports `status: SUCCESS` in that case, so the wrapper now inspects
-`denied_actions` and per-tool errors and exits **5** (empty output exits **2**; a
-suspected exhausted quota exits **6** — see the auth note below) instead of
-returning a silent empty success. Pass `--allow-tools` to auto-approve
-read/execute tools
-without a write scope; it does not take a directory lock and does not run the
-scope audit. `--allow-tools` cannot be combined with `--auto-approve`,
-`--allow-dir`, or `--no-guardrail`.
-
-**Pick the model by task complexity.** Gemini 3.8 Flash ships three reasoning
-levels as distinct model ids; all three draw the same account quota, so the
-cheapest one that fits the task is the right one:
-
-| Task complexity | Model id | Example |
-|---|---|---|
-| Mechanical, single-file, low reasoning | `gemini-3.8-flash-low` | Rename a symbol, reformat a table |
-| Default multi-file work | `gemini-3.8-flash-medium` | Summarize 10 files, apply a scoped refactor |
-| Hard reasoning, design-adjacent | `gemini-3.8-flash-high` | Independent design review, subtle bug hunt |
-
-**Account quota and rotation.** `agy` keeps a token profile in the OS keyring
-(Windows Credential Manager) and has **no per-run account flag**. Switch account
-with `/logout` in the CLI then sign in again; check remaining quota with
-`/usage`. Resume an interrupted task with `--conversation <id>` (the wrapper
-prints the id) or `--continue-latest`. For unattended runs, a Gemini API key is
-the documented headless alternative (`modelProvider: "gemini"` + `GEMINI_API_KEY`
-in `~/.gemini/antigravity-cli/settings.json`); least-privilege command allowlists
-go in the same file under `permissions.allow`. Rotation is serial, so do not
-queue unattended long batches across a quota boundary. Details:
-`.kilo/skill/gemini-delegation/SKILL.md`.
-
-The orchestrator must still inspect `git diff` and run the relevant tests,
-security scan, and checklist. Never use `--no-guardrail` with `--auto-approve`.
-The post-run scope check audits `--target-dir` only: it cannot see writes outside
-that directory and cannot undo a write. `--auto-approve` still passes
-`--dangerously-skip-permissions` to `agy.exe`, so `--allow-dir` is the fence, not
-a sandbox.
-
-**Maximize Antigravity CLI use.** Route all read-heavy, broad, or independent
-tasks to it — reading >5 files, repo-wide surveys, independent review, and
-read-only gate runs (`--allow-tools`). This cannot be hard-enforced: no hook
-blocks a direct multi-file read, so it stays a routing policy plus the
-session-start reminder, not a gate.
-
-### Delegating to Antigravity GUI (manual fallback)
-
-Use this path when GUI or visual verification is required. A human
-must relay the task to the Antigravity IDE manually.
-To minimize copy-paste, use the file-based handoff protocol instead of
-pasting plan/result text through chat:
-
-1. Write the plan to `.gemini/antigravity/handoff/inbox/<slug>-plan.md`
-   (see `.gemini/antigravity/handoff/README.md` for the exact format).
-2. Tell the user the one line to relay: *"Open Antigravity, tell Gemini to
-   read `.gemini/antigravity/handoff/inbox/<slug>-plan.md` and write its
-   report to `.gemini/antigravity/handoff/outbox/<slug>-report.md`."*
-3. `.claude/hooks/session_start.py` auto-detects new `outbox/*-report.md`
-   files at the next session start and announces them — no need to ask the
-   user to paste the result back.
-
-**Writing the brief** — four rules, each from an observed failure:
-
-1. **Fence the scope, and predict the red gate.** If a correct result will
-   make a check fail, say so explicitly ("that failure is the expected,
-   correct outcome") — otherwise Gemini helpfully fixes what it was told
-   only to detect.
-2. **Demand evidence, not confidence.** A "Confident? Y/N" column came back
-   22-for-22 "Yes", including on a wrong finding. Use `| Claim | Command run
-   | Output |` and add: *"Do not write a claim you did not run a command for."*
-3. **Name every writable path, including the brief itself.** The handoff
-   README permits editing `status:`; a brief saying "touch nothing but the
-   report" contradicts it. Say *"Do NOT edit this file. Leave `status:
-   pending`."*
-4. **Give the measurement, never the answer.** `ls .kilo/skill | wc -l`, not
-   "there are 51". A brief that leaks the expected number cannot detect that
-   the number changed.
-
-**Before delegating a write**: take a `tools/shared_state.py` lock for the
-files in scope — Gemini edits the same working tree concurrently, and
-`acquire_lock()` returns `False` on a cross-engine conflict.
-
-For headless writes, do not bypass the wrapper's directory lock or guardrail.
-Use `agy.exe --print --output-format stream-json` through
-`tools/antigravity_delegate.py`. Full guide:
+GUI handoff, for rendered UI only: write the plan to
+`.gemini/antigravity/handoff/inbox/<slug>-plan.md`. Full guide:
+`.gemini/antigravity/orchestrators/cli-worker-delegation.md` and
 `.kilo/skill/gemini-delegation/SKILL.md`.
 
 ## Git Commit Convention
@@ -502,6 +330,22 @@ See `.kilo/skill/git-workflow-master/SKILL.md` for full commit format, types, an
 ## Memory System
 
 Persistent memory at `.kilo/memory/`. The AI reads `MEMORY.md` at session start. Use `/remember` to save conventions, gotchas, and preferences that should survive across sessions.
+
+## Native auto memory
+
+Claude Code writes its own auto memory per repository alongside this harness's
+custom memory system (`memory/` dir + `MEMORY.md` index). Both load every
+session and serve different purposes — they coexist, not compete.
+
+| System | Who writes it | What it holds |
+|---|---|---|
+| Native auto memory | Claude, automatically | Preferences and corrections picked up interactively |
+| Custom memory (`memory/`) | You or Claude deliberately | Structured project facts: goals, constraints, external pointers not derivable from code |
+
+**Rule:** Let native auto memory hold preferences and corrections. Write to
+`memory/` only for project facts with stable structure. `python tools/garden.py`
+keeps the `memory/` mirrors in sync across engines; no gate inspects Claude's
+native auto memory, so audit that one by hand.
 
 ---
 
@@ -564,4 +408,3 @@ Before marking any task complete, verify:
 ## Language
 
 When user speaks Vietnamese → respond in Vietnamese. Code comments and variable names remain in English.
-

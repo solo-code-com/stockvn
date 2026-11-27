@@ -1,0 +1,96 @@
+{
+  "ticker": "GVR",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "DEFAULT",
+  "method": "DCF_FCFF_2STAGE",
+  "version": "2.2.0",
+  "equity_total": 56000000000000.0,
+  "nci": 7500000000000.0,
+  "equity_parent": 48500000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 3450000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 3191250000000.0,
+    "eps_ttm_core": 797.81,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 0.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 797.81,
+  "eps_basis": "core_ttm",
+  "ke": 0.112,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.112,
+    "g": 0.028,
+    "wacc": 0.101434
+  },
+  "fv": {
+    "bear": 11900,
+    "base": 18900,
+    "bull": 27300,
+    "severe": 8600
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 của StockVN v2.2 cho mô hình DCF 2 giai đoạn.",
+  "fv_used_for_signal": "base",
+  "z_score": 3.8653,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.210714,
+    "x2": 0.077381,
+    "x3": 0.06131,
+    "x4": 1.732143
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu",
+      "base": 0.095,
+      "kich_ban": 0.055
+    },
+    {
+      "bien": "Biên EBIT mục tiêu",
+      "base": 0.195,
+      "kich_ban": 0.16
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu suy thoái",
+      "base": 0.095,
+      "kich_ban": 0.025
+    },
+    {
+      "bien": "WACC căng thẳng",
+      "base": 0.1014,
+      "kich_ban": 0.1214
+    }
+  ],
+  "invalidation_threshold": 8600,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/GVR_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/GVR_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/GVR_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/GVR_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/GVR_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.9]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

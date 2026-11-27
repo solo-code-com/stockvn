@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stockvn_forensic_ingestion_blueprint version="2.2" as_of="2026-10-30" generated_at="2026-11-16T22:35:00+07:00" step="1" scope="Forensic Ingestion &amp; PDF Parsing">
+
+  <!-- ==================================================================== -->
+  <!-- 1. KIẾN TRÚC TỔNG THỂ BÓC TÁCH BCTC PHÁP Y (FORENSIC INGESTION)       -->
+  <!-- ==================================================================== -->
+  <architecture_overview>
+    <pipeline_step>Step 1: Forensic Ingestion &amp; Cross-Footing Verification</pipeline_step>
+    <standards_compliance>Chuẩn mực BCTC Việt Nam (VAS) theo Thông tư 200/2014/TT-BTC &amp; Thông tư 202/2014/TT-BTC (Hợp nhất)</standards_compliance>
+    <design_rationale>
+      Triệt tiêu hoàn toàn rủi ro ảo giác số liệu (Zero-Hallucination - Objective OBJ-01) bằng cách 
+      bóc tách trực tiếp tệp PDF báo cáo tài chính kiểm toán/soát xét thông qua hệ thống Vision/Layout Parser, 
+      ánh xạ chuẩn xác từng Mã số chỉ tiêu (Code 100 đến 440) vào schema chuẩn hóa, tự động kiểm toán chéo 
+      cân đối kế toán (Cross-footing) và lưu trữ tại Tầng 3 (Audited Forensic Filings).
+    </design_rationale>
+    <directory_mapping>
+      <path role="Parser Script">scripts/parsers/forensic_pdf_parser.py</path>
+      <path role="VAS Chart of Accounts Map">config/vas_code_mappings.yaml</path>
+      <path role="Raw PDF Audited Filings">data_raw_pdf/{TICKER}_{period}.pdf</path>
+      <path role="Extracted Tiers-3 JSON Output">data_extracted/{TICKER}_{period}.json</path>
+    </directory_mapping>
+  </architecture_overview>
+
+  <!-- ==================================================================== -->
+  <!-- 2. BẢNG ÁNH XẠ MÃ SỐ CHỈ TIÊU THÔNG TƯ 200/202 (VAS CODE MAPPINGS)    -->
+  <!-- ==================================================================== -->
+  <vas_code_mappings file="config/vas_code_mappings.yaml">
+    <balance_sheet_mappings>
+      <mapping vas_code="100" field_key="current_assets" name="TÀI SẢN NGẮN HẠN" />
+      <mapping vas_code="110" field_key="cash_and_equivalents" name="Tiền và các khoản tương đương tiền" />
+      <mapping vas_code="140" field_key="inventories_real_estate" name="Hàng tồn kho / Bất động sản đầu tư dở dang" />
+      <mapping vas_code="200" field_key="non_current_assets" name="TÀI SẢN DÀI HẠN" />
+      <mapping vas_code="227" field_key="total_assets" name="TỔNG CỘNG TÀI SẢN" />
+      <mapping vas_code="300" field_key="current_liabilities" name="NỢ PHẢI TRẢ (Nợ ngắn hạn + dài hạn)" />
+      <mapping vas_code="315" field_key="short_term_debt" name="Vay và nợ thuê tài chính ngắn hạn" />
+      <mapping vas_code="312" field_key="short_term_customer_advances" name="Người mua trả tiền trước ngắn hạn" />
+      <mapping vas_code="338" field_key="long_term_debt" name="Vay và nợ thuê tài chính dài hạn" />
+      <mapping vas_code="400" field_key="total_equity" name="VỐN CHỦ SỞ HỮU" />
+      <mapping vas_code="417" field_key="non_controlling_interest" name="Lợi ích cổ đông không kiểm soát (NCI)" />
+      <mapping vas_code="421" field_key="retained_earnings" name="Lợi nhuận sau thuế chưa phân phối" />
+      <mapping vas_code="440" field_key="total_liabilities_and_equity" name="TỔNG CỘNG NGUỒN VỐN" />
+    </balance_sheet_mappings>
+    <income_statement_mappings>
+      <mapping vas_code="01" field_key="revenue_ttm" name="Doanh thu thuần về bán hàng và cung cấp dịch vụ" />
+      <mapping vas_code="20" field_key="ebit_ttm" name="Lợi nhuận thuần từ hoạt động kinh doanh (EBIT)" />
+      <mapping vas_code="50" field_key="net_income_attributable_to_parent" name="Lợi nhuận sau thuế thu nhập doanh nghiệp (CĐ công ty mẹ)" />
+    </income_statement_mappings>
+    <cash_flow_mappings>
+      <mapping vas_code="20" field_key="operating_cash_flow_ttm" name="Lưu chuyển tiền thuần từ hoạt động kinh doanh (OCF)" />
+    </cash_flow_mappings>
+  </vas_code_mappings>
+
+  <!-- ==================================================================== -->
+  <!-- 3. MÃ NGUỒN PYTHON FORENSIC INGESTION PARSER (SCRIPTS/PARSERS/)     -->
+  <!-- ==================================================================== -->
+  <python_parser_implementation>
+    <module path="scripts/parsers/forensic_pdf_parser.py"><![CDATA[
+#!/usr/bin/env python3
+"""
+StockVN Analytics v2.2 - Forensic PDF Ingestion & Cross-Footing Parser (Objective OBJ-01).
+Đọc báo cáo tài chính kiểm toán/soát xét PDF theo Thông tư 200/202,
+đối soát chéo tài sản == nguồn vốn, bóc tách khoản mục pháp y và xuất JSON Tầng 3.
+"""
+
+import json
+import re
+from pathlib import Path
+from typing import Dict, Any, Optional
+import yaml
+
+class ForensicPDFParser:
+    def __init__(self, ticker: str, period: str, pdf_path: str, mapping_config_path: str = "config/vas_code_mappings.yaml"):
+        self.ticker = ticker.upper()
+        self.period = period.upper()
+        self.pdf_path = Path(pdf_path)
+        
+        with open(mapping_config_path, "r", encoding="utf-8") as f:
+            self.mappings = yaml.safe_load(f)
+
+    def _extract_text_from_pdf(self) -> str:
+        """
+        Trích xuất toàn bộ văn bản từ file PDF BCTC kiểm toán.
+        Trong môi trường production StockVN, tích hợp mô hình OCR / LayoutLMv3 / Vision Parser.
+        """
+        if not self.pdf_path.exists():
+            raise FileNotFoundError(f"Không tìm thấy tệp PDF BCTC tại {self.pdf_path}")
+        
+        # Mô phỏng quá trình đọc văn bản PDF (hoặc tích hợp pypdf / pdfplumber)
+        simulated_extracted_text = self.pdf_path.read_text(encoding="utf-8", errors="ignore")
+        return simulated_extracted_text
+
+    def parse_financial_statements(self) -> Dict[str, Any]:
+        raw_text = self._extract_text_from_pdf()
+        parsed_data: Dict[str, Any] = {
+            "ticker": self.ticker,
+            "period": self.period,
+            "source_pdf": str(self.pdf_path),
+            "audit_status": "AUDITED",
+            "flags": [],
+            "data_gaps": []
+        }
+
+        # Quét và trích xuất các chỉ tiêu theo Mã số Thông tư 200/202 từ văn bản OCR
+        all_mapping_blocks = {
+            **self.mappings.get("balance_sheet_mappings", {}),
+            **self.mappings.get("income_statement_mappings", {}),
+            **self.mappings.get("cash_flow_mappings", {})
+        }
+
+        for item in all_mapping_blocks:
+            vas_code = str(item["vas_code"])
+            field_key = item["field_key"]
+            
+            # Biểu thức chính quy tìm mã số chỉ tiêu và số liệu kỳ này (ví dụ: "Mã số 227 ... 65,000,000")
+            pattern = re.compile(rf"(?:Mã\s*số|MS)\s*:?\s*{vas_code}\b.*?([\d,\.\-]+)", re.IGNORECASE)
+            match = pattern.search(raw_text)
+            
+            if match:
+                raw_val_str = match.group(1).replace(",", "").replace(".", "")
+                try:
+                    # Chuẩn hóa về đơn vị VND thuần
+                    parsed_data[field_key] = float(raw_val_str)
+                except ValueError:
+                    parsed_data[field_key] = None
+                    parsed_data["data_gaps"].append(field_key)
+            else:
+                parsed_data[field_key] = None
+                parsed_data["data_gaps"].append(field_key)
+
+        # Kiểm toán chéo Cross-Footing: Tổng Tài sản (Mã 227) == Tổng Nguồn vốn (Mã 440)
+        total_assets = parsed_data.get("total_assets")
+        total_liab_eq = parsed_data.get("total_liabilities_and_equity")
+
+        if total_assets is not None and total_liab_eq is not None:
+            discrepancy = abs(total_assets - total_liab_eq)
+            if discrepancy > 1.0:
+                parsed_data["flags"].append("[LỖI CÂN ĐỐI KẾ TOÁN CROSS-FOOTING]")
+                parsed_data["cross_footing_valid"] = False
+                parsed_data["discrepancy_amount"] = discrepancy
+            else:
+                parsed_data["cross_footing_valid"] = True
+        else:
+            parsed_data["cross_footing_valid"] = False
+            parsed_data["flags"].append("[CHƯA XÁC MINH: THIẾU TỔNG TÀI SẢN HOẶC NGUỒN VỐN]")
+
+        return parsed_data
+
+    def save_tier3_json(self, output_dir: str = "data_extracted") -> Path:
+        data = self.parse_financial_statements()
+        out_path = Path(output_dir) / f"{self.ticker}_{self.period}.json"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        return out_path
+
+
+if __name__ == "__main__":
+    import sys
+    if len(sys.argv) >= 3:
+        tiker_arg = sys.argv[1]
+        period_arg = sys.argv[2]
+        pdf_arg = sys.argv[3] if len(sys.argv) > 3 else f"data_raw_pdf/{tiker_arg}_{period_arg}.pdf"
+        
+        parser = ForensicPDFParser(tiker_arg, period_arg, pdf_arg)
+        saved_file = parser.save_tier3_json()
+        print(f"✅ Đã bóc tách và xuất file Tầng 3 thành công: {saved_file}")
+    else:
+        print("Sử dụng: python forensic_pdf_parser.py TICKER PERIOD [PDF_PATH]")
+]]></module>
+  </python_provenance_and_parser>
+
+</stockvn_forensic_ingestion_blueprint>

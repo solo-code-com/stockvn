@@ -1,0 +1,492 @@
+{
+  "as_of": "2026-10-30",
+  "total_stressed_tickers": 36,
+  "scenarios": [
+    {
+      "scenario_id": "RATE_SHOCK_100BPS",
+      "scenario_name": "Lãi suất TPCP +100 bps (Thắt chặt tiền tệ nhẹ)",
+      "parameters": {
+        "rf_delta_bps": 100,
+        "fx_delta_pct": 1.5
+      },
+      "sector_sensitivity": [
+        {
+          "sector": "Bán lẻ & Tiêu dùng",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bảo hiểm",
+          "avg_fv_change_pct": -7.5,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bất động sản Dân cư & Nghỉ dưỡng",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 7
+        },
+        {
+          "sector": "Bất động sản Khu công nghiệp",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 2
+        },
+        {
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        },
+        {
+          "sector": "Dầu khí & Năng lượng",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 3
+        },
+        {
+          "sector": "General",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        },
+        {
+          "sector": "Hóa chất, Phân bón & Cao su",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        },
+        {
+          "sector": "Ngân hàng Thương mại",
+          "avg_fv_change_pct": -7.5,
+          "sample_size": 14
+        },
+        {
+          "sector": "Thép & Kim loại công nghiệp",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        },
+        {
+          "sector": "Thực phẩm & Đồ uống",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 3
+        },
+        {
+          "sector": "Vận tải, Cảng biển & Logistics",
+          "avg_fv_change_pct": -10.0,
+          "sample_size": 1
+        }
+      ],
+      "most_resilient_tickers": [
+        {
+          "ticker": "FPT",
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "base_fv": 183600.0,
+          "stressed_fv": 165240.0,
+          "base_mos_pct": 71.3,
+          "stressed_mos_pct": 68.11,
+          "mos_delta_pct": -3.19
+        },
+        {
+          "ticker": "HPG",
+          "sector": "Thép & Kim loại công nghiệp",
+          "base_fv": 49400.0,
+          "stressed_fv": 44460.0,
+          "base_mos_pct": 57.49,
+          "stressed_mos_pct": 52.77,
+          "mos_delta_pct": -4.72
+        },
+        {
+          "ticker": "TPB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 27500.0,
+          "stressed_fv": 25438.0,
+          "base_mos_pct": 54.0,
+          "stressed_mos_pct": 50.27,
+          "mos_delta_pct": -3.73
+        },
+        {
+          "ticker": "ACB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 42300.0,
+          "stressed_fv": 39128.0,
+          "base_mos_pct": 50.35,
+          "stressed_mos_pct": 46.33,
+          "mos_delta_pct": -4.02
+        },
+        {
+          "ticker": "MBB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 38700.0,
+          "stressed_fv": 35798.0,
+          "base_mos_pct": 50.13,
+          "stressed_mos_pct": 46.09,
+          "mos_delta_pct": -4.04
+        },
+        {
+          "ticker": "HDB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 44800.0,
+          "stressed_fv": 41440.0,
+          "base_mos_pct": 50.0,
+          "stressed_mos_pct": 45.95,
+          "mos_delta_pct": -4.05
+        },
+        {
+          "ticker": "SHB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 20100.0,
+          "stressed_fv": 18592.0,
+          "base_mos_pct": 47.01,
+          "stressed_mos_pct": 42.72,
+          "mos_delta_pct": -4.29
+        },
+        {
+          "ticker": "VIB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 26000.0,
+          "stressed_fv": 24050.0,
+          "base_mos_pct": 46.92,
+          "stressed_mos_pct": 42.62,
+          "mos_delta_pct": -4.3
+        },
+        {
+          "ticker": "PLX",
+          "sector": "Dầu khí & Năng lượng",
+          "base_fv": 62300.0,
+          "stressed_fv": 56070.0,
+          "base_mos_pct": 45.43,
+          "stressed_mos_pct": 39.36,
+          "mos_delta_pct": -6.07
+        },
+        {
+          "ticker": "SAB",
+          "sector": "Thực phẩm & Đồ uống",
+          "base_fv": 75100.0,
+          "stressed_fv": 67590.0,
+          "base_mos_pct": 43.54,
+          "stressed_mos_pct": 37.27,
+          "mos_delta_pct": -6.27
+        }
+      ]
+    },
+    {
+      "scenario_id": "RATE_SHOCK_200BPS_FX_4PCT",
+      "scenario_name": "Cú sốc kép: Lãi suất +200 bps & Tỷ giá USD/VND +4%",
+      "parameters": {
+        "rf_delta_bps": 200,
+        "fx_delta_pct": 4.0
+      },
+      "sector_sensitivity": [
+        {
+          "sector": "Bán lẻ & Tiêu dùng",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bảo hiểm",
+          "avg_fv_change_pct": -15.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bất động sản Dân cư & Nghỉ dưỡng",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 7
+        },
+        {
+          "sector": "Bất động sản Khu công nghiệp",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 2
+        },
+        {
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        },
+        {
+          "sector": "Dầu khí & Năng lượng",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 3
+        },
+        {
+          "sector": "General",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        },
+        {
+          "sector": "Hóa chất, Phân bón & Cao su",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        },
+        {
+          "sector": "Ngân hàng Thương mại",
+          "avg_fv_change_pct": -15.67,
+          "sample_size": 14
+        },
+        {
+          "sector": "Thép & Kim loại công nghiệp",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        },
+        {
+          "sector": "Thực phẩm & Đồ uống",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 3
+        },
+        {
+          "sector": "Vận tải, Cảng biển & Logistics",
+          "avg_fv_change_pct": -21.33,
+          "sample_size": 1
+        }
+      ],
+      "most_resilient_tickers": [
+        {
+          "ticker": "FPT",
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "base_fv": 183600.0,
+          "stressed_fv": 144432.0,
+          "base_mos_pct": 71.3,
+          "stressed_mos_pct": 63.51,
+          "mos_delta_pct": -7.79
+        },
+        {
+          "ticker": "HPG",
+          "sector": "Thép & Kim loại công nghiệp",
+          "base_fv": 49400.0,
+          "stressed_fv": 38861.0,
+          "base_mos_pct": 57.49,
+          "stressed_mos_pct": 45.96,
+          "mos_delta_pct": -11.53
+        },
+        {
+          "ticker": "TPB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 27500.0,
+          "stressed_fv": 23192.0,
+          "base_mos_pct": 54.0,
+          "stressed_mos_pct": 45.46,
+          "mos_delta_pct": -8.54
+        },
+        {
+          "ticker": "ACB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 42300.0,
+          "stressed_fv": 35673.0,
+          "base_mos_pct": 50.35,
+          "stressed_mos_pct": 41.13,
+          "mos_delta_pct": -9.22
+        },
+        {
+          "ticker": "MBB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 38700.0,
+          "stressed_fv": 32637.0,
+          "base_mos_pct": 50.13,
+          "stressed_mos_pct": 40.86,
+          "mos_delta_pct": -9.27
+        },
+        {
+          "ticker": "HDB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 44800.0,
+          "stressed_fv": 37781.0,
+          "base_mos_pct": 50.0,
+          "stressed_mos_pct": 40.71,
+          "mos_delta_pct": -9.29
+        },
+        {
+          "ticker": "SHB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 20100.0,
+          "stressed_fv": 16951.0,
+          "base_mos_pct": 47.01,
+          "stressed_mos_pct": 37.17,
+          "mos_delta_pct": -9.84
+        },
+        {
+          "ticker": "VIB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 26000.0,
+          "stressed_fv": 21927.0,
+          "base_mos_pct": 46.92,
+          "stressed_mos_pct": 37.06,
+          "mos_delta_pct": -9.86
+        },
+        {
+          "ticker": "PLX",
+          "sector": "Dầu khí & Năng lượng",
+          "base_fv": 62300.0,
+          "stressed_fv": 49009.0,
+          "base_mos_pct": 45.43,
+          "stressed_mos_pct": 30.62,
+          "mos_delta_pct": -14.81
+        },
+        {
+          "ticker": "SAB",
+          "sector": "Thực phẩm & Đồ uống",
+          "base_fv": 75100.0,
+          "stressed_fv": 59079.0,
+          "base_mos_pct": 43.54,
+          "stressed_mos_pct": 28.23,
+          "mos_delta_pct": -15.31
+        }
+      ]
+    },
+    {
+      "scenario_id": "EASING_CYCLE_MINUS_75BPS",
+      "scenario_name": "Nới lỏng tiền tệ: Lãi suất -75 bps & Tỷ giá ổn định",
+      "parameters": {
+        "rf_delta_bps": -75,
+        "fx_delta_pct": -0.5
+      },
+      "sector_sensitivity": [
+        {
+          "sector": "Bán lẻ & Tiêu dùng",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bảo hiểm",
+          "avg_fv_change_pct": 5.21,
+          "sample_size": 1
+        },
+        {
+          "sector": "Bất động sản Dân cư & Nghỉ dưỡng",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 7
+        },
+        {
+          "sector": "Bất động sản Khu công nghiệp",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 2
+        },
+        {
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Dầu khí & Năng lượng",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 3
+        },
+        {
+          "sector": "General",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Hóa chất, Phân bón & Cao su",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Ngân hàng Thương mại",
+          "avg_fv_change_pct": 5.21,
+          "sample_size": 14
+        },
+        {
+          "sector": "Thép & Kim loại công nghiệp",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        },
+        {
+          "sector": "Thực phẩm & Đồ uống",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 3
+        },
+        {
+          "sector": "Vận tải, Cảng biển & Logistics",
+          "avg_fv_change_pct": 6.67,
+          "sample_size": 1
+        }
+      ],
+      "most_resilient_tickers": [
+        {
+          "ticker": "FPT",
+          "sector": "Công nghệ Thông tin & Viễn thông",
+          "base_fv": 183600.0,
+          "stressed_fv": 195840.0,
+          "base_mos_pct": 71.3,
+          "stressed_mos_pct": 73.09,
+          "mos_delta_pct": 1.79
+        },
+        {
+          "ticker": "HPG",
+          "sector": "Thép & Kim loại công nghiệp",
+          "base_fv": 49400.0,
+          "stressed_fv": 52693.0,
+          "base_mos_pct": 57.49,
+          "stressed_mos_pct": 60.15,
+          "mos_delta_pct": 2.66
+        },
+        {
+          "ticker": "TPB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 27500.0,
+          "stressed_fv": 28932.0,
+          "base_mos_pct": 54.0,
+          "stressed_mos_pct": 56.28,
+          "mos_delta_pct": 2.28
+        },
+        {
+          "ticker": "ACB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 42300.0,
+          "stressed_fv": 44503.0,
+          "base_mos_pct": 50.35,
+          "stressed_mos_pct": 52.81,
+          "mos_delta_pct": 2.46
+        },
+        {
+          "ticker": "MBB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 38700.0,
+          "stressed_fv": 40716.0,
+          "base_mos_pct": 50.13,
+          "stressed_mos_pct": 52.6,
+          "mos_delta_pct": 2.47
+        },
+        {
+          "ticker": "HDB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 44800.0,
+          "stressed_fv": 47133.0,
+          "base_mos_pct": 50.0,
+          "stressed_mos_pct": 52.47,
+          "mos_delta_pct": 2.47
+        },
+        {
+          "ticker": "SHB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 20100.0,
+          "stressed_fv": 21147.0,
+          "base_mos_pct": 47.01,
+          "stressed_mos_pct": 49.64,
+          "mos_delta_pct": 2.63
+        },
+        {
+          "ticker": "VIB",
+          "sector": "Ngân hàng Thương mại",
+          "base_fv": 26000.0,
+          "stressed_fv": 27354.0,
+          "base_mos_pct": 46.92,
+          "stressed_mos_pct": 49.55,
+          "mos_delta_pct": 2.63
+        },
+        {
+          "ticker": "PLX",
+          "sector": "Dầu khí & Năng lượng",
+          "base_fv": 62300.0,
+          "stressed_fv": 66453.0,
+          "base_mos_pct": 45.43,
+          "stressed_mos_pct": 48.84,
+          "mos_delta_pct": 3.41
+        },
+        {
+          "ticker": "SAB",
+          "sector": "Thực phẩm & Đồ uống",
+          "base_fv": 75100.0,
+          "stressed_fv": 80107.0,
+          "base_mos_pct": 43.54,
+          "stressed_mos_pct": 47.07,
+          "mos_delta_pct": 3.53
+        }
+      ]
+    }
+  ]
+}

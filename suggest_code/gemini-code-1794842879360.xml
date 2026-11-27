@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stockvn_verification_and_compliance_suite version="2.2" as_of="2026-10-30" generated_at="2026-11-16T22:25:00+07:00" target_milestone="M-03">
+
+  <!-- ==================================================================== -->
+  <!-- 1. MA TRẬN BAO PHỦ KIỂM THỬ (TEST COVERAGE & RULE TRACEABILITY)      -->
+  <!-- ==================================================================== -->
+  <verification_matrix>
+    <test_case id="TC-R01-A" rule="R-01" engine="ALL" description="Thiếu trường dữ liệu BCTC bắt buộc phải gắn cờ [CHƯA XÁC MINH] và khóa tín hiệu." />
+    <test_case id="TC-R01-B" rule="R-01" engine="ALL" description="Lệch cân đối kế toán (Tổng Tài sản != Tổng Nguồn vốn) phải kích hoạt BALANCE_SHEET_MISMATCH." />
+    <test_case id="TC-R02-A" rule="R-02" engine="ALL" description="Tính BVPS bắt buộc trừ Lợi ích cổ đông không kiểm soát (NCI) khỏi Tổng VCSH hợp nhất." />
+    <test_case id="TC-R03-A" rule="R-03" engine="DCF/RE" description="Bóc tách Core Earnings loại bỏ lãi đột biến M&amp;A và khấu trừ Quỹ khen thưởng phúc lợi + ESOP." />
+    <test_case id="TC-R04-A" rule="R-04" engine="ALL" description="Định giá 4 kịch bản đảm bảo thứ tự bất biến: Bull &gt; Base &gt; Bear &gt; Severe." />
+    <test_case id="TC-R05-A" rule="R-05" engine="BANK" description="Ngân hàng tuyệt đối có z_double_prime == None và định giá bằng CAMEL/CAR + RI/P/B." />
+    <test_case id="TC-R05-B" rule="R-05" engine="DCF/RE" description="Doanh nghiệp SX/TM/BĐS tính đúng Altman Z''-Score 4 biến và Sloan Accrual Ratio." />
+    <test_case id="TC-R06-A" rule="R-06" engine="ALL" description="Kích hoạt khóa cứng tín hiệu khi phát sinh HIGH_LEVERAGE_RISK hoặc ACCOUNTING_ACCRUAL_WARNING." />
+    <test_case id="TC-R07-A" rule="R-07" engine="ALL" description="Cổ phiếu có Close &lt; MA50 dù MOS &gt; 25% vẫn bị chặn tín hiệu tích cực kèm PRICE_BELOW_MA50." />
+    <test_case id="TC-M03-A" rule="OBJ-05" engine="LINTER" description="Phát hiện và chặn 100% từ khóa phím hàng, cam kết lợi nhuận hoặc thuật ngữ phong thủy/tử vi." />
+  </verification_matrix>
+
+  <!-- ==================================================================== -->
+  <!-- 2. BỘ PYTEST KIỂM ĐỊNH 3 ENGINE ĐỊNH GIÁ (TESTS/TEST_ENGINES.PY)      -->
+  <!-- ==================================================================== -->
+  <pytest_suite path="tests/test_valuation_engines.py"><![CDATA[
+import pytest
+from scripts.engines.dcf_fcff_engine import NonFinancialDCFEngine
+from scripts.engines.bank_ri_pb_engine import CommercialBankValuationEngine
+from scripts.engines.re_rnav_pb_engine import RealEstateRNAVEngine
+
+# -------------------------------------------------------------------------
+# FIXTURES: DỮ LIỆU GIẢ LẬP CHUẨN KIỂM TOÁN CHO 3 ARCHETYPES
+# -------------------------------------------------------------------------
+
+@pytest.fixture
+def macro_config():
+    return {
+        "as_of_date": "2026-10-30",
+        "risk_free_rate_rf": 0.028,
+        "equity_risk_premium_erp": 0.075,
+        "standard_corporate_tax": 0.200,
+        "customer_advance_embedded_margin": 0.250
+    }
+
+@pytest.fixture
+def fpt_mock_setup():
+    cfg = {
+        "forensic_adjustments": {
+            "deduct_nci_from_equity": True,
+            "strip_non_operating_gains": True,
+            "bonus_welfare_fund_haircut": 0.085,
+            "esop_annual_dilution_rate": 0.005
+        },
+        "cost_of_capital": {
+            "beta": 0.95,
+            "pre_tax_cost_of_debt": 0.055,
+            "target_debt_to_capital": 0.15,
+            "effective_tax_rate": 0.155
+        },
+        "dcf_parameters": {
+            "stage1_years": 5,
+            "stage2_years": 5,
+            "terminal_growth_g": 0.040,
+            "reinvestment_efficiency_sales_to_capital": 2.40,
+            "scenarios": {
+                "base":   {"rev_cagr_s1": 0.185, "rev_cagr_s2": 0.130, "target_ebit_margin": 0.195, "wacc_shift": 0.000},
+                "bull":   {"rev_cagr_s1": 0.220, "rev_cagr_s2": 0.155, "target_ebit_margin": 0.210, "wacc_shift": -0.005},
+                "bear":   {"rev_cagr_s1": 0.140, "rev_cagr_s2": 0.100, "target_ebit_margin": 0.175, "wacc_shift": 0.010},
+                "severe": {"rev_cagr_s1": 0.100, "rev_cagr_s2": 0.070, "target_ebit_margin": 0.155, "wacc_shift": 0.020}
+            }
+        },
+        "risk_thresholds": {
+            "invalidation_ebit_margin": 0.150,
+            "max_sloan_ratio": 0.100,
+            "min_z_double_prime": 2.60
+        }
+    }
+    filing = {
+        "total_assets": 65000e9,
+        "total_liabilities_and_equity": 65000e9,
+        "total_equity": 35000e9,
+        "non_controlling_interest": 5000e9,  # VCSH cổ đông mẹ thực = 30,000 tỷ
+        "current_assets": 38000e9,
+        "current_liabilities": 22000e9,
+        "retained_earnings": 14000e9,
+        "revenue_ttm": 58000e9,
+        "ebit_ttm": 11000e9,
+        "net_income_attributable_to_parent": 8000e9,
+        "non_operating_one_off_gains_after_tax": 500e9,  # Lãi bất thường cần loại bỏ
+        "operating_cash_flow_ttm": 9200e9,
+        "cash_and_equivalents": 18000e9,
+        "total_debt": 9000e9
+    }
+    market = {
+        "close_price": 115000.0,
+        "ma50_price": 110000.0,
+        "shares_outstanding": 1460e6
+    }
+    return cfg, filing, market
+
+@pytest.fixture
+def vcb_mock_setup():
+    cfg = {
+        "forensic_adjustments": {
+            "deduct_nci_from_equity": True,
+            "bonus_welfare_fund_haircut": 0.110
+        },
+        "camel_thresholds": {
+            "min_car": 0.090,
+            "max_adjusted_npl": 0.020,
+            "min_llr_coverage": 1.50,
+            "min_casa": 0.32
+        },
+        "valuation_inputs": {
+            "beta": 0.85,
+            "terminal_growth_g": 0.045,
+            "explicit_forecast_years": 5,
+            "scenarios": {
+                "base":   {"sustainable_roe": 0.185, "credit_cost_bps": 65,  "ke_shift": 0.000},
+                "bull":   {"sustainable_roe": 0.205, "credit_cost_bps": 45,  "ke_shift": -0.005},
+                "bear":   {"sustainable_roe": 0.155, "credit_cost_bps": 110, "ke_shift": 0.010},
+                "severe": {"sustainable_roe": 0.125, "credit_cost_bps": 160, "ke_shift": 0.020}
+            }
+        }
+    }
+    filing = {
+        "total_assets": 1950000e9,
+        "total_liabilities_and_equity": 1950000e9,
+        "total_equity": 185000e9,
+        "non_controlling_interest": 1000e9,
+        "net_income_attributable_to_parent": 34000e9,
+        "car_ratio": 0.118,
+        "npl_ratio_reported": 0.012,
+        "group2_special_mention_ratio": 0.008,
+        "vamc_net_ratio": 0.0,
+        "llr_loan_loss_reserve_ratio": 2.15,
+        "casa_ratio": 0.34
+    }
+    market = {
+        "close_price": 82000.0,
+        "ma50_price": 80000.0,
+        "shares_outstanding": 5589e6
+    }
+    return cfg, filing, market
+
+@pytest.fixture
+def nlg_mock_setup():
+    cfg = {
+        "forensic_adjustments": {
+            "deduct_nci_from_equity": True,
+            "bonus_welfare_fund_haircut": 0.035,
+            "esop_annual_dilution_rate": 0.008,
+            "stalled_inventory_haircut": 0.120,
+            "other_receivables_provision_rate": 0.050
+        },
+        "cost_of_capital": {
+            "beta": 1.15,
+            "pre_tax_cost_of_debt": 0.075,
+            "target_debt_to_capital": 0.30
+        },
+        "forensic_thresholds": {
+            "max_net_debt_to_equity": 0.45,
+            "min_cash_to_short_term_debt": 1.00,
+            "min_pre_sales_to_inventory": 0.18,
+            "min_z_double_prime": 2.20
+        },
+        "project_pipeline": [
+            {"id": "NLG-01", "name": "Southgate", "ownership_stake": 0.50, "legal_status": "CLEAR_HANDOVER", "base_npv_bn_vnd": 6200},
+            {"id": "NLG-02", "name": "Waterpoint GĐ2", "ownership_stake": 1.00, "legal_status": "IN_PROGRESS_1_500", "base_npv_bn_vnd": 7800},
+            {"id": "NLG-03", "name": "Izumi City", "ownership_stake": 0.651, "legal_status": "IN_PROGRESS_1_500", "base_npv_bn_vnd": 6900},
+            {"id": "NLG-04", "name": "Mizuki & Akari", "ownership_stake": 0.75, "legal_status": "CLEAR_HANDOVER", "base_npv_bn_vnd": 5100}
+        ],
+        "scenarios": {
+            "base":   {"rnav_discount": 0.15, "wacc_shift": 0.000, "delay_years": 0.0, "target_adj_pb": 1.55},
+            "bull":   {"rnav_discount": 0.05, "wacc_shift": -0.008, "delay_years": 0.0, "target_adj_pb": 1.90},
+            "bear":   {"rnav_discount": 0.30, "wacc_shift": 0.015, "delay_years": 1.0, "target_adj_pb": 1.15},
+            "severe": {"rnav_discount": 0.45, "wacc_shift": 0.025, "delay_years": 2.0, "target_adj_pb": 0.90}
+        }
+    }
+    filing = {
+        "total_assets": 29500e9,
+        "total_liabilities_and_equity": 29500e9,
+        "total_equity": 13500e9,
+        "non_controlling_interest": 4100e9,  # NCI đối tác Nhật tại SPV rất lớn
+        "current_assets": 25000e9,
+        "current_liabilities": 11000e9,
+        "retained_earnings": 3800e9,
+        "ebit_ttm": 1250e9,
+        "net_income_attributable_to_parent": 620e9,
+        "operating_cash_flow_ttm": 850e9,
+        "cash_and_equivalents": 4200e9,
+        "short_term_debt": 2800e9,
+        "long_term_debt": 3100e9,
+        "inventories_real_estate": 18200e9,
+        "short_term_customer_advances": 4100e9,
+        "other_receivables_bcc": 950e9
+    }
+    market = {
+        "close_price": 36500.0,
+        "ma50_price": 35000.0,
+        "shares_outstanding": 384.7e6
+    }
+    return cfg, filing, market
+
+
+# -------------------------------------------------------------------------
+# 1. KIỂM ĐỊNH QUY TẮC R-01: ZERO SPECULATION & CROSS-FOOTING
+# -------------------------------------------------------------------------
+
+def test_r01_missing_filing_data_locks_signal(macro_config, fpt_mock_setup):
+    cfg, filing, market = fpt_mock_setup
+    del filing["operating_cash_flow_ttm"]  # Giả lập thiếu dòng tiền kinh doanh OCF
+
+    engine = NonFinancialDCFEngine("FPT", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert "[CHƯA XÁC MINH]" in res.flags
+    assert "UNVERIFIED_FILING_DATA" in res.gate_reasons
+    assert res.fair_value_base is None
+    assert res.signal_stance == "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+
+
+def test_r01_balance_sheet_cross_footing_mismatch(macro_config, fpt_mock_setup):
+    cfg, filing, market = fpt_mock_setup
+    filing["total_assets"] = 65500e9  # Lệch 500 tỷ so với Tổng Nguồn vốn
+
+    engine = NonFinancialDCFEngine("FPT", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert "[LỖI CÂN ĐỐI KẾ TOÁN CROSS-FOOTING]" in res.flags
+    assert "BALANCE_SHEET_MISMATCH" in res.gate_reasons
+    assert res.fair_value_base is None
+
+
+# -------------------------------------------------------------------------
+# 2. KIỂM ĐỊNH QUY TẮC R-02 & R-03: TRỪ NCI KHỎI BVPS VÀ LỌC CORE EARNINGS
+# -------------------------------------------------------------------------
+
+def test_r02_strict_bvps_deducts_nci(macro_config, nlg_mock_setup):
+    cfg, filing, market = nlg_mock_setup
+    engine = RealEstateRNAVEngine("NLG", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    # Tổng VCSH = 13,500 tỷ, NCI = 4,100 tỷ -> VCSH mẹ = 9,400 tỷ / 384.7 triệu CP = 24,434.62 VND
+    expected_strict_bvps = round((13500e9 - 4100e9) / 384.7e6, 2)
+    naive_wrong_bvps = round(13500e9 / 384.7e6, 2)
+
+    assert res.bvps_strict == expected_strict_bvps
+    assert res.bvps_strict < naive_wrong_bvps
+
+
+def test_r03_core_earnings_strips_one_off_and_welfare_fund(macro_config, fpt_mock_setup):
+    cfg, filing, market = fpt_mock_setup
+    engine = NonFinancialDCFEngine("FPT", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    # LNST mẹ (8000 tỷ) - Lãi đột biến (500 tỷ) = 7500 tỷ
+    # Trừ tiếp 8.5% quỹ KTPL và 0.5% pha loãng ESOP
+    expected_core_ni = (8000e9 - 500e9) * (1.0 - 0.085) * (1.0 - 0.005)
+    expected_eps = round(expected_core_ni / 1460e6, 2)
+
+    assert res.eps_core == expected_eps
+
+
+# -------------------------------------------------------------------------
+# 3. KIỂM ĐỊNH QUY TẮC R-04 & R-05: TÍNH NHẤT QUÁN ĐỊNH GIÁ & PHÂN TÁCH ARCHETYPE
+# -------------------------------------------------------------------------
+
+def test_r04_four_scenarios_monotonic_order(macro_config, fpt_mock_setup):
+    cfg, filing, market = fpt_mock_setup
+    engine = NonFinancialDCFEngine("FPT", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert res.fair_value_bull > res.fair_value_base > res.fair_value_bear > res.fair_value_severe
+    assert res.invalidation_price == res.fair_value_severe
+
+
+def test_r05_bank_forbids_altman_z_and_uses_camel(macro_config, vcb_mock_setup):
+    cfg, filing, market = vcb_mock_setup
+    engine = CommercialBankValuationEngine("VCB", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert res.archetype == "BANK"
+    assert res.z_double_prime is None  # Tuyệt đối không tính Z''-Score cho ngân hàng
+    assert res.camel_score is not None and res.camel_score > 70.0
+    assert res.fair_value_base > 0
+
+
+# -------------------------------------------------------------------------
+# 4. KIỂM ĐỊNH QUY TẮC R-06 & R-07: SIGNAL GATE & MA50 TIMING FILTER
+# -------------------------------------------------------------------------
+
+def test_r06_high_sloan_accrual_locks_signal(macro_config, fpt_mock_setup):
+    cfg, filing, market = fpt_mock_setup
+    # Giả lập dòng tiền kinh doanh âm nặng khiến Sloan Ratio vượt trần 10%
+    filing["operating_cash_flow_ttm"] = -1500e9
+
+    engine = NonFinancialDCFEngine("FPT", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert "[CẢNH BÁO DỒN TÍCH SLOAN CAO]" in res.flags
+    assert "ACCOUNTING_ACCRUAL_WARNING" in res.gate_reasons
+    assert res.signal_stance == "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+
+
+def test_r06_real_estate_bond_liquidity_trap_locks_signal(macro_config, nlg_mock_setup):
+    cfg, filing, market = nlg_mock_setup
+    # Giả lập nợ ngắn hạn phình to gấp 5 lần tiền mặt (rủi ro vỡ nợ trái phiếu)
+    filing["cash_and_equivalents"] = 500e9
+    filing["short_term_debt"] = 6500e9
+
+    engine = RealEstateRNAVEngine("NLG", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert "[RỦI RO ÁP LỰC ĐÁO HẠN NỢ NGẮN HẠN / TRÁI PHIẾU]" in res.flags
+    assert "HIGH_LEVERAGE_RISK" in res.gate_reasons
+    assert res.signal_stance == "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+
+
+def test_r07_price_below_ma50_blocks_positive_signal(macro_config, nlg_mock_setup):
+    cfg, filing, market = nlg_mock_setup
+    market["close_price"] = 30000.0  # Rất rẻ (MOS cao) nhưng nằm dưới MA50 (35,000)
+    market["ma50_price"] = 35000.0
+
+    engine = RealEstateRNAVEngine("NLG", macro_config, cfg, filing, market)
+    res = engine.run_valuation()
+
+    assert res.mos_base_pct > 15.0
+    assert "PRICE_BELOW_MA50" in res.gate_reasons
+    assert res.signal_stance == "CHƯA CÓ TÍN HIỆU: THỊ GIÁ DƯỚI MA50"
+]]></pytest_suite>
+
+  <!-- ==================================================================== -->
+  <!-- 3. SCRIPT QUÉT TỪ VỰNG CẤM UBCKNN (SCRIPTS/COMPLIANCE_LINT.PY)       -->
+  <!-- ==================================================================== -->
+  <compliance_linter path="scripts/compliance_lint.py"><![CDATA[
+#!/usr/bin/env python3
+"""
+StockVN Analytics v2.2 - Legal Compliance & Template Cleansing Linter (OBJ-05 & Milestone M-03).
+Quét toàn bộ thư mục templates/, report/ và output/ để phát hiện và chặn:
+  1. Từ vựng khuyến nghị mua/bán chủ quan vi phạm quy định tư vấn chứng khoán UBCKNN.
+  2. Thuật ngữ phong thủy, tử vi, chiêm tinh tài chính trái chuẩn định lượng.
+  3. Nhãn tiếng Anh tĩnh còn sót trong templates/ (ví dụ: STRONG BUY, SELL NOW, TARGET PRICE).
+Hỗ trợ cờ --autofix để tự động chuẩn hóa các nhãn tĩnh trong templates/ về thuật ngữ định chế.
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+# Danh mục mẫu câu cấm tuyệt đối và từ thay thế chuẩn định chế (dùng cho --autofix ở M-03)
+PROHIBITED_PATTERNS: Dict[str, Tuple[re.Pattern, str, str]] = {
+    "SSC_BROKER_BUY_SELL": (
+        re.compile(
+            r"\b(khuyến\s+nghị\s+mua|khuyến\s+nghị\s+bán|mua\s+mạnh|bán\s+mạnh|múc\s+ngay|"
+            r"bắt\s+đáy\s+ngay|chốt\s+lời\s+ngay|cắt\s+lỗ\s+ngay|gom\s+hàng|xả\s+hàng|"
+            r"cam\s+kết\s+lợi\s+nhuận|bao\s+lãi|phím\s+hàng)\b",
+            re.IGNORECASE
+        ),
+        "Vi phạm chuẩn UBCKNN (OBJ-05): Chứa từ ngữ khuyến nghị giao dịch chủ quan.",
+        "THEO DÕI ĐỊNH LƯỢNG"
+    ),
+    "ENGLISH_LEGACY_LABELS": (
+        re.compile(
+            r"\b(STRONG\s+BUY|STRONG\s+SELL|BUY\s+NOW|SELL\s+NOW|ACCUMULATE|OUTPERFORM|"
+            r"UNDERPERFORM|TARGET\s+PRICE|CONVICTION\s+BUY)\b"
+        ),
+        "Cảnh báo Milestone M-03: Còn sót nhãn khuyến nghị tiếng Anh tĩnh trong template.",
+        "GIÁ TRỊ HỢP LÝ CƠ SỞ"
+    ),
+    "ESOTERIC_FENG_SHUI": (
+        re.compile(
+            r"\b(phong\s+thủy|tử\s+vi|ngũ\s+hành\s+xung\s+khắc|sao\s+chiếu\s+mệnh|"
+            r"hợp\s+mệnh|quẻ\s+kinh\s+dịch|chiêm\s+tinh)\b",
+            re.IGNORECASE
+        ),
+        "Vi phạm kỷ luật định lượng: Chứa thuật ngữ phong thủy / tử vi.",
+        "PHÂN VỊ ĐỊNH LƯỢNG"
+    )
+}
+
+SCAN_EXTENSIONS = {".html", ".jinja", ".j2", ".md", ".json", ".csv"}
+
+
+def scan_file(file_path: Path, autofix: bool = False) -> List[str]:
+    violations: List[str] = []
+    try:
+        content = file_path.read_text(encoding="utf-8")
+    except Exception as exc:
+        return [f"[ERROR] Không thể đọc file {file_path}: {exc}"]
+
+    lines = content.splitlines()
+    for line_idx, line in enumerate(lines, start=1):
+        for rule_code, (pattern, message, _) in PROHIBITED_PATTERNS.items():
+            for match in pattern.finditer(line):
+                bad_word = match.group(0)
+                violations.append(
+                    f"{file_path}:{line_idx} [{rule_code}] Phát hiện '{bad_word}' -> {message}"
+                )
+
+    if autofix and violations and file_path.suffix in {".html", ".jinja", ".j2"}:
+        cleaned_content = content
+        for _, (pattern, _, replacement) in PROHIBITED_PATTERNS.items():
+            cleaned_content = pattern.sub(replacement, cleaned_content)
+        file_path.write_text(cleaned_content, encoding="utf-8")
+
+    return violations
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="StockVN v2.2 UBCKNN Compliance & Template Linter")
+    parser.add_argument(
+        "--paths",
+        nargs="+",
+        default=["templates", "report", "output"],
+        help="Các thư mục cần quét kiểm định từ vựng"
+    )
+    parser.add_argument(
+        "--autofix",
+        action="store_true",
+        help="Tự động thay thế các nhãn tĩnh vi phạm trong thư mục templates/ (Milestone M-03)"
+    )
+    args = parser.parse_args()
+
+    all_violations: List[str] = []
+    scanned_files_count = 0
+
+    for base_dir in args.paths:
+        root = Path(base_dir)
+        if not root.exists():
+            continue
+        for file_path in root.rglob("*"):
+            if file_path.is_file() and file_path.suffix in SCAN_EXTENSIONS:
+                scanned_files_count += 1
+                file_violations = scan_file(file_path, autofix=args.autofix)
+                all_violations.extend(file_violations)
+
+    if all_violations and not args.autofix:
+        print(f"❌ COMPLIANCE LINT FAILED: Phát hiện {len(all_violations)} lỗi trên {scanned_files_count} files:")
+        for v in all_violations:
+            print(f"  - {v}")
+        return 1
+
+    if args.autofix and all_violations:
+        print(f"🛠️ AUTOFIX COMPLETED: Đã làm sạch {len(all_violations)} vị trí vi phạm. Vui lòng chạy lại không kèm --autofix để xác nhận.")
+        return 0
+
+    print(f"✅ COMPLIANCE LINT PASSED: 0 cảnh báo trên toàn bộ {scanned_files_count} files.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+]]></compliance_linter>
+
+  <!-- ==================================================================== -->
+  <!-- 4. SCRIPT KIỂM TOÁN ĐỐI SOÁT DOM HTML VS SSOT CSV (OBJ-01)           -->
+  <!-- ==================================================================== -->
+  <ssot_dom_auditor path="scripts/consistency_check.py"><![CDATA[
+#!/usr/bin/env python3
+"""
+StockVN Analytics v2.2 - Zero-Hallucination DOM vs SSOT CSV Auditor (OBJ-01).
+Đối chiếu 100% các thẻ HTML có thuộc tính kiểm toán:
+  <span data-vfi="FPT:fair_value_base">142,500</span>
+với giá trị gốc trong output/valuation_registry.csv.
+Sai lệch dù chỉ 0.01 đơn vị cũng lập tức chặn pipeline xuất bản.
+"""
+
+import csv
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+class VFIDOMParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.current_vfi_key: str | None = None
+        self.extracted_bindings: List[Tuple[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, str | None]]):
+        attr_dict = dict(attrs)
+        if "data-vfi" in attr_dict and attr_dict["data-vfi"]:
+            self.current_vfi_key = attr_dict["data-vfi"]
+
+    def handle_data(self, data: str):
+        if self.current_vfi_key is not None:
+            cleaned_text = data.strip()
+            if cleaned_text:
+                self.extracted_bindings.append((self.current_vfi_key, cleaned_text))
+
+    def handle_endtag(self, tag: str):
+        self.current_vfi_key = None
+
+
+def normalize_numeric_str(val_str: str) -> float | None:
+    """Chuyển chuỗi định dạng tiền tệ/phần trăm ('142,500', '+18.5%') về float thuần để so sánh."""
+    cleaned = re.sub(r"[,%\s+]", "", val_str)
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def load_ssot_registry(csv_path: Path) -> Dict[str, Dict[str, str]]:
+    registry: Dict[str, Dict[str, str]] = {}
+    with open(csv_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            registry[row["ticker"]] = row
+    return registry
+
+
+def audit_html_reports(ssot_csv: Path, report_dir: Path) -> int:
+    if not ssot_csv.exists():
+        print(f"❌ Không tìm thấy SSOT CSV tại {ssot_csv}")
+        return 1
+
+    ssot = load_ssot_registry(ssot_csv)
+    mismatches: List[str] = []
+    checked_tags = 0
+
+    for html_file in report_dir.rglob("*.html"):
+        parser = VFIDOMParser()
+        parser.feed(html_file.read_text(encoding="utf-8"))
+
+        for vfi_key, dom_value in parser.extracted_bindings:
+            checked_tags += 1
+            if ":" not in vfi_key:
+                mismatches.append(f"{html_file}: Sai cú pháp data-vfi='{vfi_key}' (chuẩn: TICKER:field_name)")
+                continue
+
+            ticker, field_name = vfi_key.split(":", 1)
+            if ticker not in ssot:
+                mismatches.append(f"{html_file}: Mã '{ticker}' trên DOM không tồn tại trong SSOT CSV.")
+                continue
+
+            ssot_raw = ssot[ticker].get(field_name, "")
+            dom_num = normalize_numeric_str(dom_value)
+            ssot_num = normalize_numeric_str(ssot_raw)
+
+            if dom_num is not None and ssot_num is not None:
+                if abs(dom_num - ssot_num) > 1e-2:
+                    mismatches.append(
+                        f"{html_file} [{vfi_key}]: Lệch số liệu! DOM='{dom_value}' ({dom_num}) != SSOT='{ssot_raw}' ({ssot_num})"
+                    )
+            else:
+                if dom_value.strip() != ssot_raw.strip():
+                    mismatches.append(
+                        f"{html_file} [{vfi_key}]: Lệch chuỗi! DOM='{dom_value}' != SSOT='{ssot_raw}'"
+                    )
+
+    if mismatches:
+        print(f"❌ CONSISTENCY CHECK FAILED: Phát hiện {len(mismatches)} sai lệch giữa HTML và SSOT CSV:")
+        for m in mismatches:
+            print(f"  - {m}")
+        return 1
+
+    print(f"✅ CONSISTENCY CHECK PASSED: Đã kiểm toán chéo {checked_tags} thẻ data-vfi khớp 100% với SSOT CSV.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(audit_html_reports(Path("output/valuation_registry.csv"), Path("report")))
+]]></ssot_dom_auditor>
+
+</stockvn_verification_and_compliance_suite>

@@ -41,13 +41,25 @@ if os.path.exists(val_reg_file):
         v_df = pd.read_csv(val_reg_file)
         for _, r in v_df.iterrows():
             t = str(r['ticker']).strip()
+            pe_val = r.get('pe_core') if 'pe_core' in r else r.get('pe')
+            pb_val = r.get('pb_strict') if 'pb_strict' in r else r.get('pb')
+            mos_val = r.get('mos_base_pct') if 'mos_base_pct' in r else r.get('mos')
+            fv_val = r.get('fair_value_base') if 'fair_value_base' in r else r.get('fv_base')
+            z_val = r.get('z_double_prime') if 'z_double_prime' in r else r.get('z_score')
+            sig_val = r.get('signal_stance') if 'signal_stance' in r else r.get('signal_label')
+
+            mos_clean = None
+            if pd.notna(mos_val) and str(mos_val).strip() != "":
+                m_flt = float(mos_val)
+                mos_clean = round(m_flt if 'mos_base_pct' in r else m_flt * 100, 1)
+
             ssot_data[t] = {
-                "pe": round(float(r['pe']), 1) if pd.notna(r['pe']) else None,
-                "pb": round(float(r['pb']), 2) if pd.notna(r['pb']) else None,
-                "mos": round(float(r['mos']) * 100, 1) if pd.notna(r['mos']) else None,
-                "fv_base": round(float(r['fv_base'])) if pd.notna(r['fv_base']) else None,
-                "z_score": round(float(r['z_score']), 2) if pd.notna(r['z_score']) else None,
-                "signal_label": str(r['signal_label']) if pd.notna(r['signal_label']) else "THEO DÕI BIÊN AN TOÀN CAO",
+                "pe": round(float(pe_val), 1) if pd.notna(pe_val) and str(pe_val).strip() != "" else None,
+                "pb": round(float(pb_val), 2) if pd.notna(pb_val) and str(pb_val).strip() != "" else None,
+                "mos": mos_clean,
+                "fv_base": round(float(fv_val)) if pd.notna(fv_val) and str(fv_val).strip() != "" else None,
+                "z_score": round(float(z_val), 2) if pd.notna(z_val) and str(z_val).strip() != "" else None,
+                "signal_label": str(sig_val) if pd.notna(sig_val) else "THEO DÕI BIÊN AN TOÀN CAO",
                 "is_ssot": True
             }
     except Exception as e:

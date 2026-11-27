@@ -23,6 +23,22 @@ with open('output/valuation_registry.csv', encoding='utf-8') as f:
             latest_core[t] = row
 
 for t, row in latest_core.items():
+    if 'market_price' in row and 'price_close' not in row:
+        row['price_close'] = row['market_price']
+    if 'fair_value_base' in row and 'fv_base' not in row:
+        row['fv_base'] = row['fair_value_base']
+    if 'mos_base_pct' in row and 'mos' not in row:
+        row['mos'] = float(row['mos_base_pct']) / 100.0 if row['mos_base_pct'] else 0.0
+    if 'pe_core' in row and 'pe' not in row:
+        row['pe'] = row['pe_core']
+    if 'pb_strict' in row and 'pb' not in row:
+        row['pb'] = row['pb_strict']
+    if 'bvps_strict' in row and 'bvps' not in row:
+        row['bvps'] = row['bvps_strict']
+    if 'z_double_prime' in row and 'z_score' not in row:
+        row['z_score'] = row['z_double_prime']
+    if 'invalidation_price' in row and 'invalidation_threshold' not in row:
+        row['invalidation_threshold'] = row['invalidation_price']
     for k in ['price_close', 'fv_base', 'mos', 'pe', 'pb', 'bvps', 'z_score', 'invalidation_threshold']:
         try:
             row[k] = float(row[k])

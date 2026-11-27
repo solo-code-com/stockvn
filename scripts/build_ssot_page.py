@@ -35,13 +35,14 @@ def sync_data_files():
 
 
 def load_ssot_core():
-    """Đọc 5 mã cốt lõi từ output/valuation_registry.csv, trả về (latest_rows, all_rows)."""
+    """Đọc các mã cốt lõi từ output/valuation_registry.csv, trả về (latest_rows, all_rows)."""
     if not os.path.exists(VALUATION_CSV):
         return [], []
     df = pd.read_csv(VALUATION_CSV, dtype=str)
     all_rows = df.to_dict('records')
     # Lấy phiên mới nhất cho từng ticker
-    latest_df = df.sort_values("as_of_date").groupby("ticker", as_index=False).last()
+    as_of_col = "as_of" if "as_of" in df.columns else "as_of_date"
+    latest_df = df.sort_values(as_of_col).groupby("ticker", as_index=False).last()
     latest_rows = latest_df.sort_values("ticker").to_dict('records')
     return latest_rows, all_rows
 
@@ -78,22 +79,30 @@ def build_ssot_page():
 
     def render_core_row(r):
         sym = r.get("ticker", "")
-        as_of = r.get("as_of_date", "")
-        price = fmt_val(r.get("price_close"), "đ")
-        fv_base = fmt_val(r.get("fv_base"), "đ")
-        fv_bear = fmt_val(r.get("fv_bear"), "đ")
-        fv_bull = fmt_val(r.get("fv_bull"), "đ")
-        mos = fmt_val(r.get("mos"), "%")
-        pe = fmt_val(r.get("pe"), "x")
-        pb = fmt_val(r.get("pb"), "x")
-        bvps = fmt_val(r.get("bvps"), "đ")
+        as_of = r.get("as_of") or r.get("as_of_date", "")
+        price = fmt_val(r.get("market_price") or r.get("price_close"), "đ")
+        fv_base = fmt_val(r.get("fair_value_base") or r.get("fv_base"), "đ")
+        fv_bear = fmt_val(r.get("fair_value_bear") or r.get("fv_bear"), "đ")
+        fv_bull = fmt_val(r.get("fair_value_bull") or r.get("fv_bull"), "đ")
+        mos_raw = r.get("mos_base_pct") or r.get("mos")
+        if mos_raw is not None and str(mos_raw).strip() != "":
+            try:
+                m_f = float(mos_raw)
+                mos = f"{m_f:+.1f}%" if "mos_base_pct" in r or abs(m_f) >= 1.0 else f"{m_f*100:+.1f}%"
+            except Exception:
+                mos = "—"
+        else:
+            mos = "—"
+        pe = fmt_val(r.get("pe_core") or r.get("pe"), "x")
+        pb = fmt_val(r.get("pb_strict") or r.get("pb"), "x")
+        bvps = fmt_val(r.get("bvps_strict") or r.get("bvps"), "đ")
         eps = fmt_val(r.get("eps_core"), "đ")
-        z_score = fmt_val(r.get("z_score"))
+        z_score = fmt_val(r.get("z_double_prime") or r.get("z_score"))
         ke = fmt_val(r.get("ke"), "%")
         g = fmt_val(r.get("g"), "%")
-        signal = r.get("signal_label", "CHƯA CÓ TÍN HIỆU")
+        signal = r.get("signal_stance") or r.get("signal_label", "CHƯA CÓ TÍN HIỆU")
         flags = r.get("flags", "")
-        gate_status = r.get("gate_status", "OPEN")
+        gate_status = "LOCKED" if r.get("gate_reasons") not in ("", "NONE", None) else r.get("gate_status", "OPEN")
         mos_color = "text-primary" if "+" in mos else "text-error"
 
         return f"""
@@ -132,9 +141,9 @@ def build_ssot_page():
         </tr>
         """
 
-    # Render bảng 5 mã cốt lõi (Phiên mới nhất 30/10/2026)
+    # Render bảng các mã cốt lõi (Phiên mới nhất 30/10/2026)
     core_tbody_html = [render_core_row(r) for r in core_rows]
-    history_tbody_html = [render_core_row(r) for r in sorted(core_all_rows, key=lambda x: (x.get('as_of_date', ''), x.get('ticker', '')), reverse=True)]
+    history_tbody_html = [render_core_row(r) for r in sorted(core_all_rows, key=lambda x: (x.get('as_of') or x.get('as_of_date', ''), x.get('ticker', '')), reverse=True)]
 
     # Render bảng 18 mã ngành Dược
     pharma_tbody_html = []

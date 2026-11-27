@@ -1200,7 +1200,7 @@ def render_sector_page(s_def, market_data, prefix="../"):
             <a href="{prefix}companies/{sym}.html" class="font-bold text-sm text-primary hover:underline font-mono">{sym}</a>
             <div>
               <span class="text-xs text-on-surface block font-medium truncate max-w-[140px]">{name}</span>
-              <span class="text-[10px] text-on-surface-variant font-mono">{price:,.0f} đ · P/E: {pe if pe == '—' else f'{pe:.1f}x'}</span>
+              <span class="text-[10px] text-on-surface-variant font-mono">{price:,.0f} đ · P/E: {pe if pe == '—' else (f'{pe:.1f}x' if pe is not None else '—')}</span>
             </div>
           </div>
           <div class="text-right whitespace-nowrap">

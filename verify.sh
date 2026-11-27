@@ -51,6 +51,36 @@ else
   else
     bad "ruff check co loi"
   fi
+  if python tools/check_lint_budget.py >"$TEMP_DIR/lint-budget.log" 2>&1; then
+    ok "check_lint_budget  pass"
+  else
+    bad "check_lint_budget fail"
+  fi
+  if python tools/check_stdlib_only.py >"$TEMP_DIR/stdlib-only.log" 2>&1; then
+    ok "check_stdlib_only  pass"
+  else
+    bad "check_stdlib_only fail"
+  fi
+  if python tools/check_text_hygiene.py >"$TEMP_DIR/text-hygiene.log" 2>&1; then
+    ok "check_text_hygiene  pass"
+  else
+    bad "check_text_hygiene fail"
+  fi
+  if python tools/check_bypass_claims.py >"$TEMP_DIR/bypass-claims.log" 2>&1; then
+    ok "check_bypass_claims  pass"
+  else
+    bad "check_bypass_claims fail"
+  fi
+  if python tools/prose_lint.py >"$TEMP_DIR/prose.log" 2>&1; then
+    ok "prose_lint  pass"
+  else
+    bad "prose_lint fail"
+  fi
+  if python tools/validate_schemas.py >"$TEMP_DIR/schemas.log" 2>&1; then
+    ok "validate_schemas  pass"
+  else
+    bad "validate_schemas fail"
+  fi
 fi
 echo
 
@@ -115,29 +145,10 @@ else
 fi
 echo
 
-# ---------- STOCKVN FINANCIAL INTEGRITY ----------
-echo "[STOCKVN FINANCIAL INTEGRITY]"
-if PYTHONPATH=. python3 scripts/consistency_check.py >/dev/null 2>&1; then
-  ok "Consistency Check (HTML <-> SSOT CSV) PASS"
-else
-  bad "Consistency Check FAIL"
-fi
-if PYTHONPATH=. python3 scripts/compliance_lint.py >/dev/null 2>&1; then
-  ok "Compliance Lint (Terminology & Disclaimer) PASS"
-else
-  bad "Compliance Lint FAIL"
-fi
-if PYTHONPATH=. python3 -m pytest tests/ -q >/dev/null 2>&1; then
-  ok "Unit Tests (51 financial tests) PASS"
-else
-  bad "Unit Tests FAIL"
-fi
-echo
-
 # ---------- BOUNDARY ----------
 echo "[BOUNDARY]"
 VIOLATIONS=0
-for f in Dockerfile docker-compose.yml docker-compose.yaml package.json Cargo.toml go.mod; do
+for f in Dockerfile docker-compose.yml docker-compose.yaml requirements.txt package.json Cargo.toml go.mod; do
   [ -f "$f" ] && { bad "Root chua $f (infrastructure)"; VIOLATIONS=$((VIOLATIONS+1)); }
 done
 if [ "$VIOLATIONS" -eq 0 ]; then

@@ -135,6 +135,10 @@ def sync_all_portal_pages():
         with open(fpath, "r", encoding="utf-8", errors="ignore") as f:
             content = f.read()
 
+        # Fast-path optimization: Skip files that already have canonical layout and padding
+        if "<!-- pn-layout:v1 -->" in content and "padding-top: 104px" in content and not ("network_ping" in content):
+            continue
+
         # Step 1: Clean dummy widgets
         cleaned = clean_dummy_widgets(content)
         # Step 2: Fix padding-top

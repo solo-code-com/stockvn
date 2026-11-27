@@ -43,7 +43,6 @@ deepseek-harness-master/
 open-code-review-main/
 antigravity-sdk-python-main/
 learn-harness-engineering-main/
-/.agents/skills/
 agents_md_complete_sdlc_guide_for_ai_agents.md
 guard-exec-off-*/
 secretpat-exec-off-*/
@@ -52,3 +51,13 @@ tmp9n2i6nev/
 # Cloudflare Wrangler
 .wrangler/
 report/.wrangler/
+
+# Large Warehouse & Raw PDF Downloads (>100MB GitHub limit)
+data_warehouse/
+downloads_reports/
+downloads_sunshine/
+VietstockFinance_Bao-cao-tai-chinh-nganh_*.xlsx
+
+# --- added by the Solo-Code Harness deploy: the rules below were missing ---
+.solocode/*
+.solocode/executor-mode

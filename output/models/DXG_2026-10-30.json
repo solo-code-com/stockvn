@@ -1,0 +1,96 @@
+{
+  "ticker": "DXG",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "REAL_ESTATE",
+  "method": "RE_RNAV_ADJUSTED_PB",
+  "version": "2.2.0",
+  "equity_total": 15250000000000.0,
+  "nci": 5120000000000.0,
+  "equity_parent": 10130000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 420000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 403326000000.0,
+    "eps_ttm_core": 559.53,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 568400000000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 559.53,
+  "eps_basis": "core_ttm",
+  "ke": 0.1255,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta BĐS và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.1255,
+    "g": 0.028,
+    "wacc": 0.1255
+  },
+  "fv": {
+    "bear": 5000,
+    "base": 7100,
+    "bull": 8900,
+    "severe": 3300
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá BĐS RNAV 70% + P/B 30%.",
+  "fv_used_for_signal": "base",
+  "z_score": 1.73,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.090215,
+    "x2": 0.057252,
+    "x3": 0.024983,
+    "x4": 0.7465
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Chiết khấu rủi ro RNAV",
+      "base": 0.25,
+      "kich_ban": 0.4
+    },
+    {
+      "bien": "Độ trễ bàn giao pháp lý (năm)",
+      "base": 0.5,
+      "kich_ban": 1.5
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Chiết khấu rủi ro RNAV đóng băng",
+      "base": 0.25,
+      "kich_ban": 0.55
+    },
+    {
+      "bien": "Độ trễ dự án đóng băng pháp lý",
+      "base": 0.5,
+      "kich_ban": 2.5
+    }
+  ],
+  "invalidation_threshold": 3300,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:DXG_28082026_20260828 - DXG - BCTC HN soat xet 6T2026 - v1.pdf p.10]",
+    "nci": "[PDF:DXG_28082026_20260828 - DXG - BCTC HN soat xet 6T2026 - v1.pdf p.10]",
+    "equity_parent": "[PDF:DXG_28082026_20260828 - DXG - BCTC HN soat xet 6T2026 - v1.pdf p.10]",
+    "eps_core": "[PDF:DXG_28082026_20260828 - DXG - BCTC HN soat xet 6T2026 - v1.pdf p.12]",
+    "z_score": "[PDF:DXG_28082026_20260828 - DXG - BCTC HN soat xet 6T2026 - v1.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

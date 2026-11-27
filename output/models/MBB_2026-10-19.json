@@ -34,7 +34,7 @@
   },
   "weights_rationale": "Mặc định 25/50/25 theo các kịch bản biên lãi thuần NIM và trích lập dự phòng.",
   "fv_used_for_signal": "base",
-  "z_score": 0.0,
+  "z_score": null,
   "z_model": "N/A",
   "z_components": {
     "x1": 0.090457,

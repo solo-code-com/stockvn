@@ -37,7 +37,7 @@ call adds a permission round-trip.
 | 3 | Pass the prompt as a **single line**. PowerShell mangles multi-line arguments, and an embedded `"` makes argparse split the prompt into extra args. | Measured failure: `unrecognized arguments` |
 | 4 | Use `--allow-tools` only when the task truly must run commands; down it with `--target-dir` narrowed to the smallest directory and list the exact commands. | Avoids traversing a huge tree |
 | 5 | Timeout: 180s for generation-only, 900s for a tool-using run. | 400s was too short for tool runs, needlessly long for generation |
-| 6 | On timeout resume with `--continue-latest` (or `--conversation <id>`). | The wrapper prints the id only on success |
+| 6 | On timeout resume with `--continue-latest` (or `--conversation <id>`). | The wrapper prints `conversation=<id>` whenever the run reports one, so a failed or timed-out run still prints it |
 
 Measured: generation-only 18.2s and 31.6s; `--allow-tools` 400s timeout (×2).
 
@@ -126,7 +126,8 @@ python tools/antigravity_delegate.py "<task>" --model gemini-3.8-flash-medium
 python tools/antigravity_delegate.py "<task>" --allow-tools --model gemini-3.8-flash-medium
 
 # Write task: narrow directory scope and explicit auto approval
-python tools/antigravity_delegate.py "<task>" --allow-dir src --auto-approve --model gemini-3.8-flash-high
+# Note: --allow-tools cannot be combined with --auto-approve; "." is rejected as not narrower
+python tools/antigravity_delegate.py "<task>" --target-dir <dir> --allow-dir <subdir> --auto-approve --model gemini-3.8-flash-low
 ```
 
 ### Tool permissions and silent failures
@@ -152,6 +153,12 @@ draw the same account quota, so spend the cheapest level that fits:
 | Low | `gemini-3.8-flash-low` | Mechanical, single-file, little reasoning |
 | Medium (default) | `gemini-3.8-flash-medium` | Multi-file summarize/compare, scoped refactor |
 | High | `gemini-3.8-flash-high` | Independent design review, subtle bug hunt |
+
+Measured evidence: in a ~100-line implementation benchmark, `gemini-3.8-flash-low`
+finished in 99.1s and passed 16/16 tests, whereas `gemini-3.8-flash-medium` timed out
+twice (200s and 280s) without producing code, and took 231.8s on a simpler task. Low is
+the right default for single-file implementation work, while medium fits multi-file
+reading/comparison. If a medium run times out, retry at low rather than high.
 
 ### Authentication, quota, and account rotation
 
@@ -255,6 +262,26 @@ self-assessment is not.** Never let a self-report substitute for a check.
    and confirm the check goes red. A check that cannot fail is not a check.
 4. For new code, re-derive the ground truth independently before accepting
    any list of "problems found" — false positives are the failure mode.
+
+### Verifier isolation in A/B drills
+
+Place the verifier outside every worker's readable tree. A worker rooted at the
+drill directory can inspect a sibling `verifier/` folder: during benchmarking, a
+Codex arm located and executed the external test suite itself, leaving only the
+arm strictly fenced to its own subdirectory blind to the tests.
+
+### Re-count every number in an evidence table
+
+A table with the right columns can still contain invented rows. Measured
+2026-11-19: a Codex review returned `VERDICT: PASS` with a real command in every
+row, yet reported `10 passed` for a file holding 5 tests, `35 passed` for three
+files holding 46, and a constant's value as a path that does not exist on disk.
+The verdict was right; the numbers were rebuilt from expectation rather than read
+off an execution.
+
+So the first rule above is not sufficient by itself: re-run the command, then
+compare the count. Reading a table and agreeing with its verdict is not
+verification.
 
 ## Concurrent-Edit Safety
 

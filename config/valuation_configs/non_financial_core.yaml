@@ -186,3 +186,133 @@ tickers:
       invalidation_ebit_margin: 0.080
       max_sloan_ratio: 0.100
       min_z_double_prime: 2.10
+
+  GAS:
+    archetype: "HEAVY_ASSET"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Oil & Gas - Utilities"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.080, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 0.82, pre_tax_cost_of_debt: 0.055, target_debt_to_capital: 0.08, effective_tax_rate: 0.200 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.025
+      reinvestment_efficiency_sales_to_capital: 2.15
+      scenarios:
+        base:   { rev_cagr_s1: 0.065, rev_cagr_s2: 0.040, target_ebit_margin: 0.155, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.095, rev_cagr_s2: 0.055, target_ebit_margin: 0.180, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.035, rev_cagr_s2: 0.020, target_ebit_margin: 0.130, wacc_shift: 0.010 }
+        severe: { rev_cagr_s1: 0.010, rev_cagr_s2: 0.010, target_ebit_margin: 0.105, wacc_shift: 0.020 }
+    risk_thresholds: { invalidation_ebit_margin: 0.100, max_sloan_ratio: 0.100, min_z_double_prime: 2.60 }
+
+  SAB:
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Food & Beverage"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.045, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 0.78, pre_tax_cost_of_debt: 0.052, target_debt_to_capital: 0.05, effective_tax_rate: 0.200 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.028
+      reinvestment_efficiency_sales_to_capital: 2.60
+      scenarios:
+        base:   { rev_cagr_s1: 0.050, rev_cagr_s2: 0.035, target_ebit_margin: 0.165, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.075, rev_cagr_s2: 0.050, target_ebit_margin: 0.185, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.025, rev_cagr_s2: 0.020, target_ebit_margin: 0.140, wacc_shift: 0.010 }
+        severe: { rev_cagr_s1: 0.000, rev_cagr_s2: 0.010, target_ebit_margin: 0.120, wacc_shift: 0.020 }
+    risk_thresholds: { invalidation_ebit_margin: 0.115, max_sloan_ratio: 0.090, min_z_double_prime: 2.60 }
+
+  MSN:
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Consumer Conglomerate"
+    forensic_adjustments:
+      deduct_nci_from_equity: true          # Cực kỳ quan trọng: Trừ NCI khổng lồ tại MCH, WCM, MHT
+      strip_non_operating_gains: true
+      bonus_welfare_fund_haircut: 0.025
+      esop_annual_dilution_rate: 0.008
+    cost_of_capital: { beta: 1.15, pre_tax_cost_of_debt: 0.082, target_debt_to_capital: 0.45, effective_tax_rate: 0.200 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.028
+      reinvestment_efficiency_sales_to_capital: 1.90
+      scenarios:
+        base:   { rev_cagr_s1: 0.105, rev_cagr_s2: 0.070, target_ebit_margin: 0.085, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.135, rev_cagr_s2: 0.090, target_ebit_margin: 0.100, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.070, rev_cagr_s2: 0.045, target_ebit_margin: 0.068, wacc_shift: 0.012 }
+        severe: { rev_cagr_s1: 0.040, rev_cagr_s2: 0.030, target_ebit_margin: 0.052, wacc_shift: 0.022 }
+    risk_thresholds: { invalidation_ebit_margin: 0.050, max_sloan_ratio: 0.100, min_z_double_prime: 1.80 }
+
+  PLX:
+    archetype: "DEFAULT"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Oil & Gas Distribution"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.065, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 0.92, pre_tax_cost_of_debt: 0.060, target_debt_to_capital: 0.22, effective_tax_rate: 0.200 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.025
+      reinvestment_efficiency_sales_to_capital: 4.50
+      scenarios:
+        base:   { rev_cagr_s1: 0.055, rev_cagr_s2: 0.035, target_ebit_margin: 0.022, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.080, rev_cagr_s2: 0.050, target_ebit_margin: 0.028, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.030, rev_cagr_s2: 0.020, target_ebit_margin: 0.016, wacc_shift: 0.010 }
+        severe: { rev_cagr_s1: 0.010, rev_cagr_s2: 0.010, target_ebit_margin: 0.011, wacc_shift: 0.020 }
+    risk_thresholds: { invalidation_ebit_margin: 0.010, max_sloan_ratio: 0.100, min_z_double_prime: 2.20 }
+
+  POW:
+    archetype: "HEAVY_ASSET"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Electricity Utilities"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.055, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 0.98, pre_tax_cost_of_debt: 0.068, target_debt_to_capital: 0.35, effective_tax_rate: 0.160 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.025
+      reinvestment_efficiency_sales_to_capital: 1.45
+      scenarios:
+        base:   { rev_cagr_s1: 0.110, rev_cagr_s2: 0.045, target_ebit_margin: 0.085, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.140, rev_cagr_s2: 0.060, target_ebit_margin: 0.105, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.070, rev_cagr_s2: 0.030, target_ebit_margin: 0.065, wacc_shift: 0.012 }
+        severe: { rev_cagr_s1: 0.040, rev_cagr_s2: 0.015, target_ebit_margin: 0.045, wacc_shift: 0.022 }
+    risk_thresholds: { invalidation_ebit_margin: 0.045, max_sloan_ratio: 0.100, min_z_double_prime: 2.10 }
+
+  VJC:
+    archetype: "HEAVY_ASSET"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Airlines & Aviation"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.020, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 1.18, pre_tax_cost_of_debt: 0.078, target_debt_to_capital: 0.52, effective_tax_rate: 0.200 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.028
+      reinvestment_efficiency_sales_to_capital: 1.75
+      scenarios:
+        base:   { rev_cagr_s1: 0.120, rev_cagr_s2: 0.065, target_ebit_margin: 0.055, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.155, rev_cagr_s2: 0.085, target_ebit_margin: 0.072, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.075, rev_cagr_s2: 0.040, target_ebit_margin: 0.035, wacc_shift: 0.015 }
+        severe: { rev_cagr_s1: 0.035, rev_cagr_s2: 0.020, target_ebit_margin: 0.018, wacc_shift: 0.025 }
+    risk_thresholds: { invalidation_ebit_margin: 0.020, max_sloan_ratio: 0.120, min_z_double_prime: 1.60 }
+
+  GVR:
+    archetype: "HEAVY_ASSET"
+    engine: "DCF_FCFF_2STAGE"
+    sector_icb: "Rubber & Industrial Land Conversion"
+    forensic_adjustments: { deduct_nci_from_equity: true, strip_non_operating_gains: true, bonus_welfare_fund_haircut: 0.075, esop_annual_dilution_rate: 0.000 }
+    cost_of_capital: { beta: 1.12, pre_tax_cost_of_debt: 0.065, target_debt_to_capital: 0.18, effective_tax_rate: 0.180 }
+    dcf_parameters:
+      stage1_years: 5
+      stage2_years: 5
+      terminal_growth_g: 0.028
+      reinvestment_efficiency_sales_to_capital: 1.60
+      scenarios:
+        base:   { rev_cagr_s1: 0.095, rev_cagr_s2: 0.060, target_ebit_margin: 0.195, wacc_shift: 0.000 }
+        bull:   { rev_cagr_s1: 0.130, rev_cagr_s2: 0.080, target_ebit_margin: 0.225, wacc_shift: -0.005 }
+        bear:   { rev_cagr_s1: 0.055, rev_cagr_s2: 0.035, target_ebit_margin: 0.160, wacc_shift: 0.012 }
+        severe: { rev_cagr_s1: 0.025, rev_cagr_s2: 0.020, target_ebit_margin: 0.130, wacc_shift: 0.022 }
+    risk_thresholds: { invalidation_ebit_margin: 0.130, max_sloan_ratio: 0.100, min_z_double_prime: 2.30 }

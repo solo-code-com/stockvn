@@ -1,0 +1,118 @@
+name: StockVN Institutional Analytics v2.2.2 - CI/CD & Quality Gates
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      as_of_date:
+        description: "Ngày chốt dữ liệu SSOT (YYYY-MM-DD)"
+        required: true
+        default: "2026-10-30"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "stockvn-portal-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  # ========================================================================
+  # JOB 1: SECURITY SCAN & QUANTITATIVE UNIT TESTS (QG-04 & QG-01)
+  # ========================================================================
+  verify-logic-and-security:
+    name: QG-04 Security & QG-01 Pytest Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pytest pyyaml jinja2
+
+      - name: "[QG-04] Run Repository Security & Secret Scan"
+        run: |
+          python .github/scripts/security_scan.py
+
+      - name: "[QG-01] Run Quantitative Engines & v2.2.2 Patch Integrity Tests"
+        env:
+          PYTHONPATH: "."
+        run: |
+          pytest -v --tb=short tests/test_v222_patch_integrity.py tests/
+
+  # ========================================================================
+  # JOB 2: BUILD SSOT, COMPILE PORTAL & AUDIT DOM/COMPLIANCE (QG-02 & QG-03)
+  # ========================================================================
+  build-and-audit-portal:
+    name: Build Portal & Audit SSOT / UBCKNN Compliance
+    runs-on: ubuntu-latest
+    needs: verify-logic-and-security
+    env:
+      AS_OF_DATE: ${{ github.event.inputs.as_of_date || '2026-10-30' }}
+      PYTHONPATH: "."
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install pyyaml jinja2
+
+      - name: "[SSOT] Compile Unified Registry from Verified Model JSONs"
+        run: |
+          python -c "from scripts.build_models import compile_ssot_from_model_artifacts; compile_ssot_from_model_artifacts('${{ env.AS_OF_DATE }}')"
+
+      - name: "[PORTAL] Build 1,559 Static HTML Pages (Parallel Workers)"
+        run: |
+          python scripts/pipeline.py --build-portal
+
+      - name: "[QG-02] Zero-Hallucination DOM vs SSOT CSV Consistency Check"
+        run: |
+          python scripts/consistency_check.py
+
+      - name: "[QG-03] UBCKNN Regulatory Compliance & Template Lint"
+        run: |
+          python scripts/compliance_lint.py --paths templates report output
+
+      - name: Upload Verified Portal Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "report/"
+
+  # ========================================================================
+  # JOB 3: DEPLOY STATIC INSTITUTIONAL TERMINAL (CHỈ CHẠY TRÊN NHÁNH MAIN)
+  # ========================================================================
+  deploy-production-portal:
+    name: Deploy StockVN Terminal to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    needs: build-and-audit-portal
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -122,13 +122,13 @@ def test_re_altman_z_score_recomputed(sample_re_setup):
     macro, ticker, filing, market = sample_re_setup
     engine = RealEstateRNAVEngine("TEST_RE", macro, ticker, filing, market)
     sloan, z_score = engine.evaluate_re_forensic_health()
-    # ta = 100T, ca = 60T, inv = 20T, cl = 30T -> liquid_wc = 10T -> x1 = 0.10
+    # ta = 100T, ca = 60T, inv = 20T, adv = 10T -> unbacked_inv = 10T, cl = 30T -> liquid_wc = 20T -> x1 = 0.20
     # re = 15T -> x2 = 0.15
     # ebit = 8T -> x3 = 0.08
     # parent_eq = 35T, total_liab = 60T -> x4 = 35/60 = 0.583333
-    # z = 6.56*0.1 + 3.26*0.15 + 6.72*0.08 + 1.05*0.583333 = 0.656 + 0.489 + 0.5376 + 0.6125 = 2.2951
+    # z = 6.56*0.2 + 3.26*0.15 + 6.72*0.08 + 1.05*0.583333 = 1.312 + 0.489 + 0.5376 + 0.6125 = 2.9511
     assert z_score > 2.0
-    assert engine._last_z_components["x1"] == 0.1
+    assert engine._last_z_components["x1"] == 0.2
 
 
 def test_re_valuation_scenarios(sample_re_setup):

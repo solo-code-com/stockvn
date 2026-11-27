@@ -50,7 +50,7 @@
   },
   "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình Residual Income & Justified P/B ngân hàng.",
   "fv_used_for_signal": "base",
-  "z_score": 0.0,
+  "z_score": null,
   "z_model": "N/A",
   "z_components": {
     "x1": 0.0,

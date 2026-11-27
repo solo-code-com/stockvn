@@ -135,3 +135,76 @@ class BaseValuationEngine(ABC):
     @abstractmethod
     def run_valuation(self) -> ValuationOutput:
         pass
+
+
+def compute_canonical_mos(fv_base: Optional[float], market_price: float) -> Optional[float]:
+    """
+    [FIX-MOS-01] Công thức Biên an toàn (Margin of Safety) chuẩn định chế:
+      MOS = (Intrinsic_Value_Base - Market_Price) / Intrinsic_Value_Base
+    - Ví dụ HPG: (49,400 - 31,368) / 49,400 = +0.3650 (+36.50%)
+    - Ví dụ IDC: (44,900 - 36,262) / 44,900 = +0.1924 (+19.24%)
+    Tuyệt đối không chia cho market_price (vốn là công thức Upside Potential).
+    """
+    if fv_base is None or fv_base <= 0.0 or market_price <= 0.0:
+        return None
+    return round((fv_base - market_price) / fv_base, 4)
+
+
+def enforce_r06_distress_and_core_eps_gate(out: ValuationOutput, eps_basis: str) -> ValuationOutput:
+    """
+    [FIX-R06-03] Kiểm định toàn diện cổng khóa tín hiệu Rule R-06 & Rule R-03:
+    1. Nếu eps_basis không thuộc {'core_ttm', 'core_fy_forecast'} (ví dụ: 'annualized_6m' của NVL),
+       bắt buộc gắn cờ [EPS KHÔNG PHẢI CORE:{eps_basis}] và thêm NON_CORE_EPS_BASIS vào gate_reasons.
+    2. Nếu Z''-Score thuộc Distress Zone (<= 1.10) đối với doanh nghiệp phi tài chính,
+       bắt buộc thêm DISTRESS_ZONE_Z_SCORE vào gate_reasons.
+    3. Khi tồn tại bất kỳ blocking gate nào, khóa cứng signal_stance và vô hiệu hóa mos_base_pct.
+    """
+    valid_eps_bases = {"core_ttm", "core_fy_forecast"}
+    if eps_basis not in valid_eps_bases:
+        flag_str = f"[EPS KHÔNG PHẢI CORE:{eps_basis}]"
+        if flag_str not in out.flags:
+            out.flags.append(flag_str)
+        if "NON_CORE_EPS_BASIS" not in out.gate_reasons:
+            out.gate_reasons.append("NON_CORE_EPS_BASIS")
+
+    if out.archetype != "BANK" and out.z_double_prime is not None and out.z_double_prime <= 1.10:
+        if "DISTRESS_ZONE_Z_SCORE" not in out.gate_reasons:
+            out.gate_reasons.append("DISTRESS_ZONE_Z_SCORE")
+
+    blocking_gates = {
+        "UNVERIFIED_FILING_DATA",
+        "BALANCE_SHEET_MISMATCH",
+        "HIGH_LEVERAGE_RISK",
+        "ACCOUNTING_ACCRUAL_WARNING",
+        "ASSET_QUALITY_DETERIORATION",
+        "NON_CORE_EPS_BASIS",
+        "DISTRESS_ZONE_Z_SCORE",
+    }
+
+    has_blocker = bool(blocking_gates.intersection(set(out.gate_reasons))) or len(out.data_gaps) > 0
+
+    if has_blocker or out.fair_value_base is None:
+        out.signal_stance = "CHƯA CÓ TÍN HIỆU: GIÁ TRỊ NỘI TẠI CHƯA ĐƯỢC TÍNH LẠI"
+        # Không cho phép hiển thị MOS dương gây hiểu nhầm khi doanh nghiệp đang bị khóa tín hiệu rủi ro
+        out.mos_base_pct = None
+        return out
+
+    # Cập nhật lại MOS theo công thức chuẩn FIX-MOS-01
+    mos_decimal = compute_canonical_mos(out.fair_value_base, out.market_price)
+    out.mos_base_pct = round(mos_decimal * 100.0, 2) if mos_decimal is not None else None
+
+    if out.market_price < out.ma50_price:
+        if "PRICE_BELOW_MA50" not in out.gate_reasons:
+            out.gate_reasons.append("PRICE_BELOW_MA50")
+        out.signal_stance = "CHƯA CÓ TÍN HIỆU: THỊ GIÁ DƯỚI MA50"
+    elif out.mos_base_pct is not None and out.mos_base_pct >= 20.0:
+        out.signal_stance = "ĐỊNH GIÁ RẺ: BIÊN AN TOÀN CAO"
+    elif out.mos_base_pct is not None and out.mos_base_pct >= 10.0:
+        out.signal_stance = "THEO DÕI: BIÊN AN TOÀN TRUNG BÌNH"
+    elif out.mos_base_pct is not None and out.mos_base_pct >= 0.0:
+        out.signal_stance = "TRONG VÙNG GIÁ TRỊ HỢP LÝ"
+    else:
+        out.signal_stance = "THỊ GIÁ VƯỢT KỊCH BẢN CƠ SỞ"
+
+    return out
+

@@ -47,6 +47,7 @@ from typing import Any
 # ── Constants ────────────────────────────────────────────────────────────────
 
 DEFAULT_MODEL = "opencode-go/beam-free"
+SCOPE_ERROR_EXIT_CODE = 4
 # The orchestrator runs WITHOUT --auto: that flag auto-approves past its
 # `edit: deny`, so the deny only holds once the flag is gone (measured 2026-10-16:
 # a write landed with the jev agent selected and --auto in play).
@@ -78,6 +79,38 @@ WSL_KEY_VARS = (
 
 # `auto` resolves to wsl only when the fence is usable (see `_wsl_ready`).
 SANDBOX_CHOICES = ("auto", "win", "wsl")
+
+#: Fallback sequence for DeepSeek V4.1 Flash: prefer opencode free tier first,
+#: fall back to opencode native, then Command Code, then direct DeepSeek API.
+DEEPSEEK_V41_FLASH_CHAIN = [
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/deepseek-v4.1-flash",
+    "commandcode/deepseek/deepseek-v4.1-flash-fast",
+    "commandcode/deepseek/deepseek-v4.1-flash",
+    "deepseek/deepseek-flash",
+]
+
+QUOTA_ERROR_MARKERS = (
+    "quota",
+    "rate limit",
+    "ratelimit",
+    "429",
+    "resource exhausted",
+    "resource_exhausted",
+    "insufficient credits",
+    "insufficient_quota",
+    "insufficient balance",
+    "exceeded your current quota",
+    "credit balance is too low",
+    "model unavailable",
+    "provider.no-route",
+)
+
+
+def _looks_like_model_exhausted(error_text: str) -> bool:
+    lowered = error_text.lower()
+    return any(marker in lowered for marker in QUOTA_ERROR_MARKERS)
+
 
 ROOT = Path(__file__).resolve().parent.parent
 USAGE_LOG = Path(".solocode/opencode-usage.jsonl")
@@ -204,6 +237,123 @@ def _snapshot(root: Path) -> dict[str, str] | None:
         return None
 
 
+def _git_porcelain(root: Path) -> str:
+    """`git status --porcelain` for `root`, or "" when it holds no repository.
+
+    Empty is the silent answer on purpose: a workspace without git metadata
+    cannot be judged this way, and a false failure would teach callers to pass
+    --allow-control-paths as a matter of habit, which is the gate switching
+    itself off.
+    """
+    try:
+        proc = subprocess.run(  # noqa: S603 -- fixed argv, no shell
+            ["git", "-C", str(root), "status", "--porcelain"],  # noqa: S607
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError, TypeError):
+        return ""
+    if proc.returncode != 0:
+        return ""
+    return proc.stdout
+
+
+def _check_scope(
+    before: dict[str, str] | None,
+    directory: str,
+    result: dict[str, Any],
+    *,
+    enforce: bool = False,
+    before_exc: Exception | None = None,
+) -> int:
+    """Check paths the run changed outside --directory.
+
+    In report-only mode (enforce=False, default), reports changes outside --directory
+    to stderr and never changes the exit code (returns 0). Skips report when the run
+    reported an error or no before-snapshot was taken.
+
+    In strict mode (enforce=True), fails closed if before or after snapshot is
+    unavailable, detects any changed workspace path outside --directory even when
+    the worker reports an error, emits clear evidence to stderr, and returns
+    SCOPE_ERROR_EXIT_CODE (4).
+    """
+    if not enforce:
+        if result.get("error") or before is None:
+            return 0
+        try:
+            try:
+                prefix = Path(directory).resolve().relative_to(ROOT).as_posix()
+            except ValueError:
+                # The target is outside the repository root, so nothing changed is inside.
+                prefix = ""
+            snapshot = _load_sibling("workspace_snapshot")
+            after = _snapshot(ROOT)
+            if after is None:
+                return 0
+            changed = snapshot.changed_workspace_paths(before, after)
+            outside = snapshot.paths_outside_directory(changed, prefix)
+            if not outside:
+                return 0
+            shown = outside[:10]
+            listed = ", ".join(shown)
+            if len(outside) > len(shown):
+                listed += f", ... (+{len(outside) - len(shown)} more)"
+            # A newline in the target path must not split the one-line report.
+            shown_directory = directory.replace("\r", " ").replace("\n", " ")
+            _stderr(
+                f"scope: {len(outside)} path(s) changed outside "
+                f"--directory {shown_directory}: {listed}"
+            )
+        except Exception as exc:  # noqa: BLE001 - report only, never fatal
+            _stderr(f"scope: report unavailable ({type(exc).__name__})")
+        return 0
+
+    # Strict mode (enforce=True)
+    if before is None:
+        detail = f" ({type(before_exc).__name__})" if before_exc else ""
+        _stderr(f"scope: snapshot unavailable{detail}")
+        return SCOPE_ERROR_EXIT_CODE
+
+    try:
+        prefix = Path(directory).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        prefix = ""
+
+    try:
+        snapshot = _load_sibling("workspace_snapshot")
+        after = _snapshot(ROOT)
+    except Exception as exc:  # noqa: BLE001 - strict scope must fail closed
+        _stderr(f"scope: snapshot unavailable ({type(exc).__name__})")
+        return SCOPE_ERROR_EXIT_CODE
+
+    if after is None:
+        _stderr("scope: snapshot unavailable (after snapshot missing)")
+        return SCOPE_ERROR_EXIT_CODE
+
+    try:
+        changed = snapshot.changed_workspace_paths(before, after)
+        outside = snapshot.paths_outside_directory(changed, prefix)
+    except Exception as exc:  # noqa: BLE001 - strict scope must fail closed
+        _stderr(f"scope: snapshot unavailable ({type(exc).__name__})")
+        return SCOPE_ERROR_EXIT_CODE
+
+    if outside:
+        shown = outside[:10]
+        listed = ", ".join(shown)
+        if len(outside) > len(shown):
+            listed += f", ... (+{len(outside) - len(shown)} more)"
+        shown_directory = directory.replace("\r", " ").replace("\n", " ")
+        _stderr(
+            f"scope: {len(outside)} path(s) changed outside "
+            f"--directory {shown_directory}: {listed}"
+        )
+        return SCOPE_ERROR_EXIT_CODE
+
+    return 0
+
+
 def _report_scope(
     before: dict[str, str] | None, directory: str, result: dict[str, Any]
 ) -> None:
@@ -215,35 +365,7 @@ def _report_scope(
     either snapshot or from the reporting is swallowed, and the after-snapshot is
     skipped entirely when the run reported an error or no before-snapshot was taken.
     """
-    if result.get("error") or before is None:
-        return
-    try:
-        try:
-            prefix = Path(directory).resolve().relative_to(ROOT).as_posix()
-        except ValueError:
-            # The target is outside the repository root, so nothing changed is inside.
-            prefix = ""
-        snapshot = _load_sibling("workspace_snapshot")
-        after = _snapshot(ROOT)
-        if after is None:
-            return
-        changed = snapshot.changed_workspace_paths(before, after)
-        outside = snapshot.paths_outside_directory(changed, prefix)
-        if not outside:
-            return
-        shown = outside[:10]
-        listed = ", ".join(shown)
-        if len(outside) > len(shown):
-            listed += f", ... (+{len(outside) - len(shown)} more)"
-        # A newline in the target path must not split the one-line report.
-        shown_directory = directory.replace("\r", " ").replace("\n", " ")
-        _stderr(
-            f"scope: {len(outside)} path(s) changed outside "
-            f"--directory {shown_directory}: {listed}"
-        )
-    except Exception as exc:  # noqa: BLE001 - report only, never fatal
-        _stderr(f"scope: report unavailable ({type(exc).__name__})")
-        return
+    _check_scope(before, directory, result, enforce=False)
 
 
 # npm/bun installs put a `.cmd`/`.bat` shim on PATH. Its `%*` expansion mangles
@@ -282,11 +404,29 @@ def _prefer_real_executable(binary: str, *, platform: str | None = None) -> str:
 
 
 def find_opencode_binary() -> str | None:
-    """Find OpenCode CLI binary. Check PATH first, then common install locations."""
-    # Check PATH (bypass a Windows npm shim if it wraps a real executable).
+    """Find OpenCode CLI binary. Check workspace and PATH, then common install locations."""
+    # Check bundled workspace install first
+    for ws_cand in (
+        ROOT
+        / ".solocode"
+        / "npm"
+        / "node_modules"
+        / "@opencode"
+        / "cli"
+        / "bin"
+        / "opencode.exe",
+        ROOT / ".solocode" / "npm" / "node_modules" / ".bin" / "opencode",
+    ):
+        if ws_cand.is_file() and os.access(ws_cand, os.X_OK):
+            return str(ws_cand)
+
+    # Check PATH (bypass a Windows npm shim if it wraps a real executable, and skip /mnt/ on Linux).
     opencode_path = shutil.which("opencode")
     if opencode_path:
-        return _prefer_real_executable(opencode_path)
+        if sys.platform != "win32" and opencode_path.startswith("/mnt/"):
+            pass
+        else:
+            return _prefer_real_executable(opencode_path)
 
     # Fall back to the @opencode/cli binary next to the node executable, which
     # covers nvm-windows / nvm global installs whose shim is not on PATH. The
@@ -300,6 +440,24 @@ def find_opencode_binary() -> str | None:
             candidate = cli_dir / name
             if candidate.is_file():
                 return str(candidate)
+
+    # Common POSIX install locations (bundled npm, npm global, ~/.local/bin)
+    for posix_cand in (
+        ROOT
+        / ".solocode"
+        / "npm"
+        / "node_modules"
+        / "@opencode"
+        / "cli"
+        / "bin"
+        / "opencode.exe",
+        ROOT / ".solocode" / "npm" / "node_modules" / ".bin" / "opencode",
+        Path.home() / ".local" / "bin" / "opencode",
+        Path.home() / ".npm-global" / "bin" / "opencode",
+        Path("/usr/local/bin/opencode"),
+    ):
+        if posix_cand.is_file() and os.access(posix_cand, os.X_OK):
+            return str(posix_cand)
 
     return None
 
@@ -325,11 +483,19 @@ def parse_json_events(output: str) -> dict[str, Any]:
         "error": None,
     }
 
+    invalid_payload = None
     for line in output.strip().split("\n"):
         if not line.strip():
             continue
         try:
             event = json.loads(line)
+            if not isinstance(event, dict):
+                invalid_payload = "expected a JSON object event"
+                continue
+            if "part" in event and not isinstance(event["part"], dict):
+                return _error_result(
+                    "invalid JSON event payload: part must be an object"
+                )
             result["events"].append(event)
 
             # Extract session ID from first event
@@ -358,7 +524,11 @@ def parse_json_events(output: str) -> dict[str, Any]:
         except json.JSONDecodeError:
             # Skip non-JSON lines (banner, warnings)
             continue
+        except (AttributeError, TypeError) as exc:
+            return _error_result(f"invalid JSON event payload: {exc}")
 
+    if invalid_payload and not result["events"]:
+        return _error_result(f"invalid JSON event payload: {invalid_payload}")
     return result
 
 
@@ -452,7 +622,7 @@ def _wsl_ready_once(timeout: float) -> bool:
             timeout=timeout,
         )
         return probe.returncode == 0
-    except (OSError, subprocess.SubprocessError):
+    except (OSError, subprocess.SubprocessError, TypeError):
         # TimeoutExpired is a SubprocessError, so a hung probe lands here too.
         return False
 
@@ -489,6 +659,50 @@ def resolve_wsl_binary(explicit: str | None) -> str | None:
     return binary
 
 
+def _resolve_default_agent() -> str | None:
+    """Read the project's default_agent from root opencode.json, or None.
+
+    Resolved from ROOT, never Path.cwd(): the wrapper is often launched from a
+    subdirectory, and a cwd that misses the file reads as "no default agent" --
+    which re-adds --auto and bypasses the orchestrator's write deny.
+    """
+    try:
+        path = ROOT / "opencode.json"
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+        candidate = cfg.get("default_agent")
+        return candidate if isinstance(candidate, str) and candidate.strip() else None
+    except (OSError, ValueError):
+        return None
+
+
+def _effective_agent(agent: str | None) -> str | None:
+    """The agent OpenCode will actually load: the named one, else the project default.
+
+    One resolver for both the argv and the log line, so the printed command cannot claim
+    `--auto` while the argv withholds it.
+    """
+    return agent or _resolve_default_agent()
+
+
+def _describe_run(agent: str | None, model: str | None, sandbox: str) -> str:
+    """The one-line log of what will run, built from the same resolver as the argv.
+
+    A separate condition here is how the log once claimed `--auto` for the orchestrator
+    while the argv withheld it.
+    """
+    effective = _effective_agent(agent)
+    running = "Running: opencode run ..."
+    if effective:
+        running += f" --agent {effective}"
+    running += f" --model {model}" if model else " --model (agent default)"
+    running += " --format json"
+    if effective != ORCHESTRATOR_AGENT:
+        running += " --auto"
+    if sandbox == "wsl":
+        running += " [sandbox=wsl]"
+    return running
+
+
 def _inner_argv(
     prompt: str,
     model: str | None,
@@ -499,13 +713,12 @@ def _inner_argv(
     """The `opencode run ...` arguments minus the binary: both sandbox paths share them."""
     argv = [
         "run",
-        prompt,
         "--format",
         "json",
         "--standalone",  # private server -- do not touch the shared user server
     ]
-    if agent != ORCHESTRATOR_AGENT:
-        # Workers need unattended writes; the orchestrator must not have them.
+    effective_agent = _effective_agent(agent)
+    if effective_agent != ORCHESTRATOR_AGENT:
         argv.append("--auto")
     if model:  # the orchestrator's model is passed explicitly; v2.0.32 ignores an agent's own model
         argv += ["--model", model]
@@ -513,6 +726,7 @@ def _inner_argv(
         argv += ["--agent", agent]
     if session:  # continue (or create) a session, for a conversation
         argv += ["--session", session]
+    argv.append(prompt)
     return argv
 
 
@@ -603,18 +817,13 @@ def run_opencode_cli(
             opencode_binary,
             *_inner_argv(prompt, model, agent=agent, session=session),
         ]
+        env = os.environ.copy()
+        if not os.access(Path.home(), os.W_OK):
+            home_dir = ROOT / ".solocode" / "home"
+            home_dir.mkdir(parents=True, exist_ok=True)
+            env["HOME"] = str(home_dir)
 
-    # Built from what the argv actually got: the orchestrator runs without --auto.
-    running = "Running: opencode run ..."
-    if agent:
-        running += f" --agent {agent}"
-    running += f" --model {model}" if model else " --model (agent default)"
-    running += " --format json"
-    if agent != ORCHESTRATOR_AGENT:
-        running += " --auto"
-    if sandbox == "wsl":
-        running += " [sandbox=wsl]"
-    _stderr(running)
+    _stderr(_describe_run(agent, model, sandbox))
 
     registry = _load_sibling("session_registry")
     try:
@@ -637,6 +846,7 @@ def run_opencode_cli(
     run_id = registry.record_start(
         "opencode",
         model=model or (f"agent:{agent}" if agent else None),
+        agent=agent,
         pid=proc.pid,
         argv=cmd,
     )
@@ -665,7 +875,19 @@ def run_opencode_cli(
 
     if timed_out:
         _stderr(f"opencode CLI timed out after {timeout_s}s")
-        return _error_result(f"Timeout after {timeout_s}s")
+        result = _error_result(f"Timeout after {timeout_s}s")
+        if stdout.strip():
+            # The worker was killed, its output was not: a fragment that parses keeps
+            # its events, and one that does not is still kept as raw text.
+            try:
+                parsed: dict[str, Any] | None = parse_json_events(stdout)
+            except (AttributeError, TypeError):
+                parsed = None
+            result = parsed or result
+            result["text"] = result["text"] or stdout
+            result["error"] = f"Timeout after {timeout_s}s"
+        result["timed_out"] = True
+        return result
 
     if exit_code != 0 and not stdout.strip():
         # No JSON output: the CLI failed before it could emit anything.
@@ -675,10 +897,15 @@ def run_opencode_cli(
         return _error_result(f"opencode CLI exit code {exit_code}")
 
     # Parse JSON events from stdout
-    return parse_json_events(stdout)
+    try:
+        return parse_json_events(stdout)
+    except (AttributeError, TypeError) as exc:
+        return _error_result(f"invalid JSON event payload: {exc}")
 
 
-def log_start(model: str, prompt_len: int, run_id: str) -> None:
+def log_start(
+    model: str, prompt_len: int, run_id: str, agent: str | None = None
+) -> None:
     """Append a phase:start row so a lost run is distinguishable from a never-run one.
 
     The start row pairs with the finish row log_usage writes: they share run_id, so a
@@ -690,6 +917,7 @@ def log_start(model: str, prompt_len: int, run_id: str) -> None:
         entry: dict[str, Any] = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "model": model,
+            "agent": agent,
             "prompt_chars": prompt_len,
             "elapsed_s": 0,
             "phase": "start",
@@ -708,6 +936,7 @@ def log_usage(
     result: dict[str, Any],
     run_id: str,
     sandbox: str = "win",
+    agent: str | None = None,
 ) -> None:
     """Log delegation call to .solocode/opencode-usage.jsonl for auditing."""
     try:
@@ -715,6 +944,7 @@ def log_usage(
         entry: dict[str, Any] = {
             "ts": datetime.now(timezone.utc).isoformat(),
             "model": model,
+            "agent": agent,
             "prompt_chars": prompt_len,
             "elapsed_s": round(elapsed, 2),
             "session_id": result.get("session_id"),
@@ -732,6 +962,54 @@ def log_usage(
 
 
 # ── Main ─────────────────────────────────────────────────────────────────────
+
+
+def _blocked_prompt(prompt: str) -> str | None:
+    """Return the first destructive rule the prompt names, if any.
+
+    The wrapper drives a worker that never meets .claude/hooks/guard.py, so the
+    same rule table is applied to the prompt before any tokens are spent.
+    """
+    try:
+        import guard_rules
+    except ImportError:  # pragma: no cover - script-dir import path
+        from tools import guard_rules  # type: ignore[no-redef]
+    return guard_rules.match_prompt(prompt)
+
+
+def _control_violations(directory: str) -> list[str]:
+    """Control paths the worker changed, read from git porcelain."""
+    try:
+        import control_paths
+    except ImportError:  # pragma: no cover - script-dir import path
+        from tools import control_paths  # type: ignore[no-redef]
+    return control_paths.violations(_git_porcelain(Path(directory)))
+
+
+def _new_control_violations(directory: str, before: str) -> list[str]:
+    """Control paths this run introduced, ignoring dirt that predates it."""
+    try:
+        import control_paths
+    except ImportError:  # pragma: no cover - script-dir import path
+        from tools import control_paths  # type: ignore[no-redef]
+    return control_paths.new_violations(before, _git_porcelain(Path(directory)))
+
+
+def _tier_refusal(directory: str) -> str | None:
+    """Return a refusal reason when the data tier forbids this provider.
+
+    The marker is read from ``directory`` upward; a missing marker resolves to
+    ``client``, the strictest tier. Imported lazily so the wrapper still runs
+    when it is copied without its sibling module.
+    """
+    try:
+        import tier_gate
+    except ImportError:  # pragma: no cover - script-dir import path
+        try:
+            from tools import tier_gate  # type: ignore[no-redef]
+        except ImportError:  # pragma: no cover - sibling missing
+            return None
+    return tier_gate.refusal_for_project(directory)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -757,6 +1035,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Working directory for opencode CLI (default: current dir)",
     )
     parser.add_argument(
+        "--enforce-scope",
+        action="store_true",
+        help="Fail with exit code 4 if any workspace path outside --directory is changed",
+    )
+    parser.add_argument(
+        "--allow-control-paths",
+        action="store_true",
+        help="Allow the worker to edit harness control paths (only when maintaining the harness)",
+    )
+    parser.add_argument(
         "--no-guardrail",
         action="store_true",
         help="Skip prepending the strict guardrail preamble",
@@ -769,7 +1057,7 @@ def main(argv: list[str] | None = None) -> int:
         "--timeout",
         type=int,
         default=900,
-        help="Timeout in seconds (default: 120)",
+        help="Timeout in seconds (default: 900)",
     )
     parser.add_argument(
         "--free",
@@ -783,6 +1071,11 @@ def main(argv: list[str] | None = None) -> int:
         "--session", default=None, help="Session id to continue or create"
     )
     parser.add_argument(
+        "--record-receipt",
+        action="store_true",
+        help="Record a task receipt to .solocode/task-receipts/",
+    )
+    parser.add_argument(
         "--sandbox",
         choices=SANDBOX_CHOICES,
         default="auto",
@@ -793,10 +1086,36 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     args = parser.parse_args(argv)
+    _tier_reason = _tier_refusal(
+        getattr(args, "directory", None) or getattr(args, "workspace", None) or "."
+    )
+    if _tier_reason:
+        print("[tier-gate] refused: " + _tier_reason, file=sys.stderr)
+        return 2
+    # Refuse a destructive prompt before any subprocess runs: the WSL probe and
+    # the model fallback list both spawn processes, so the check cannot sit next
+    # to the worker call.
+    _blocked = _blocked_prompt(args.prompt)
+    if _blocked:
+        _stderr(
+            "[control-path] refused: prompt names a blocked command (" + _blocked + ")"
+        )
+        return 2
+    if args.allow_control_paths:
+        _stderr(
+            "[control-path] --allow-control-paths given: control-path gate disabled for this run"
+        )
+    if args.enforce_scope:
+        try:
+            rel_dir = Path(args.directory).resolve().relative_to(ROOT).as_posix()
+        except ValueError:
+            rel_dir = ""
+        if rel_dir in (".", ""):
+            parser.error("--enforce-scope requires a non-root --directory")
 
     sandbox = args.sandbox
     if sandbox == "auto":
-        sandbox = "wsl" if _wsl_ready() else "win"
+        sandbox = "wsl" if sys.platform == "win32" and _wsl_ready() else "win"
         _stderr(f"sandbox=auto -> {sandbox}")
 
     if sandbox == "wsl" and args.agent == ORCHESTRATOR_AGENT:
@@ -840,40 +1159,154 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_guardrail:
         prompt = GUARDRAIL + prompt
 
-    _stderr(f"model={model}")
+    models_to_try = [model] if model else [None]
+    if model and ("deepseek-v4.1-flash" in model or model in DEEPSEEK_V41_FLASH_CHAIN):
+        if "/" not in model:
+            models_to_try = list(DEEPSEEK_V41_FLASH_CHAIN)
+        else:
+            try_index = (
+                DEEPSEEK_V41_FLASH_CHAIN.index(model)
+                if model in DEEPSEEK_V41_FLASH_CHAIN
+                else -1
+            )
+            models_to_try = [model]
+            if try_index >= 0:
+                models_to_try.extend(DEEPSEEK_V41_FLASH_CHAIN[try_index + 1 :])
+            else:
+                models_to_try.extend(
+                    [m for m in DEEPSEEK_V41_FLASH_CHAIN if m != model]
+                )
 
     # ── Run opencode CLI → parse events → log ──
     run_id = uuid.uuid4().hex
-    log_start(model or f"agent:{args.agent}", len(prompt), run_id)
     start = time.monotonic()
+    before_exc: Exception | None = None
     try:
         before = _snapshot(ROOT)
-    except Exception:  # noqa: BLE001 - report only, never fatal
+    except Exception as exc:  # noqa: BLE001 - report only by default
         before = None
-    result = run_opencode_cli(
-        prompt=prompt,
-        model=model,
-        directory=args.directory,
-        opencode_binary=opencode_binary,
-        timeout_s=args.timeout,
-        agent=args.agent,
-        session=args.session,
-        sandbox=sandbox,
-    )
+        before_exc = exc
+    if args.enforce_scope and before is None:
+        detail = f" ({type(before_exc).__name__})" if before_exc else ""
+        _stderr(f"scope: snapshot unavailable{detail}")
+        return SCOPE_ERROR_EXIT_CODE
+    _blocked = _blocked_prompt(args.prompt)
+    if _blocked:
+        _stderr(
+            "[control-path] refused: prompt names a blocked command (" + _blocked + ")"
+        )
+        return 2
+    log_start(model or f"agent:{args.agent}", len(prompt), run_id, agent=args.agent)
+    before_porcelain = _git_porcelain(Path(args.directory))
+
+    result: dict[str, Any] = {}
+    used_model = model
+    for idx, candidate_model in enumerate(models_to_try):
+        used_model = candidate_model
+        _stderr(f"model={used_model}")
+        result = run_opencode_cli(
+            prompt=prompt,
+            model=used_model or "",
+            directory=args.directory,
+            opencode_binary=opencode_binary,
+            timeout_s=args.timeout,
+            agent=args.agent,
+            session=args.session,
+            sandbox=sandbox,
+        )
+        if not result.get("error"):
+            break
+        error_msg = str(result.get("error"))
+        if not _looks_like_model_exhausted(error_msg) or idx + 1 >= len(models_to_try):
+            break
+        next_model = models_to_try[idx + 1]
+        _stderr(
+            f"[opencode_delegate] Model {used_model} exhausted/failed ({error_msg[:80]}), "
+            f"falling back to {next_model}..."
+        )
+
     elapsed = time.monotonic() - start
 
     log_usage(
-        model or f"agent:{args.agent}",
+        used_model or f"agent:{args.agent}",
         len(prompt),
         elapsed,
         result,
         run_id,
         sandbox=sandbox,
+        agent=args.agent,
     )
-    _report_scope(before, args.directory, result)
+    scope_code = _check_scope(
+        before,
+        args.directory,
+        result,
+        enforce=args.enforce_scope,
+        before_exc=before_exc,
+    )
+    if not args.allow_control_paths:
+        _control = _new_control_violations(args.directory, before_porcelain)
+        if _control:
+            _stderr(
+                "[control-path] worker changed harness control paths: "
+                + ", ".join(_control)
+            )
+            if result.get("text"):
+                _stderr("--- worker output (control-path violation) ---")
+                _stderr(result["text"][-4000:])
+            return 3
+    # The six Claude Code session hooks are gone with that engine; the checks
+    # they performed still apply, and the wrapper is the one place that can run
+    # them for every engine.
+    try:
+        import post_run_checks
+    except ImportError:  # pragma: no cover - script-dir import path
+        from tools import post_run_checks  # type: ignore[no-redef]
+    if post_run_checks.main(["--directory", args.directory, "--strict"]) == 3:
+        _stderr("[post-run] blocking finding; see the lines above")
+        return 3
+
+    if getattr(args, "record_receipt", False):
+        try:
+            task_receipt_mod = _load_sibling("task_receipt")
+            status_str = (
+                "VERIFIED"
+                if scope_code == 0 and not result.get("error")
+                else (
+                    "SCOPE_VIOLATION"
+                    if scope_code == SCOPE_ERROR_EXIT_CODE
+                    else "FAILED"
+                )
+            )
+            r_path = task_receipt_mod.record_task_receipt(
+                task=prompt,
+                worker="opencode",
+                model=used_model
+                or (f"agent:{args.agent}" if args.agent else "default"),
+                allowed_directory=args.directory,
+                status=status_str,
+                run_id=run_id,
+            )
+            _stderr(f"task_receipt: {r_path.name}")
+        except Exception as exc:  # noqa: BLE001 - receipt recording is non-blocking
+            _stderr(f"task_receipt: unavailable ({type(exc).__name__})")
 
     # ── Output ──
+    if scope_code != 0:
+        if result.get("timed_out") and result.get("text"):
+            # --enforce-scope reports even for a failed run, so a run that timed out
+            # and wrote outside --directory lands here with its fragment unprinted.
+            _stderr("--- partial output before the timeout (last 2000 chars) ---")
+            _stderr(result["text"][-2000:])
+        if result.get("error"):
+            _stderr(f"Error: {result['error']}")
+        return scope_code
+
     if result.get("error"):
+        if result.get("timed_out") and result.get("text"):
+            # stdout is parsed by the caller, so the fragment leaves through stderr;
+            # without it a killed run leaves the operator with nothing to read.
+            _stderr("--- partial output before the timeout (last 2000 chars) ---")
+            _stderr(result["text"][-2000:])
         _stderr(f"Error: {result['error']}")
         return 2
 

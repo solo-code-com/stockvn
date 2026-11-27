@@ -318,12 +318,14 @@
     "has_quarter": true,
     "has_prospectus": true,
     "has_market": true,
-    "has_model": true,
-    "score": 100,
+    "has_model": false,
+    "score": 90,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-    "gaps": []
+    "gaps": [
+      "Chưa có Model SSOT"
+    ]
   },
   {
     "symbol": "BTW",
@@ -1916,12 +1918,14 @@
     "has_quarter": true,
     "has_prospectus": true,
     "has_market": true,
-    "has_model": true,
-    "score": 100,
+    "has_model": false,
+    "score": 90,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-    "gaps": []
+    "gaps": [
+      "Chưa có Model SSOT"
+    ]
   },
   {
     "symbol": "ABB",
@@ -2345,12 +2349,14 @@
     "has_quarter": true,
     "has_prospectus": true,
     "has_market": true,
-    "has_model": true,
-    "score": 100,
+    "has_model": false,
+    "score": 90,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
-    "gaps": []
+    "gaps": [
+      "Chưa có Model SSOT"
+    ]
   },
   {
     "symbol": "AGG",
@@ -3711,14 +3717,15 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 75,
+    "has_model": false,
+    "score": 65,
     "readiness_status": "GOOD",
     "readiness_label": "KHÁ (CÓ KIỂM TOÁN)",
     "readiness_badge": "bg-sky-500/20 text-sky-400 border border-sky-500/30",
     "gaps": [
       "Thiếu Soát xét",
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {
@@ -12971,13 +12978,14 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 90,
+    "has_model": false,
+    "score": 80,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {
@@ -17006,13 +17014,14 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 90,
+    "has_model": false,
+    "score": 80,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {
@@ -20297,13 +20306,14 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 90,
+    "has_model": false,
+    "score": 80,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {
@@ -20625,14 +20635,15 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 60,
-    "readiness_status": "GOOD",
-    "readiness_label": "KHÁ (CÓ KIỂM TOÁN)",
-    "readiness_badge": "bg-sky-500/20 text-sky-400 border border-sky-500/30",
+    "has_model": false,
+    "score": 50,
+    "readiness_status": "MEDIUM",
+    "readiness_label": "TRUNG BÌNH",
+    "readiness_badge": "bg-amber-500/20 text-amber-400 border border-amber-500/30",
     "gaps": [
       "Thiếu Kiểm toán",
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {
@@ -24191,13 +24202,14 @@
     "has_quarter": true,
     "has_prospectus": false,
     "has_market": true,
-    "has_model": true,
-    "score": 90,
+    "has_model": false,
+    "score": 80,
     "readiness_status": "READY",
     "readiness_label": "ĐỦ DỮ LIỆU",
     "readiness_badge": "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30",
     "gaps": [
-      "Thiếu Cáo bạch"
+      "Thiếu Cáo bạch",
+      "Chưa có Model SSOT"
     ]
   },
   {

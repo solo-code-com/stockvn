@@ -1,0 +1,96 @@
+{
+  "ticker": "GAS",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "DEFAULT",
+  "method": "DCF_FCFF_2STAGE",
+  "version": "2.2.0",
+  "equity_total": 68000000000000.0,
+  "nci": 2800000000000.0,
+  "equity_parent": 65200000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 11800000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 10856000000000.0,
+    "eps_ttm_core": 4726.78,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 0.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 4726.78,
+  "eps_basis": "core_ttm",
+  "ke": 0.0895,
+  "g": 0.025,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.0895,
+    "g": 0.025,
+    "wacc": 0.08586
+  },
+  "fv": {
+    "bear": 70200,
+    "base": 105000,
+    "bull": 150200,
+    "severe": 50700
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 của StockVN v2.2 cho mô hình DCF 2 giai đoạn.",
+  "fv_used_for_signal": "base",
+  "z_score": 7.8981,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.494565,
+    "x2": 0.211957,
+    "x3": 0.165217,
+    "x4": 2.716667
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu",
+      "base": 0.065,
+      "kich_ban": 0.035
+    },
+    {
+      "bien": "Biên EBIT mục tiêu",
+      "base": 0.155,
+      "kich_ban": 0.13
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Tăng trưởng doanh thu suy thoái",
+      "base": 0.065,
+      "kich_ban": 0.01
+    },
+    {
+      "bien": "WACC căng thẳng",
+      "base": 0.0859,
+      "kich_ban": 0.1059
+    }
+  ],
+  "invalidation_threshold": 50700,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/GAS_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/GAS_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/GAS_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/GAS_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/GAS_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.9]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

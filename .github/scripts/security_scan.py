@@ -97,9 +97,6 @@ SKIP_DIRS = {
     ".ruff_cache",
     ".pytest_cache",
     ".solocode",
-    "downloads_ssc",
-    ".local_packages",
-    "tools_excel",
 }
 # Files git-ignored in this repo — skip to avoid flagging local dev secrets
 SKIP_NAMES: set[str] = {".env"}
@@ -119,10 +116,6 @@ SKIP_EXTENSIONS = {
     ".min.js",
     ".min.css",
     ".pyc",
-    ".pdf",
-    ".xlsm",
-    ".xlsx",
-    ".csv",
 }
 
 # Documentation and prose. Secrets are still scanned here; `UNSAFE_PATTERNS` are
@@ -228,7 +221,6 @@ def should_skip(file_path: Path, extra_skip_dirs: frozenset[str] = frozenset()) 
         "secret-scan.test.js",
         "security_scan.py",
         "test_claude_guard.py",
-        "test_codex_guard.py",
         "test_secret_patterns.py",
     }:
         return True
@@ -288,15 +280,11 @@ def main():
 
     all_findings = []
     file_count = 0
-    import os
-    for root_dir, dir_names, file_names in os.walk(project_path):
-        dir_names[:] = [d for d in dir_names if d not in SKIP_DIRS and d not in reference_dirs]
-        for fname in file_names:
-            file_path = Path(root_dir) / fname
-            if not should_skip(file_path, reference_dirs):
-                file_count += 1
-                findings = scan_file(file_path, strict)
-                all_findings.extend(findings)
+    for file_path in project_path.rglob("*"):
+        if file_path.is_file() and not should_skip(file_path, reference_dirs):
+            file_count += 1
+            findings = scan_file(file_path, strict)
+            all_findings.extend(findings)
 
     print(f"Files scanned: {file_count}")
 

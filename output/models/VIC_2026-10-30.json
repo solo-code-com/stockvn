@@ -1,0 +1,96 @@
+{
+  "ticker": "VIC",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "REAL_ESTATE",
+  "method": "RE_RNAV_ADJUSTED_PB",
+  "version": "2.2.0",
+  "equity_total": 155000000000000.0,
+  "nci": 82000000000000.0,
+  "equity_parent": 73000000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 4200000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 4095630000000.0,
+    "eps_ttm_core": 1071.13,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 18335000000000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 1071.13,
+  "eps_basis": "core_ttm",
+  "ke": 0.11425,
+  "g": 0.03,
+  "ke_override_reason": "CAPM chuẩn theo Blume-adjusted Beta BĐS và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.11425,
+    "g": 0.03,
+    "wacc": 0.11425
+  },
+  "fv": {
+    "bear": 4300,
+    "base": 7600,
+    "bull": 9300,
+    "severe": 4300
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá BĐS RNAV 70% + P/B 30%.",
+  "fv_used_for_signal": "base",
+  "z_score": -0.0,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": -0.057931,
+    "x2": 0.021793,
+    "x3": 0.025517,
+    "x4": 0.12807
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Chiết khấu rủi ro RNAV",
+      "base": 0.25,
+      "kich_ban": 0.4
+    },
+    {
+      "bien": "Độ trễ bàn giao pháp lý (năm)",
+      "base": 0.0,
+      "kich_ban": 1.0
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Chiết khấu rủi ro RNAV đóng băng",
+      "base": 0.25,
+      "kich_ban": 0.55
+    },
+    {
+      "bien": "Độ trễ dự án đóng băng pháp lý",
+      "base": 0.0,
+      "kich_ban": 2.0
+    }
+  ],
+  "invalidation_threshold": 4300,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/VIC_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "nci": "[PDF:downloads_ssc/VIC_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "equity_parent": "[PDF:downloads_ssc/VIC_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.10]",
+    "eps_core": "[PDF:downloads_ssc/VIC_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.12]",
+    "z_score": "[PDF:downloads_ssc/VIC_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.11]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

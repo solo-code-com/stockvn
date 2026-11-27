@@ -197,7 +197,7 @@ class CommercialBankValuationEngine(BaseValuationEngine):
             },
             "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình Residual Income & Justified P/B ngân hàng.",
             "fv_used_for_signal": "base",
-            "z_score": 0.0,
+            "z_score": None,
             "z_model": "N/A",
             "z_components": {"x1": 0.0, "x2": 0.0, "x3": 0.0, "x4": 0.0},
             "bank_metrics": {

@@ -1,11 +1,14 @@
 ---
 name: "Shared State — Cross-Engine Collaboration (Local-Only)"
-description: "Auto-loaded at session start. Tất cả engine đọc/ghi `.solocode/shared-state.db` (SQLite)."
+description: "Auto-loaded at session start. Mọi engine **đọc** được `.solocode/shared-state.db` (SQLite)."
 ---
 
 # Shared State — Cross-Engine Collaboration (Local-Only)
 
-> Auto-loaded at session start. Tất cả engine đọc/ghi `.solocode/shared-state.db` (SQLite).
+> Auto-loaded at session start. Mọi engine **đọc** được `.solocode/shared-state.db` (SQLite).
+> Chỉ hook lifecycle hoặc một lệnh gọi `SharedState` tường minh mới **ghi** vào đó. Kilo có hook
+> nhưng chỉ ghi `.kilo/state/*.json`; OpenCode, Copilot và Gemini không có lifecycle hook, nên
+> session của chúng không để lại row nào.
 > File này KHÔNG được commit vào git — chỉ tồn tại local trên máy đang chạy các engine.
 
 ## Cái gì đang thực sự chạy (snapshot 2026-09-26)
@@ -16,7 +19,7 @@ một snapshot, sẽ cũ theo thời gian:
 
 | Bảng | Rows (snapshot) | Ai ghi |
 |---|---:|---|
-| `session_log` | 1000 | **Tự động** — `pre_compact.py` (Claude) + `codex_session.py` (Codex) |
+| `session_log` | 1000 | **Tự động** — `pre_compact.py` (Claude) |
 | `active_locks` | 1 | Writer lấy lock theo path; tự hết hạn sau `LOCK_TIMEOUT_HOURS` = 2 giờ |
 | `features` | 0 | Không ai — dùng git log + `MEMORY.md` thay thế |
 | `shared_memory_*` | 0 | Không ai — `MEMORY.md` đã làm việc này |
@@ -25,11 +28,19 @@ Một bản mô tả "Session Protocol (MANDATORY)" 9 bước từng nằm ở �
 trong đó **0/9 bước thực sự được chạy**. Nó đã bị gỡ: một quy trình
 bắt buộc mà không gì kiểm chứng chỉ dạy agent tin vào thứ không có thật.
 
-### Session start / end — không cần làm gì thủ công
-Hook Claude lo phần này, nhưng ghi vào **hai store khác nhau** (xem bảng dưới).
+### Session start / end — chỉ tự động ở engine có lifecycle hook
+
+Claude Code có hook vòng đời và ghi vào **hai store khác nhau** (xem bảng dưới):
 `session_start.py` đọc `.solocode/sessions.db` và bơm bối cảnh; `session_end.py`
 ghi vào `.solocode/sessions.db`; `pre_compact.py` ghi checkpoint vào
 `.solocode/shared-state.db` và nhắc ghi `.solocode/context-checkpoint.json`.
+Kilo Code có hook vòng đời riêng nhưng chỉ ghi file JSON trong `.kilo/state/`,
+không đụng tới hai store đó.
+
+OpenCode, Copilot và Gemini **không** có lifecycle hook, nên phiên của chúng không
+tự động được ghi lại: đừng giả định có dòng mới trong bảng session sau một phiên như
+vậy. Nếu cần lưu, gọi `SharedState.add_session_entry` từ code —
+`.claude/hooks/pre_compact.py` dòng 88 là ví dụ đang chạy.
 
 ### Hai SQLite store — đừng nhầm
 
@@ -38,7 +49,7 @@ và **không** phải hai nguồn sự thật cho cùng một dữ liệu:
 
 | Store | Bảng | Writer | Reader | Mục đích |
 |---|---|---|---|---|
-| `.solocode/shared-state.db` | `session_log`, `active_locks`, `shared_memory_*` | `pre_compact.py`, `codex_session.py`, `codex_guard.py` (locks) | `tools/shared_state.py` CLI, `garden.py`, `test_integration.py` | Nhật ký sự kiện đa engine + khoá file |
+| `.solocode/shared-state.db` | `session_log`, `active_locks`, `shared_memory_*` | `pre_compact.py`, `acquire_lock` (locks) | `tools/shared_state.py` CLI, `garden.py`, `test_integration.py` | Nhật ký sự kiện đa engine + khoá file |
 | `.solocode/sessions.db` | `sessions` | `.claude/hooks/session_start.py`, `session_end.py` (qua `session_persistence`) | `session_persistence.py`, `session_analytics.py`, `session_start.py` | Vòng đời phiên (start/end/duration/files/status) cho analytics |
 
 Quyết định (2026-09-26): **giữ song song, ghi rõ vai trò**, không hợp nhất khi chưa

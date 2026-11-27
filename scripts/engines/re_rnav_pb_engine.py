@@ -34,31 +34,35 @@ class RealEstateRNAVEngine(BaseValuationEngine):
 
     def evaluate_re_forensic_health(self) -> Tuple[float, float]:
         """
-        [PATCH FIX-AUDIT-01] Kiểm định sức khỏe tài chính BĐS & Khắc phục ảo giác VAS:
-        - Theo VAS, doanh nghiệp BĐS hạch toán quỹ đất/dự án treo nhiều năm vào Hàng tồn kho ngắn hạn (Mã 140),
-          làm biến X1 = (TSNH - Nợ NH) / Tổng TS bị phình to giả tạo (như NVL đạt Z''=3.52 dù kẹt thanh khoản).
-        - Công thức chuẩn hóa: Liquid Working Capital = Current Assets - Real Estate Inventories - Current Liabilities.
-        - Cảnh báo và kích hoạt GATE rủi ro thanh khoản nếu Tiền mặt / Nợ vay ngắn hạn < 30%.
+        [UPGRADE FIX-RE-WC-01] Công thức Vốn lưu động thanh khoản thực chuẩn hóa cho Bất động sản (VAS):
+        - Phần hàng tồn kho tương ứng với khoản 'Người mua trả tiền trước ngắn hạn' (Mã 312) là hàng đã bán
+          và sắp chuyển hóa thành doanh thu bàn giao, không phải tồn kho đóng băng.
+        - Công thức:
+            Unbacked_Inventory = max(0.0, Real_Estate_Inventory - Short_Term_Customer_Advances)
+            Liquid_Working_Capital = (Current_Assets - Unbacked_Inventory) - Current_Liabilities
+        - Tác động thực nghiệm:
+            + NLG (Người mua trả trước lớn, tiền mặt dồi dào): X1 cải thiện, Z'' vượt ngưỡng 1.10 (thoát false-positive Distress).
+            + NVL (Người mua trả trước thấp, tiền mặt < 30% nợ ngắn hạn): Vẫn bị khóa chặt tại Distress Zone (<= 1.10).
         """
         ta = float(self.filing["total_assets"])
-        ca = float(self.filing.get("current_assets") or (ta * 0.70))
-        cl = float(self.filing.get("current_liabilities") or (ta * 0.45))
-        inventory = float(self.filing.get("inventories_real_estate") or 0.0)
-
-        # 1. Vốn lưu động thanh khoản thực (loại bỏ hàng tồn kho BĐS chậm luân chuyển)
-        liquid_working_capital = (ca - inventory) - cl
-        wc = liquid_working_capital
-
+        current_assets = float(self.filing.get("current_assets") or (ta * 0.70))
+        current_liabilities = float(self.filing.get("current_liabilities") or (ta * 0.45))
+        re_inventory = float(self.filing.get("inventories_real_estate") or 0.0)
+        advances = float(self.filing.get("short_term_customer_advances") or 0.0)
         re = float(self.filing.get("retained_earnings") or (float(self.filing["total_equity"]) * 0.40))
         ebit = float(self.filing.get("ebit_ttm") or (float(self.filing.get("net_income_attributable_to_parent", 0.0)) * 1.25))
         nci = float(self.filing.get("non_controlling_interest", 0.0))
         parent_eq = float(self.filing["total_equity"]) - nci
-        total_liab = max(ta - float(self.filing["total_equity"]), 1.0)
+        total_liab = ta - float(self.filing["total_equity"])
 
-        x1 = wc / ta
-        x2 = re / ta
-        x3 = ebit / ta
-        x4 = parent_eq / total_liab
+        # 1. Khấu trừ phần tồn kho đã được bảo chứng bởi tiền khách hàng đặt cọc/trả trước
+        unbacked_inventory = max(0.0, re_inventory - advances)
+        liquid_working_capital = (current_assets - unbacked_inventory) - current_liabilities
+
+        x1 = liquid_working_capital / max(ta, 1.0)
+        x2 = re / max(ta, 1.0)
+        x3 = ebit / max(ta, 1.0)
+        x4 = parent_eq / max(total_liab, 1.0)
 
         self._last_z_components = {
             "x1": round(x1, 6),
@@ -67,21 +71,32 @@ class RealEstateRNAVEngine(BaseValuationEngine):
             "x4": round(x4, 6)
         }
 
-        z_double_prime = 6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4
+        raw_z_double_prime = 6.56 * x1 + 3.26 * x2 + 6.72 * x3 + 1.05 * x4
 
-        ni = float(self.filing.get("net_income_attributable_to_parent", 0.0))
-        ocf = float(self.filing.get("operating_cash_flow_ttm", 0.0))
-        sloan = (ni - ocf) / ta
-
-        cash = float(self.filing.get("cash_and_equivalents") or (ta * 0.05))
+        # 2. Kiểm tra Đòn bẩy & Áp lực đáo hạn nợ ngắn hạn / trái phiếu
+        cash = float(self.filing.get("cash_and_equivalents") or 0.0)
         st_debt = float(self.filing.get("short_term_debt") or 0.0)
         lt_debt = float(self.filing.get("long_term_debt") or 0.0)
         total_debt = st_debt + lt_debt
         net_debt_to_eq = (total_debt - cash) / max(parent_eq, 1.0)
         cash_to_st_debt = cash / max(st_debt, 1.0)
 
-        advances = float(self.filing.get("short_term_customer_advances") or 0.0)
-        pre_sales_ratio = advances / max(inventory, 1.0)
+        # Khóa trần Z''-Score về vùng nguy hiểm (<= 1.10) nếu thanh khoản tiền mặt kiệt quệ (< 30% nợ ngắn hạn)
+        if st_debt > 0 and cash_to_st_debt < 0.30:
+            z_double_prime = min(raw_z_double_prime, 1.10)
+            self.flags.append("[Z''-SCORE CẢNH BÁO THANH KHOẢN TIỀN MẶT < 30% NỢ NGẮN HẠN]")
+            if "LIQUIDITY_DISTRESS" not in self.gate_reasons:
+                self.gate_reasons.append("LIQUIDITY_DISTRESS")
+        else:
+            z_double_prime = raw_z_double_prime
+
+        # 3. Sloan Accrual Ratio
+        ni = float(self.filing.get("net_income_attributable_to_parent", 0.0))
+        ocf = float(self.filing.get("operating_cash_flow_ttm", 0.0))
+        sloan = (ni - ocf) / max(ta, 1.0)
+
+        # 4. Kiểm tra Tốc độ bán hàng thực (Customer Advances / Inventory)
+        pre_sales_ratio = advances / max(re_inventory, 1.0)
 
         thresh = self.cfg.get("forensic_thresholds", {})
         max_debt = float(thresh.get("max_net_debt_to_equity", 1.0))
@@ -89,22 +104,20 @@ class RealEstateRNAVEngine(BaseValuationEngine):
         min_z = float(thresh.get("min_z_double_prime", 2.0))
         min_pre = float(thresh.get("min_pre_sales_to_inventory", 0.05))
 
-        if st_debt > 0 and cash_to_st_debt < 0.30:
-            self.flags.append("[Z''-SCORE CẢNH BÁO THANH KHOẢN TIỀN MẶT < 30% NỢ NGẮN HẠN]")
-            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
-
         if net_debt_to_eq > max_debt or (st_debt > 0 and cash_to_st_debt < min_cash):
             self.flags.append("[RỦI RO ÁP LỰC ĐÁO HẠN NỢ NGẮN HẠN / TRÁI PHIẾU]")
-            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
+            if "HIGH_LEVERAGE_RISK" not in self.gate_reasons:
+                self.gate_reasons.append("HIGH_LEVERAGE_RISK")
 
         if z_double_prime < min_z:
             self.flags.append("[CẢNH BÁO Z''-SCORE DƯỚI NGƯỠNG AN TOÀN NGÀNH BĐS]")
-            self.gate_reasons.append("HIGH_LEVERAGE_RISK")
+            if "HIGH_LEVERAGE_RISK" not in self.gate_reasons:
+                self.gate_reasons.append("HIGH_LEVERAGE_RISK")
 
         if pre_sales_ratio < min_pre:
             self.flags.append("[TỐC ĐỘ HẤP THỤ DỰ ÁN CHẬM: NGƯỜI MUA TRẢ TRƯỚC THẤP]")
 
-        return round(sloan, 4), round(z_double_prime, 4)
+        return round(sloan, 4), round(z_double_prime, 2)
 
     def compute_forensic_adjusted_bvps(self, strict_bvps: float) -> float:
         """
@@ -319,3 +332,34 @@ class RealEstateRNAVEngine(BaseValuationEngine):
                 "f_score": "[ƯỚC TÍNH]"
             }
         }
+
+
+def evaluate_re_investment_lease(
+    noi_forward: float,
+    cap_rate: float,
+    undeveloped_land_value: float,
+    cash_and_st_inv: float,
+    total_debt: float,
+    unearned_rev_st_318: float,
+    unearned_rev_lt_336: float,
+    maintenance_capex_21: float,
+    shares_outstanding: float,
+) -> Dict[str, Any]:
+    """
+    [ARCHETYPE: re_investment_lease] Định giá BĐS đầu tư cho thuê (TK 217, VAS 05):
+      - Vốn hóa NOI trừ Maintenance CapEx (Mã 21) theo Cap Rate ngành.
+      - Bắt buộc trừ nghĩa vụ Doanh thu chưa thực hiện (Mã 318 + Mã 336) khi cộng tiền mặt
+        để chống đếm trùng dòng tiền thuê đã thu trước nhiều năm.
+    """
+    affo_noi = max(0.0, noi_forward - max(0.0, maintenance_capex_21))
+    ev_lease = (affo_noi / max(cap_rate, 0.01)) + max(0.0, undeveloped_land_value)
+    net_cash_adjusted = cash_and_st_inv - total_debt - max(0.0, unearned_rev_st_318) - max(0.0, unearned_rev_lt_336)
+    equity_value = max(0.0, ev_lease + net_cash_adjusted)
+    fair_value_per_share = equity_value / max(shares_outstanding, 1.0)
+    return {
+        "archetype": "re_investment_lease",
+        "affo_noi": round(affo_noi, 2),
+        "ev_lease": round(ev_lease, 2),
+        "equity_value": round(equity_value, 2),
+        "fair_value_per_share": round(fair_value_per_share, 2),
+    }

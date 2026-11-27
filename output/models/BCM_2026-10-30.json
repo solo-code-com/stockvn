@@ -1,0 +1,96 @@
+{
+  "ticker": "BCM",
+  "as_of_date": "2026-10-30",
+  "fs_period": "6T/2026",
+  "score_period": "6T/2026",
+  "unit": "VND",
+  "sector": "INDUSTRIAL_PARK",
+  "method": "IP_SOTP_VALUATION",
+  "version": "2.2.1",
+  "equity_total": 20500000000000.0,
+  "nci": 2100000000000.0,
+  "equity_parent": 18400000000000.0,
+  "ni_parent_6m": null,
+  "ni_parent_ttm": 2650000000000.0,
+  "unusual_items": [],
+  "core_earnings": {
+    "core_earnings": 2477750000000.0,
+    "eps_ttm_core": 2393.96,
+    "basis": "core_ttm",
+    "blockers": []
+  },
+  "interest_coverage": {
+    "total_interest_obligation": 1490400000000.0,
+    "capitalized_interest": null,
+    "cash_interest_coverage": null,
+    "flags": []
+  },
+  "eps_core": 2393.96,
+  "eps_basis": "core_ttm",
+  "ke": 0.09925,
+  "g": 0.028,
+  "ke_override_reason": "CAPM chuẩn theo Beta KCN và ERP thị trường Việt Nam",
+  "fv_inputs": {
+    "ke": 0.09925,
+    "g": 0.028,
+    "wacc": 0.085177
+  },
+  "fv": {
+    "bear": 11300,
+    "base": 17300,
+    "bull": 22400,
+    "severe": 11900
+  },
+  "weights": {
+    "bear": 0.25,
+    "base": 0.5,
+    "bull": 0.25
+  },
+  "weights_rationale": "Phân bổ kịch bản chuẩn mực 25/50/25 cho mô hình định giá SOTP KCN.",
+  "fv_used_for_signal": "base",
+  "z_score": 3.6583,
+  "z_model": "Z''",
+  "z_components": {
+    "x1": 0.357407,
+    "x2": 0.096296,
+    "x3": 0.062963,
+    "x4": 0.549254
+  },
+  "f_score": 7,
+  "bear_drivers": [
+    {
+      "bien": "Tỷ giá USD/VND kịch bản thận trọng",
+      "base": 25400,
+      "kich_ban": 25100
+    },
+    {
+      "bien": "Chiết khấu rủi ro SOTP",
+      "base": 0.15,
+      "kich_ban": 0.28
+    }
+  ],
+  "severe_drivers": [
+    {
+      "bien": "Chiết khấu rủi ro SOTP đóng băng",
+      "base": 0.15,
+      "kich_ban": 0.4
+    },
+    {
+      "bien": "Tăng trưởng giá thuê KCN",
+      "base": 0.045,
+      "kich_ban": 0.025
+    }
+  ],
+  "invalidation_threshold": 11900,
+  "invalidation_basis": "severe",
+  "red_flags": [],
+  "data_gaps": [],
+  "sources": {
+    "equity_total": "[PDF:downloads_ssc/BCM_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.13]",
+    "nci": "[PDF:downloads_ssc/BCM_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.13]",
+    "equity_parent": "[PDF:downloads_ssc/BCM_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.13]",
+    "eps_core": "[PDF:downloads_ssc/BCM_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.14]",
+    "z_score": "[PDF:downloads_ssc/BCM_14082026_BCTC_HN_Soat_Xet_6T2026.pdf p.13]",
+    "f_score": "[ƯỚC TÍNH]"
+  }
+}

@@ -107,19 +107,33 @@ def _looks_like_quota_error(text: str) -> bool:
 
 
 def find_agy_binary() -> str | None:
-    """Find agy.exe through PATH, then its standard Windows install location."""
+    """Find agy binary through PATH, then standard Windows/POSIX install locations."""
     on_path = shutil.which("agy")
     if on_path:
         return on_path
 
+    # Standard Windows install locations
     local_app_data = os.environ.get("LOCALAPPDATA")
     if local_app_data:
         candidate = Path(local_app_data) / "agy" / "bin" / "agy.exe"
         if candidate.is_file():
             return str(candidate)
 
-    candidate = Path.home() / "AppData" / "Local" / "agy" / "bin" / "agy.exe"
-    return str(candidate) if candidate.is_file() else None
+    win_cand = Path.home() / "AppData" / "Local" / "agy" / "bin" / "agy.exe"
+    if win_cand.is_file():
+        return str(win_cand)
+
+    # Standard POSIX install locations
+    for posix_cand in (
+        Path.home() / ".local" / "bin" / "agy",
+        Path.home() / ".gemini" / "antigravity" / "bin" / "agy",
+        Path("/usr/local/bin/agy"),
+        Path.home() / ".npm-global" / "bin" / "agy",
+    ):
+        if posix_cand.is_file() and os.access(posix_cand, os.X_OK):
+            return str(posix_cand)
+
+    return None
 
 
 def parse_ndjson_events(output: str) -> dict[str, Any]:
@@ -138,6 +152,7 @@ def parse_ndjson_events(output: str) -> dict[str, Any]:
     deltas: list[str] = []
     saw_result = False
 
+    invalid_payload = None
     for line in output.splitlines():
         if not line.strip():
             continue
@@ -145,6 +160,12 @@ def parse_ndjson_events(output: str) -> dict[str, Any]:
             event = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if not isinstance(event, dict):
+            invalid_payload = "expected a JSON object event"
+            continue
+        if "part" in event and not isinstance(event["part"], dict):
+            result["error"] = "invalid NDJSON event payload: part must be an object"
+            return result
         result["events"].append(event)
         result["conversation_id"] = result["conversation_id"] or event.get(
             "conversation_id"
@@ -152,11 +173,20 @@ def parse_ndjson_events(output: str) -> dict[str, Any]:
 
         if event.get("event") == "step_update":
             step = event.get("step_update", {})
+            if not isinstance(step, dict):
+                result["error"] = "invalid step_update payload: expected an object"
+                return result
             text_delta = step.get("text_delta")
             if isinstance(text_delta, str):
                 deltas.append(text_delta)
             if step.get("step_type") == "tool" and step.get("state") == "ERROR":
-                tool_error = step.get("tool_info", {}).get("error", {})
+                tool_info = step.get("tool_info", {})
+                if not isinstance(tool_info, dict) or not isinstance(
+                    tool_info.get("error", {}), dict
+                ):
+                    result["error"] = "invalid tool payload"
+                    return result
+                tool_error = tool_info.get("error", {})
                 result["tool_errors"].append(
                     {
                         "tool": step.get("tool_name"),
@@ -169,6 +199,9 @@ def parse_ndjson_events(output: str) -> dict[str, Any]:
         if event.get("event") == "result":
             saw_result = True
             final = event.get("result", {})
+            if not isinstance(final, dict):
+                result["error"] = "invalid result payload: expected an object"
+                return result
             result["response"] = final.get("response")
             result["status"] = final.get("status")
             result["usage"] = final.get("usage")
@@ -182,7 +215,9 @@ def parse_ndjson_events(output: str) -> dict[str, Any]:
     result["text"] = "".join(deltas)
     if not result["text"] and isinstance(result["response"], str):
         result["text"] = result["response"]
-    if not result["events"]:
+    if invalid_payload and not result["events"]:
+        result["error"] = f"invalid NDJSON event payload: {invalid_payload}"
+    elif not result["events"]:
         result["error"] = "Antigravity produced no NDJSON events"
     elif not saw_result:
         result["error"] = "Antigravity stream ended without a result event"
@@ -200,9 +235,15 @@ def resolve_allowed_directory(value: str, target_dir: Path) -> tuple[Path, str]:
     try:
         relative = resolved.relative_to(target_dir)
     except ValueError as exc:
-        raise ValueError("--allow-dir must stay inside --target-dir") from exc
+        raise ValueError(
+            "--allow-dir must stay inside --target-dir "
+            "(the path is resolved against --target-dir, not the repo root)"
+        ) from exc
     if not resolved.is_dir():
-        raise ValueError(f"--allow-dir is not a directory: {resolved}")
+        raise ValueError(
+            f"--allow-dir is not a directory: {resolved} "
+            f"(resolved against --target-dir {target_dir})"
+        )
     relative_path = relative.as_posix() or "."
     if relative_path == ".":
         raise ValueError("--allow-dir . is not permitted; choose a narrower directory")
@@ -312,9 +353,24 @@ def run_agy_cli(
         run_id, process.returncode, state="timeout" if timed_out else "exited"
     )
     if timed_out:
-        return {"text": "", "error": f"Timeout after {timeout_s}s"}, 124
+        result: dict[str, Any] = {"text": "", "error": f"Timeout after {timeout_s}s"}
+        if stdout.strip():
+            # The stream was cut off mid-run, but its complete lines still parse:
+            # keep those events so a timeout is not reported as total silence.
+            try:
+                parsed: dict[str, Any] | None = parse_ndjson_events(stdout)
+            except (AttributeError, TypeError):
+                parsed = None
+            result = parsed or result
+            result["text"] = result["text"] or stdout
+            result["error"] = f"Timeout after {timeout_s}s"
+        result["timed_out"] = True
+        return result, 124
 
-    parsed = parse_ndjson_events(stdout)
+    try:
+        parsed = parse_ndjson_events(stdout)
+    except (AttributeError, TypeError) as exc:
+        return {"text": "", "error": f"invalid NDJSON event payload: {exc}"}, 1
     parsed["stderr"] = stderr or ""
     if process.returncode != 0:
         parsed["error"] = (
@@ -387,10 +443,53 @@ def log_usage(
         pass  # usage logging must never break a run
 
 
+def _git_porcelain(root: Path) -> str:
+    """`git status --porcelain` for the enclosing repository, or "".
+
+    Empty is the silent answer on purpose: a workspace without git metadata
+    cannot be judged this way, and a false failure would teach callers to pass
+    --allow-control-paths as a matter of habit.
+    """
+    try:
+        proc = subprocess.run(  # noqa: S603 -- fixed argv, no shell
+            ["git", "-C", str(root), "status", "--porcelain"],  # noqa: S607
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError, TypeError):
+        return ""
+    if proc.returncode != 0:
+        return ""
+    return proc.stdout
+
+
+def _blocked_prompt(prompt: str) -> str | None:
+    """Return the first destructive rule the prompt names, if any.
+
+    agy never meets .claude/hooks/guard.py, so the shared rule table is applied
+    to the prompt before a session is created or any quota is spent.
+    """
+    try:
+        import guard_rules
+    except ImportError:  # pragma: no cover - script-dir import path
+        from tools import guard_rules  # type: ignore[no-redef]
+    return guard_rules.match_prompt(prompt)
+
+
 def main(argv: list[str] | None = None) -> int:
     _make_streams_encoding_safe()
     parser = argparse.ArgumentParser(
-        description="Antigravity headless delegation wrapper"
+        description="Antigravity headless delegation wrapper",
+        epilog=(
+            "CLI contract:\n"
+            "  * --auto-approve and --allow-tools are mutually exclusive\n"
+            "  * --allow-dir is resolved relative to --target-dir, not the repo root\n"
+            '  * --allow-dir must be a proper subdirectory of --target-dir; "." is rejected\n'
+            "  * working example: --target-dir tmp/eval --allow-dir arm --auto-approve\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("prompt", help="Self-contained task for the worker")
     parser.add_argument(
@@ -404,6 +503,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--allow-dir",
         help="Writable directory inside --target-dir; required with --auto-approve",
+    )
+    parser.add_argument(
+        "--allow-control-paths",
+        action="store_true",
+        help="Allow the worker to edit harness control paths (only when maintaining the harness)",
     )
     parser.add_argument(
         "--auto-approve", action="store_true", help="Allow writes inside --allow-dir"
@@ -480,6 +584,13 @@ def main(argv: list[str] | None = None) -> int:
     before = (
         snapshot_workspace(target_dir) if args.auto_approve or args.allow_tools else {}
     )
+
+    _blocked = _blocked_prompt(prompt)
+    if _blocked:
+        _stderr(
+            "[control-path] refused: prompt names a blocked command (" + _blocked + ")"
+        )
+        return 2
     session_id = f"antigravity-{os.getpid()}-{time.monotonic_ns()}"
     locked = False
     started = time.monotonic()
@@ -499,6 +610,12 @@ def main(argv: list[str] | None = None) -> int:
 
         run_id = uuid.uuid4().hex
         log_start(args.model, len(prompt), run_id)
+        before_porcelain = _git_porcelain(Path(target_dir))
+        if args.allow_control_paths:
+            _stderr(
+                "[control-path] --allow-control-paths given: control-path gate disabled for this run"
+            )
+
         result, exit_code = run_agy_cli(
             prompt=prompt,
             model=args.model,
@@ -531,7 +648,30 @@ def main(argv: list[str] | None = None) -> int:
                 _stderr(
                     "read-only violation; --allow-tools changed: " + ", ".join(changed)
                 )
-                return 4
+                return 4  # The harness that fences this worker is inside the workspace it can
+        # write, so a control-path edit is refused even when the write itself
+        # was allowed. agy never runs .claude/hooks/guard.py.
+        if not args.allow_control_paths:
+            try:
+                import control_paths
+            except ImportError:  # pragma: no cover - script-dir import path
+                from tools import control_paths  # type: ignore[no-redef]
+            # git status covers the enclosing repository, so a write to a control
+            # path outside --target-dir is still seen; the snapshot diff only
+            # looks inside the target.
+            control = control_paths.new_violations(
+                before_porcelain, _git_porcelain(Path(target_dir))
+            )
+            if control:
+                _stderr("control-path violation; changed: " + ", ".join(control))
+                return 3
+        try:
+            import post_run_checks
+        except ImportError:  # pragma: no cover - script-dir import path
+            from tools import post_run_checks  # type: ignore[no-redef]
+        if post_run_checks.main(["--directory", str(target_dir), "--strict"]) == 3:
+            _stderr("[post-run] blocking finding; see the lines above")
+            return 3
         if result.get("denied_actions"):
             names = ", ".join(
                 str(entry.get("action") or entry.get("display_name") or "unknown")

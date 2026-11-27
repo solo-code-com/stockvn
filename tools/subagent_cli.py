@@ -19,7 +19,6 @@ Seam rules honoured here:
 Usage:
     python tools/subagent_cli.py --list
     python tools/subagent_cli.py --self-test
-    python tools/subagent_cli.py "review this diff" --worker codex --json
 """
 
 from __future__ import annotations
@@ -65,9 +64,21 @@ WORKERS: tuple[Worker, ...] = (
     Worker("opencode", "tools/opencode_delegate.py", 0),
     Worker("kilo", "tools/kilo_cli_delegate.py", 1),
     Worker("dsh", "tools/dsh_delegate.py", 2),
-    Worker("codex", "tools/codex_delegate.py", 3),
     Worker("gemini", "tools/antigravity_delegate.py", 4),
 )
+
+ROUTER_WORKERS = {
+    "cli:opencode": "opencode",
+    "cli:kilo": "kilo",
+    "cli:antigravity": "gemini",
+}
+
+
+def provider_id_for_router_worker(worker_id: str) -> str | None:
+    """Translate a router worker id to a CLI provider, if it has one."""
+    if worker_id == "none" or worker_id.startswith(("subagent:", "in_process:")):
+        return None
+    return ROUTER_WORKERS[worker_id]
 
 
 def build_argv(worker: str, request: SubagentRequest) -> list[str]:
@@ -95,13 +106,7 @@ def build_argv(worker: str, request: SubagentRequest) -> list[str]:
         return argv
     if worker == "dsh":
         return [py, "tools/dsh_delegate.py", request.prompt]
-    if worker == "codex":
-        argv = [py, "tools/codex_delegate.py", request.prompt]
-        if request.model:
-            argv += ["--model", request.model]
-        if opts.get("allow_write"):
-            argv.append("--allow-write")
-        return argv
+
     raise ValueError(f"unknown worker: {worker!r}")
 
 
@@ -152,7 +157,10 @@ class CliProvider:
         ok = code == 0
         evidence: dict[str, object] = {"argv": argv, "exit_code": code}
         if not ok:
-            evidence["error"] = err.strip() or out.strip() or f"exit {code}"
+            # Both streams can carry the fragment a wrapper captured; a timeout
+            # arrives on stdout (antigravity_delegate.py, codex_delegate.py).
+            parts = [part.strip() for part in (err, out) if part.strip()]
+            evidence["error"] = "\n".join(parts)[:2000] or f"exit {code}"
         return SubagentResult(
             ok=ok,
             summary=out,
@@ -164,7 +172,7 @@ class CliProvider:
 def select_provider(
     request: SubagentRequest, registry: tuple[CliProvider, ...] | None = None
 ) -> CliProvider:
-    """Pick a provider: an explicit `options['worker']`, else cheapest capable."""
+    """Pick a provider: explicit `options['worker']`, else the router, else cheapest."""
     providers = (
         registry if registry is not None else tuple(CliProvider(w) for w in WORKERS)
     )
@@ -174,6 +182,19 @@ def select_provider(
         if explicit not in by_id:
             raise ValueError(f"unknown worker: {explicit!r}")
         return by_id[explicit]
+    # The router knows the task's shape; the registry only knows argv. Ask it, but
+    # never depend on the answer: a routing failure must not break dispatch.
+    try:
+        from tools import router
+
+        routed_id = provider_id_for_router_worker(
+            router.route(request.prompt)["worker"]
+        )
+    except Exception:  # noqa: BLE001 - any failure means "no opinion", including an unknown id
+        routed_id = None
+    routed = by_id.get(routed_id) if routed_id else None
+    if routed is not None and request.capabilities <= routed.supported_capabilities():
+        return routed
     capable = [
         p for p in providers if request.capabilities <= p.supported_capabilities()
     ]
@@ -202,12 +223,7 @@ def _self_test() -> None:
         raise AssertionError("write must not be silently supported")
 
     # argv mapping
-    assert (
-        build_argv("codex", SubagentRequest(prompt="p", options={"allow_write": True}))[
-            -1
-        ]
-        == "--allow-write"
-    )
+
     assert (
         build_argv(
             "gemini",
@@ -218,10 +234,6 @@ def _self_test() -> None:
 
     # cheapest-capable selection + explicit override
     assert select_provider(SubagentRequest(prompt="p")).id == "opencode"
-    assert (
-        select_provider(SubagentRequest(prompt="p", options={"worker": "codex"})).id
-        == "codex"
-    )
 
     # run() splits evidence from summary
     fake = lambda _argv, _t: (0, "prose", "")  # noqa: E731 — tiny test double

@@ -11,9 +11,9 @@
 [harness]
 version = "4.3.1"
 source = "solo-code-io/solo-code-cli"
-generated_at = "2026-10-29T03:47:19Z"
+generated_at = "2026-11-24T08:23:09Z"
 mode = "target"
-content_fingerprint = "sha256:b16a9ba0df20f7eb536210ec959eb55c8fc4685d094b6f9ce54eed91329b0613"
+content_fingerprint = "sha256:c7fdfdde7a4c6726e02eaa62bd6698279a2d97c6bab2098691146e71cf888952"
 # sha256 over the sorted (path, content) pairs of [shared_files]; BOM stripped, CRLF->LF.
 
 # --- ENGINE STATUS (v4.3.1) ---
@@ -37,14 +37,12 @@ content_fingerprint = "sha256:b16a9ba0df20f7eb536210ec959eb55c8fc4685d094b6f9ce5
 [boundaries]
 # Thư mục harness — toàn bộ nội dung là harness, KHÔNG chứa code dự án
 dirs = [
-    ".codex",
     ".kilo",
     ".copilot",
     ".gemini",
-    ".claude",
-    ".claude-plugin",
     ".opencode",
     ".contracts",
+    ".agents",
 ]
 
 # Thư mục DÙNG CHUNG — harness đặt file vào đây, nhưng dự án CŨNG sở hữu file
@@ -67,6 +65,7 @@ paths = [
     ".github/agents/code-reviewer.agent.md",
     ".github/agents/code-simplifier.agent.md",
     ".github/agents/code-skeptic.agent.md",
+    ".github/agents/data.agent.md",
     ".github/agents/database-reviewer.agent.md",
     ".github/agents/jev.agent.md",
     ".github/agents/planner.agent.md",
@@ -100,31 +99,31 @@ paths = [
     "tools/agent_scope.py",
     "tools/antigravity_delegate.py",
     "tools/antigravity_probe.py",
-    "tools/approve_api_key.py",
     "tools/benchmark_executors.py",
     "tools/check_bypass_claims.py",
     "tools/check_lint_budget.py",
     "tools/check_model_catalog.py",
     "tools/check_stdlib_only.py",
     "tools/check_text_hygiene.py",
-    "tools/claude_guard_compat.py",
-    "tools/codex_delegate.py",
-    "tools/codex_guard.py",
-    "tools/codex_session.py",
-    "tools/codex_usage.py",
-    "tools/codex_verify.py",
+    "tools/circuit_breaker.py",
     "tools/compaction.py",
     "tools/compaction_pruner.py",
     "tools/config/coverage-budget.json",
+    "tools/config/historical-docs.txt",
     "tools/config/lint-budget.json",
     "tools/config/model-roles.json",
     "tools/config/prose-budget.json",
     "tools/config/review-policy.json",
+    "tools/control_paths.py",
     "tools/coverage_gate.py",
+    "tools/decision_probe.py",
     "tools/dsh_delegate.py",
     "tools/env_file.py",
+    "tools/eval/routing_eval_v1.json",
     "tools/failure_ledger.py",
     "tools/gate_probe.py",
+    "tools/guard_hook.py",
+    "tools/guard_rules.py",
     "tools/gui/index.html",
     "tools/gui_server.py",
     "tools/harness_fingerprint.py",
@@ -134,18 +133,26 @@ paths = [
     "tools/kilo_usage_report.py",
     "tools/model_api.py",
     "tools/opencode_delegate.py",
+    "tools/post_run_checks.py",
     "tools/prose_lint.py",
+    "tools/provider_audit.py",
     "tools/review_receipt.py",
+    "tools/router.py",
+    "tools/router_eval.py",
+    "tools/run_routing_eval.py",
     "tools/session_analytics.py",
     "tools/session_control.py",
     "tools/session_persistence.py",
     "tools/session_registry.py",
     "tools/shared_state.py",
     "tools/shared_state_schema.sql",
+    "tools/skills_engine.py",
     "tools/snapshot_testing.py",
     "tools/solocode_config.py",
     "tools/subagent_cli.py",
     "tools/subagent_seam.py",
+    "tools/task_receipt.py",
+    "tools/tier_gate.py",
     "tools/win_sandbox.py",
     "tools/worker_preflight.py",
     "tools/worker_stats.py",
@@ -156,19 +163,18 @@ paths = [
 # File gốc harness — KHÔNG phải code dự án
 files = [
     "AGENTS.md",
-    "CLAUDE.md",
     "agent.yaml",
     "kilo.jsonc",
     "opencode.json",
     ".mcp.json",
     ".ruff.toml",
     ".gitleaks.toml",
-    "eslint.config.js",
+    "eslint.config.mjs",
     "Makefile",
     "pyproject.toml",
-    "claude-env.ps1",
-    "codex-env.ps1",
     "opencode-env.ps1",
+    "antigravity-env.sh",
+    "opencode-env.sh",
     "init.sh",
     ".env.template",
     "verify.sh",

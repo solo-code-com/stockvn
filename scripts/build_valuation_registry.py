@@ -76,8 +76,8 @@ def adtv20(symbol: str):
         return None
 
 
-def ma50(symbol: str, window: int = 50):
-    """MA50 theo giá đã điều chỉnh, quy về VNĐ (CSV lưu nghìn VNĐ)."""
+def ma50(symbol: str, window: int = 50, as_of: str = "2026-10-30"):
+    """MA50 theo giá đã điều chỉnh, quy về VNĐ (CSV lưu nghìn VNĐ). Hỗ trợ mốc Point-in-Time as_of."""
     m = cfg()["market"]
     f = path(m["daily_dir"]) / m["daily_file_pattern"].format(symbol=symbol)
     if not f.exists():
@@ -87,6 +87,8 @@ def ma50(symbol: str, window: int = 50):
         close_col = m.get("close_col", "close")
         if close_col not in df.columns:
             return None
+        if as_of and "date" in df.columns:
+            df = df[df["date"].astype(str) <= str(as_of)]
         closes = df[close_col].dropna().tail(window)
         if len(closes) < window:
             return None
