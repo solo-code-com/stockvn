@@ -48,8 +48,9 @@ guard-exec-off-*/
 secretpat-exec-off-*/
 tmp9n2i6nev/
 
-# Cloudflare Wrangler
+# Cloudflare Wrangler & generated portal artifacts
 .wrangler/
+report/
 report/.wrangler/
 
 # Large Warehouse & Raw PDF Downloads (>100MB GitHub limit)

@@ -55,24 +55,30 @@ stockvn/
 │   └── catalyst_tracker.csv           # Theo dõi catalyst & sự kiện
 │
 ├── scripts/                           # ★ BỘ CÔNG CỤ PIPELINE & PHÂN TÍCH
+│   ├── engines/                       # ★ Engine định giá & kiểm toán theo ngành (v3.1)
+│   │   ├── bank_ri_pb_engine.py       # Định giá Ngân hàng (Residual Income / P/B)
+│   │   ├── dcf_fcff_engine.py         # Định giá DCF / FCFF
+│   │   ├── re_rnav_pb_engine.py       # Định giá Bất động sản (RNAV / P/B)
+│   │   ├── ip_sotp_engine.py          # Định giá KCN (SOTP)
+│   │   ├── construction_engine.py     # Định giá Xây dựng & Hạ tầng
+│   │   ├── securities_engine.py       # Định giá Công ty Chứng khoán
+│   │   ├── forensic_v31_rules.py      # Bộ quy tắc kiểm tra gian lận / rủi ro v3.1 (R-08..R-10)
+│   │   └── cross_footing_auditor.py   # Kiểm toán chéo đa chuẩn kế toán (TT200/202, TT99, QD15)
 │   ├── query_stock.py                 # ★ Tra cứu SSOT cho AI Agent (Single & Sector)
 │   ├── build_models.py                # Xây dựng mô hình định lượng từ BCTC
 │   ├── build_valuation_registry.py    # Xây dựng SSOT valuation_registry.csv
+│   ├── build_json_bundle.py           # ★ Biên dịch JSON bundle tĩnh (report/api/v1/) từ DuckDB
 │   ├── build_pharma_registry.py       # Xây dựng SSOT pharma_registry.csv
 │   ├── build_pharma_model.py          # Tính toán mô hình định lượng Dược
 │   ├── build_market_financial_model.py # Tính toán mô hình định lượng BĐS/Bank 75 mã
 │   ├── generate_portal_system.py      # Biên dịch trọn bộ website portal HTML
-│   ├── render_hpg_report.py           # Render báo cáo HPG từ SSOT
-│   ├── render_pharma_report.py        # Render báo cáo Dược từ SSOT
-│   ├── render_mbb_report.py           # Render báo cáo MBB từ SSOT
-│   ├── render_vhm_report.py           # Render báo cáo VHM từ SSOT
-│   ├── render_idc_report.py           # Render báo cáo IDC từ SSOT
 │   ├── ssc_downloader.py              # Trình cào dữ liệu PDF từ UBCKNN
 │   ├── market_data_downloader.py      # Trình tải lịch sử giá nến ngày đa luồng
 │   ├── prospectus_analyzer.py         # Trình bóc tách chỉ số từ Cáo bạch/BCTC
 │   ├── consistency_check.py           # Kiểm tra tính nhất quán HTML ↔ SSOT
 │   ├── compliance_lint.py             # Lint thuật ngữ tuân thủ & disclaimer
-│   └── verify_crossfoot.py            # Kiểm định cross-foot BCTC
+│   ├── verify_crossfoot.py            # Kiểm định cross-foot BCTC
+│   └── archive/                       # Lưu trữ các script chạy một lần theo đợt
 │
 ├── output/                            # ★ SSOT DUY NHẤT (Single Source of Truth)
 │   ├── valuation_registry.csv         # Sổ đăng ký định giá SSOT thị trường
@@ -218,8 +224,9 @@ python scripts/build_models.py
 python scripts/build_valuation_registry.py
 ```
 
-#### E. Kiểm toán chất lượng dữ liệu & tuân thủ:
+#### E. Biên dịch JSON bundle (v3.1) & Kiểm toán chất lượng dữ liệu:
 ```bash
+python scripts/build_json_bundle.py    # Xuất report/api/v1/{market_index,screener_all,sectors/*,tickers/*}.json
 python scripts/consistency_check.py
 python scripts/compliance_lint.py
 python -m pytest tests/ -q
@@ -270,4 +277,4 @@ with open("downloads_ssc/metadata.csv", "r", encoding="utf-8-sig") as f:
 ```
 
 ---
-*Tài liệu được cập nhật tự động bởi hệ thống Antigravity AI - Tháng 10/2026.*
+*Tài liệu được cập nhật đồng bộ theo phiên bản v3.1 (`24155ae7`) — Tháng 12/2026.*
