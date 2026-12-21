@@ -674,10 +674,10 @@ html = html.replace('<span class="font-label-sm text-label-sm px-space-xs py-spa
                     '<span class="hidden lg:inline-block font-label-sm text-label-sm px-space-xs py-space-2xs bg-surface-container-high text-primary rounded-DEFAULT uppercase tracking-wider font-semibold">INSTITUTIONAL v3.2</span>', 1)
 
 # 14. Canonical navigation + mobile drawer + inspector behaviour.
-html = portal_layout.inject(html, active="index", prefix="")
+html = portal_layout.inject(html, active="overview", prefix="")
 html = html.replace("</body>", portal_layout.tickers_script(inspector) + "</body>", 1)
 
-# 15. Ghi ra report/index.html
-with open(os.path.join(REPORT_DIR, "index.html"), "w", encoding="utf-8") as f:
+# 15. Ghi ra report/overview.html
+with open(os.path.join(REPORT_DIR, "overview.html"), "w", encoding="utf-8") as f:
     f.write(html)
-print(f"[OK] report/index.html — {len(inspector)} ticker payloads, layout injected")
+print(f"[OK] report/overview.html — {len(inspector)} ticker payloads, layout injected")

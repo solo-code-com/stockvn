@@ -26,7 +26,8 @@ LAYOUT_MARKER = "<!-- pn-layout:v1 -->"
 # Canonical navigation. Order, labels, icons and hrefs are defined once.
 NAV = [
     {"group": "Phân Hệ Thị Trường"},
-    {"id": "index", "label": "Tổng Quan VN-Index", "href": "index.html", "icon": "monitoring"},
+    {"id": "index", "label": "Dòng Vốn Sankey", "href": "index.html", "icon": "hub"},
+    {"id": "overview", "label": "Tổng Quan VN-Index", "href": "overview.html", "icon": "monitoring"},
     {"id": "screener", "label": "Bộ Lọc 1.522 Cổ Phiếu", "href": "screener.html", "icon": "filter_alt"},
     {"id": "top-opportunities", "label": "Top 10 Cơ Hội Biên An Toàn", "href": "top-opportunities.html",
      "icon": "military_tech", "tone": "pn-amber"},

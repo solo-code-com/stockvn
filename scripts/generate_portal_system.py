@@ -459,7 +459,8 @@ portal_nav_bds = """
             <span class="portal-title-text">FINANCIAL INTELLIGENCE v2.1</span>
         </div>
         <div class="portal-nav-links">
-            <a href="index.html" class="portal-nav-item">[01] TỔNG QUAN</a>
+            <a href="index.html" class="portal-nav-item">[00] SANKEY</a>
+            <a href="overview.html" class="portal-nav-item">[01] TỔNG QUAN</a>
             <a href="bat-dong-san.html" class="portal-nav-item active">[02] BẤT ĐỘNG SẢN (75)</a>
             <a href="duoc-pham.html" class="portal-nav-item">[03] DƯỢC PHẨM (17)</a>
             <a href="hpg-deepdive.html" class="portal-nav-item">[04] HÒA PHÁT (HPG)</a>
@@ -562,7 +563,7 @@ subprocess.run(["python", "scripts/render_pharma_report.py"], check=True)
 print("[OK] Generated report/duoc-pham.html (SSOT render_pharma_report.py)")
 
 # ==============================================================================
-# BƯỚC 3: TẠO report/index.html (TỪ NGUỒN GỐC templates/index.html)
+# BƯỚC 3: TẠO report/overview.html (TỪ NGUỒN GỐC templates/index.html)
 # ==============================================================================
 with open("templates/index.html", "r", encoding="utf-8") as f:
     index_src = f.read()
@@ -583,9 +584,9 @@ try:
 except Exception:
     pass
 
-with open(os.path.join(REPORT_DIR, "index.html"), "w", encoding="utf-8") as f:
+with open(os.path.join(REPORT_DIR, "overview.html"), "w", encoding="utf-8") as f:
     f.write(index_src)
-print("[OK] Generated report/index.html (Idempotent, ticker VN-INDEX/VN30 đồng bộ từ CSV)")
+print("[OK] Generated report/overview.html (Idempotent, ticker VN-INDEX/VN30 đồng bộ từ CSV)")
 
 # ==============================================================================
 # BƯỚC 4: RENDER HPG VÀ DƯỢC TỪ REGISTRY (BẢO TOÀN SSOT, TRÁNH GHI ĐÈ)

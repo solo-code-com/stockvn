@@ -89,7 +89,7 @@ def fix_content_padding(html):
     html = re.sub(r'<main\b[^>]*>', repl_main, html, count=1)
     return html
 
-def sync_all_portal_pages():
+def sync_all_portal_pages(force_all=False):
     symbol_to_sector = load_symbol_sector_map()
     html_files = glob.glob(os.path.join(REPORT_DIR, "**", "*.html"), recursive=True)
     print(f"[SYNC] Quét {len(html_files)} tệp HTML trong report/...")
@@ -104,7 +104,7 @@ def sync_all_portal_pages():
         if len(parts) == 1:
             prefix = ""
             base = parts[0].replace(".html", "")
-            if base in ["index", "screener", "top-opportunities", "top-risks", "filings", "sectors", "ssot"]:
+            if base in ["index", "overview", "screener", "top-opportunities", "top-risks", "filings", "sectors", "ssot"]:
                 active = base
             elif base == "bat-dong-san":
                 active = "real-estate"
@@ -136,7 +136,7 @@ def sync_all_portal_pages():
             content = f.read()
 
         # Fast-path optimization: Skip files that already have canonical layout and padding
-        if "<!-- pn-layout:v1 -->" in content and "padding-top: 104px" in content and not ("network_ping" in content):
+        if not force_all and "<!-- pn-layout:v1 -->" in content and "padding-top: 104px" in content and not ("network_ping" in content):
             continue
 
         # Step 1: Clean dummy widgets
@@ -155,4 +155,4 @@ def sync_all_portal_pages():
     print(f"[SYNC HOÀN TẤT] Đã chuẩn hóa và đồng bộ khung giao diện cho {updated_count}/{len(html_files)} tệp HTML.")
 
 if __name__ == "__main__":
-    sync_all_portal_pages()
+    sync_all_portal_pages(force_all="--force" in sys.argv)
