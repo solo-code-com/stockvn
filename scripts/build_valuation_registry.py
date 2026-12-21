@@ -128,7 +128,11 @@ def load_extracted_payload(ticker):
 def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str):
     errs: list[str] = []
     flags: list[str] = []
-    miss = [k for k in REQUIRED if m.get(k) in (None, "", {}, [])]
+    z_optional = m.get("z_model") == "N/A" or m.get("sector") in ("BANK", "INSURANCE", "SECURITIES")
+    miss = [
+        k for k in REQUIRED
+        if m.get(k) in (None, "", {}, []) and not (k == "z_score" and z_optional)
+    ]
     if miss:
         return None, [f"thiếu trường: {miss}"], flags
     t, as_of, fv = str(m["ticker"]).upper(), str(m["as_of_date"]), m["fv"]
@@ -261,7 +265,8 @@ def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str
         return None, errs, flags
 
     # ---- CR-18 + rc3.1 + Signal Gate ----
-    z = z_re if z_re is not None else num(m["z_score"])
+    z = (None if m.get("z_model") == "N/A" and m.get("z_score") is None
+         else (z_re if z_re is not None else num(m["z_score"])))
     mv = mos(fv_sig, price)
     if m["z_model"] == "N/A":
         z_risk = False
@@ -309,7 +314,7 @@ def build_row(m: dict, master: pd.DataFrame, mp: dict, labels: dict, run_id: str
         elif car < float(gate.get("bank_car_min", 0.08)):
             gate_reasons.append("BANK_CAR_LOW")
     else:
-        if z < float(gate.get("z_min", 2.60)):
+        if z is not None and z < float(gate.get("z_min", 2.60)):
             gate_reasons.append("Z_LOW")
     gate_status = "PASS" if not gate_reasons else "FAIL"
 
